@@ -1,0 +1,7 @@
+# LF em tudo, inclusive no Windows (o repositório é servido como está pelo GitHub Pages)
+* text=auto eol=lf
+*.webp binary
+*.jpg binary
+*.png binary
+*.pdf binary
+*.woff2 binary
