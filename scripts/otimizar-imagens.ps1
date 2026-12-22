@@ -6,6 +6,8 @@
   Para cada pasta de origem gera em assets/projetos/<slug>/:
     01.webp      (largura original, até 1900px)  -> galeria e lightbox
     01-960.webp  (960px)                         -> cards e grades
+  O número vem do começo do nome do arquivo ("01_kanban.png" vira 01.webp); capas de
+  apresentação ("00_...") são ignoradas. Imagem com menos de 960px sai igual nas duas versões.
   Não precisa instalar nada: usa o Edge (já presente no Windows) para decodificar,
   redimensionar com alta qualidade e codificar em WebP.
 
@@ -21,6 +23,7 @@ param(
     [string]$Pasta  = '',
     [string]$Slug   = '',
     [double]$Qualidade = 0.86,
+    [int]$Grande  = 1900,
     [int]$Pequena = 960
 )
 
@@ -49,10 +52,28 @@ $mapa = [ordered]@{
     'modulo social'             = 'modulo-social'
     'Tela inicial colab'        = 'tela-inicial-colab'
     'Tela inicial RH'           = 'tela-inicial-rh'
+    '01_recrutamento_ia_api_whatsapp'        = 'recrutamento-selecao'
+    '02_modelos_documentos_assinatura'       = 'modelos-documentos'
+    '03_integracao_erp_aprovacoes'           = 'integracao-erp'
+    '04_arquitetura_multicliente_permissoes' = 'arquitetura-multicliente'
+    '05_seguranca_login_csrf_upload'         = 'seguranca-aplicacao'
+    '06_documentos_folha_assinatura'         = 'documentos-folha'
+    '08_estoque_epi'                         = 'estoque-epi'
+    '09_canal_denuncias'                     = 'canal-denuncias'
+    '10_modernizacao_plataforma'             = 'modernizacao-php'
 }
 
 # imagens que não vão para o site (em branco ou sem valor depois das tarjas)
-$ignorar = @('Avaliação de atendimento\7.png', 'banco de horas\1.png')
+$ignorar = @(
+    'Avaliação de atendimento\7.png', 'banco de horas\1.png',
+    '02_modelos_documentos_assinatura\04_assinatura_pela_empresa.png', '02_modelos_documentos_assinatura\05_documento_assinado.png',
+    '03_integracao_erp_aprovacoes\03_fila_de_aprovacoes_gestor.png', '03_integracao_erp_aprovacoes\04_efetivacao_rh.png',
+    '05_seguranca_login_csrf_upload\02_recuperacao_de_senha.png', '05_seguranca_login_csrf_upload\03_primeiro_acesso.png',
+    '06_documentos_folha_assinatura\02_campanhas_de_assinatura.png', '06_documentos_folha_assinatura\03_gestao_de_documentos.png',
+    '08_estoque_epi\02_detalhe_da_remessa.png', '08_estoque_epi\03_painel_ssma.png',
+    '09_canal_denuncias\08_indicadores_do_canal.png',
+    '10_modernizacao_plataforma\01_pwa_assinatura_no_celular.png', '10_modernizacao_plataforma\02_pwa_tela_offline.png'
+)
 
 $edge = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
           "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
@@ -85,9 +106,9 @@ window.onload = () => {
   try {
     const res = [];
     for (const img of document.querySelectorAll('img')) {
-      for (const w of [img.naturalWidth, $Pequena]) {
-        const c = w === img.naturalWidth ? reduz(img, w) : reduz(img, Math.min(w, img.naturalWidth));
-        res.push({w: c.width, full: w === img.naturalWidth, h: c.height, data: c.toDataURL('image/webp', $Qualidade)});
+      for (const [w, full] of [[$Grande, true], [$Pequena, false]]) {
+        const c = reduz(img, Math.min(w, img.naturalWidth));
+        res.push({w: c.width, full, h: c.height, data: c.toDataURL('image/webp', $Qualidade)});
       }
     }
     document.getElementById('out').textContent = JSON.stringify(res);
@@ -108,7 +129,7 @@ window.onload = () => {
     $res = $txt | ConvertFrom-Json
     for ($k = 0; $k -lt $jobs.Count; $k++) {
         foreach ($r in @($res[2 * $k], $res[2 * $k + 1])) {
-            $sufixo = if ($r.full) { '' } else { "-$($r.w)" }
+            $sufixo = if ($r.full) { '' } else { "-$Pequena" }
             $arq = "$($jobs[$k].out)$sufixo.webp"
             [IO.File]::WriteAllBytes($arq, [Convert]::FromBase64String(($r.data -split ',')[1]))
             "{0,-60} {1,5}x{2,-4} {3,6:N0} KB" -f ($arq.Substring($raiz.Length + 1)), $r.w, $r.h, ((Get-Item $arq).Length / 1KB)
@@ -118,7 +139,7 @@ window.onload = () => {
 
 function Get-Numero([string]$nome) {
     $base = [IO.Path]::GetFileNameWithoutExtension($nome)
-    if ($base -match '^\d+$') { return '{0:D2}' -f [int]$base }
+    if ($base -match '^\d+') { return '{0:D2}' -f [int]$Matches[0] }
     return '01'
 }
 
@@ -139,7 +160,7 @@ foreach ($p in $pares) {
     $jobs = @()
     foreach ($f in Get-ChildItem -File $src -Include *.png, *.jpg, *.jpeg -Recurse) {
         $rel = $f.FullName.Substring((Split-Path $src).Length + 1)
-        if ($ignorar -contains $rel) { continue }
+        if (($ignorar -contains $rel) -or ($f.Name -like '00_*')) { continue }
         $jobs += @{ src = $f.FullName; out = (Join-Path $out (Get-Numero $f.Name)) }
     }
     # lotes pequenos para manter a saída do Edge leve
