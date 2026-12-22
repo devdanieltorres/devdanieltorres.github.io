@@ -1,6 +1,6 @@
 # devdanieltorres.github.io
 
-Portfólio de Daniel Torres, desenvolvedor full-stack, publicado no GitHub Pages.
+Portfólio e currículo de Daniel Torres, desenvolvedor full-stack, publicado no GitHub Pages.
 
 HTML estático, sem build: edite os arquivos e faça push na `main`.
 
@@ -8,38 +8,49 @@ HTML estático, sem build: edite os arquivos e faça push na `main`.
 
 ```
 index.html              home
-projects.html           lista de projetos com filtros
+projects.html           lista de projetos com filtros e busca
+curriculo.html          currículo; também é a origem do PDF
 <slug>.html             um case por projeto (ex.: psicosocial.html)
 404.html                página de erro (caminhos absolutos, mantida à mão)
-assets/css/main.css     design system (tokens, componentes, temas claro/escuro)
+assets/css/main.css     design system (tokens, componentes, temas claro/escuro, impressão)
 assets/js/main.js       tema, menu, lightbox, filtros, scroll-spy, animações
+assets/fontes/          fontes locais e suas licenças
 assets/projetos/<slug>/ capturas em WebP: NN.webp (1900px) e NN-960.webp
 assets/img/og/          imagens de compartilhamento (1200x630)
 partials/               head, header e footer comuns a todas as páginas
-scripts/                utilitários em PowerShell (não precisam de Node nem Python)
+scripts/                utilitários em PowerShell (usam o Microsoft Edge do Windows)
+testes/                 verificador, testes de navegador, prévia e capturas
+docs/                   roadmap, decisões, tecnologias e histórico
+.claude/                skills, revisores e verificação automática do Claude Code
 ```
 
 ## Tarefas comuns
 
-Rode os scripts a partir da raiz do repositório:
+Rode a partir da raiz do repositório. Os scripts `.ps1` são chamados com `powershell -ExecutionPolicy Bypass -File`.
 
 | Tarefa | Comando |
 |---|---|
-| Mudar header, footer ou `<head>` em todas as páginas | edite `partials/*.html` e rode `powershell -ExecutionPolicy Bypass -File scripts\sync-layout.ps1` |
-| Tarjar dados pessoais em capturas novas | adicione as áreas em `scripts\tarjas.json` e rode `scripts\tarjar-imagens.ps1` |
-| Converter capturas para WebP | `powershell -ExecutionPolicy Bypass -File scripts\otimizar-imagens.ps1 -Pasta "C:\capturas\novo" -Slug novo-case` |
-| Gerar imagens de compartilhamento | `powershell -ExecutionPolicy Bypass -File scripts\gerar-og.ps1` |
+| Conferir se está tudo consistente | `node testes/verificar.mjs` |
+| Ver o site em `http://127.0.0.1:4173` | `node testes/servidor.mjs` |
+| Rodar os testes de navegador | `npm ci` (uma vez) e `npx playwright test` |
+| Fotografar páginas para revisar | `node testes/capturas.mjs index.html` |
+| Mudar header, footer ou `<head>` | edite `partials/*.html` e rode `scripts\sync-layout.ps1` |
+| Gerar o PDF depois de editar o currículo | `scripts\gerar-pdf.ps1` |
+| Tarjar dados pessoais em capturas novas | registre as áreas em `scripts\tarjas.json` e rode `scripts\tarjar-imagens.ps1` |
+| Converter capturas para WebP | `scripts\otimizar-imagens.ps1 -Pasta "C:\capturas\novo" -Slug novo-case` |
+| Gerar imagens de compartilhamento | `scripts\gerar-og.ps1` (ou `-Somente banco-horas,home`) |
 
-Os scripts de imagem usam o Microsoft Edge (já instalado no Windows) em modo headless.
+O verificador diz o arquivo e o motivo de cada problema. Os mesmos testes rodam no GitHub a cada push.
 
 ## Adicionar um projeto
 
-1. **Proteja os dados.** Antes de tudo, tarje nas capturas nomes, matrículas, CPF, telefones, assinaturas, valores e razão social (`tarjar-imagens.ps1`).
-2. **Converta as imagens** para WebP com `otimizar-imagens.ps1`, usando o slug do novo case.
-3. **Crie o case.** Duplique um case parecido (ex.: `batidas-ponto.html`) como `<slug>.html` e troque textos, imagens e o `view-transition-name` (`capa-<slug>`).
-4. **Liste o projeto.** Adicione um card em `projects.html` com o `data-category` certo e atualize as contagens dos filtros.
-5. **Ligue a navegação.** Ajuste os links "Anterior" e "Próximo" do case novo e dos vizinhos.
-6. **Feche a publicação.** Rode `sync-layout.ps1` e `gerar-og.ps1` e acrescente a URL em `sitemap.xml`.
+O roteiro completo está em [.claude/skills/novo-case/SKILL.md](.claude/skills/novo-case/SKILL.md). No Claude Code, peça com `/novo-case`. Em resumo:
+
+1. **Proteja os dados.** Antes de tudo, tarje nas capturas nomes, matrículas, CPF, telefones, assinaturas, valores e razão social ([roteiro](.claude/skills/tarjar-capturas/SKILL.md)).
+2. **Crie o case** a partir de um parecido e troque textos, imagens e metadados.
+3. **Liste o projeto** em `projects.html` e no índice da home, e ligue os links "Anterior" e "Próximo".
+4. **Gere** o cartão de compartilhamento e acrescente a URL em `sitemap.xml`.
+5. **Rode o verificador** até ele não acusar mais nada.
 
 ## Privacidade: histórico do git
 

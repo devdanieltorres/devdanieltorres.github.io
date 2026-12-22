@@ -1,0 +1,31 @@
+# Só verifica. A publicação continua sendo o GitHub Pages servindo a branch main.
+name: Verificar
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  estatico:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node testes/verificar.mjs
+
+  navegador:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # usa o Chrome que já vem na imagem do runner
+      - run: npx playwright test

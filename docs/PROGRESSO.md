@@ -1,0 +1,99 @@
+# Progresso
+
+O que foi feito em cada fase do [roadmap](EVOLUCAO.md), como foi conferido e o que falta. Atualize ao fechar uma etapa.
+
+> Esta pasta é pública. Não registre aqui dado pessoal, dado de cliente nem detalhe de captura com problema de privacidade. Dúvidas sobre fatos profissionais vão direto ao autor.
+
+## Situação em 22/12/2026
+
+| Fase | Situação |
+|---|---|
+| 1. Fundação confiável | concluída |
+| 2. Currículo de verdade | concluída |
+| 3. Narrativa e prova | concluída |
+| 4. Alcance | concluída |
+| 5. Projeto pronto para agentes | concluída |
+| 6. Revisão independente | concluída |
+| Publicação | pendente: nada foi commitado nem enviado ao GitHub |
+
+### Antes e depois
+
+Lighthouse, perfil de celular, servidor local. Notas na ordem Performance / Acessibilidade / Boas práticas / SEO.
+
+| Página | Antes (21/12) | LCP | Depois (22/12) | LCP |
+|---|---|---|---|---|
+| Home | 96 / 100 / 100 / 100 | 2,7 s | 100 / 100 / 100 / 100 | 1,1 s |
+| Projetos | 100 / 95 / 100 / 100 | 1,4 s | 100 / 100 / 100 / 100 | 1,1 s |
+| Case (psicossocial) | 100 / 99 / 100 / 100 | 1,4 s | 100 / 100 / 100 / 100 | 0,9 s |
+| Currículo | não existia | – | 100 / 100 / 100 / 100 | 0,8 s |
+
+O tempo varia alguns décimos de uma medição para outra. São números de laboratório, não de visitantes.
+
+| Verificação | Antes | Depois |
+|---|---|---|
+| Regras do axe violadas | 4 | 0, em todas as páginas e nos dois temas |
+| Páginas com rolagem horizontal em 320 px | 10 | 0 |
+| Requisições a terceiros | fontes do Google | nenhuma |
+| Testes automáticos | nenhum | verificador estático e 61 testes de navegador |
+
+## Fase 1: fundação confiável (21/12/2026)
+
+- **Feito:** verificador estático, testes de navegador com axe e workflow do GitHub Actions; fontes locais; CSP; título da home sem esperar o JavaScript; conteúdo visível se o `main.js` falhar; letreiro ligado à rolagem; correções de contraste, ordem de títulos, nomes acessíveis e rolagem horizontal.
+- **Arquivos:** `partials/`, `main.css`, `main.js`, `404.html`, `assets/fontes/`, `testes/`, `.github/workflows/verificar.yml`, `package.json`.
+
+## Fase 2: currículo de verdade (21/12/2026)
+
+- **Feito:** `curriculo.html` com botões de baixar e imprimir; PDF de uma página gerado dela, com texto selecionável e links ativos, no mesmo endereço do antigo; menu e chamadas da home apontam para a página.
+- **Arquivos:** `curriculo.html`, `scripts/gerar-pdf.ps1`, `assets/docs/curriculumDaniel.pdf`, `main.css`, `index.html`, `partials/`.
+
+## Fase 3: narrativa e prova (21/12/2026)
+
+- **Feito:** índice "Uma plataforma, 19 módulos" com quem usa cada um e prévia da tela; stack com contagem e link para os cases que a citam; filtros completos no computador e com indicação de rolagem no celular; revisão das tarjas nas capturas.
+- **Arquivos:** `index.html`, `projects.html`, `main.css`, `main.js`, `assets/projetos/`, `scripts/tarjas.json`.
+
+## Fase 4: alcance (21/12/2026)
+
+- **Feito:** `ProfilePage` na home e trilha estruturada nas demais páginas; dimensões e texto alternativo das imagens de compartilhamento; todos os cartões refeitos com as capas atuais e um novo para o currículo; aviso "(dados ocultados)" nos textos alternativos; sitemap e `robots.txt`.
+- **Arquivos:** `<head>` das páginas, `assets/img/og/`, `scripts/gerar-og.ps1`, `sitemap.xml`, `robots.txt`.
+
+## Fase 5: projeto pronto para agentes (21/12/2026)
+
+- **Feito:** quatro skills, três revisores somente leitura, hook que roda o verificador ao fim do turno, `CLAUDE.md` e `README.md` atualizados.
+- **Conferido:** uma sessão nova lista as skills e os agentes. Em uma cópia do projeto com um defeito plantado, o hook barrou o fim do turno e devolveu o erro ao Claude.
+- **Arquivos:** `.claude/`, `CLAUDE.md`, `README.md`, `docs/`.
+
+## Fase 6: revisão independente (22/12/2026)
+
+Cinco revisões separadas: privacidade, visual (duas), conteúdo e código. Os roteiros são os dos agentes do projeto.
+
+O que elas acharam e foi corrigido:
+
+- **Letreiro parado no meio.** Defeito criado na Fase 1: `overflow: hidden` fazia da faixa o próprio contêiner de rolagem. Passou a `clip`, com teste.
+- **"Voltar ao topo" desfazia o filtro de projetos.** Defeito antigo, agora com teste.
+- **Prévia do índice** não funcionava em janela aberta estreita e depois alargada. Com teste.
+- **Sem JavaScript**, botões sem função continuavam visíveis. Com teste.
+- **Impressão:** cores do tema escuro, figuras partidas, textos sobrepostos e aviso preto em toda página da home. Conferido em PDF na home e em um case.
+- **Verificador:** quebrava se faltasse a capa ou o PDF, e não notava link da stack fora do formato.
+- **Contraste** da categoria na linha ativa do índice. Este foi o axe que pegou.
+- **Textos** que não batiam com o próprio case, contagens da stack e ajustes de espaçamento, tabela e áreas de toque.
+
+Os quatro testes novos foram rodados também contra uma cópia com os defeitos antigos, e falharam como deviam.
+
+## Pendências
+
+**Dependem do autor**
+
+- Commitar e publicar. As imagens e os cartões novos só valem para o visitante depois do push.
+- Decidir sobre a limpeza do histórico do git, descrita no `README.md`. É irreversível.
+- Responder às dúvidas de conteúdo levantadas na revisão.
+
+**Não verificado**
+
+- O workflow do GitHub Actions nunca rodou: depende do primeiro push.
+- Leitor de tela real e uso por pessoas. Firefox e Safari ficam fora dos testes automáticos.
+- Impressão de `projects.html` e dos outros 18 cases, que usam as mesmas regras de CSS.
+
+**Ideias para depois**
+
+- Versão em inglês, com texto aprovado pelo autor.
+- Resultados medidos nos cases, se houver números que possam ser divulgados.
