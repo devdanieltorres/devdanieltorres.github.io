@@ -232,6 +232,10 @@ const CITA = {
   PHP: /\bPHP\b/, MVC: /\bMVC\b/, SQL: /\bSQL\b/, SOAP: /\bSOAP\b/, JavaScript: /\bJavaScript\b/, jQuery: /\bjQuery\b/,
   AJAX: /\bAJAX\b/, 'HTML/CSS': /\bHTML(?:\/|,?\s+)(?:e\s+)?CSS\b/, Bootstrap: /\bBootstrap\b/, DataTables: /\bDataTables\b/,
   Select2: /\bSelect2\b/, 'Chart.js': /\bChart\.js\b/, 'Google Charts': /\bGoogle Charts\b/,
+  'SQL Server': /\bSQL Server\b/, CodeIgniter: /\bCodeIgniter\b/, 'API REST': /\bAPIs? REST\b/, OpenAPI: /\bOpenAPI\b/, WhatsApp: /\bWhatsApp\b/,
+  'Google Gemini': /\bGoogle Gemini\b/, 'Claude Code': /\bClaude Code\b/, PWA: /\bPWA\b/, Docker: /\bDocker\b/, 'CI/CD': /\bCI\/CD\b/,
+  'Azure DevOps': /\bAzure DevOps\b/, Dompdf: /\bDompdf\b/, FPDI: /\bFPDI\b/, Ghostscript: /\bGhostscript\b/,
+  MFA: /\bMFA\b/, 'ERP Senior': /\bERP Senior\b/, 'Testes automatizados': /\btestes automatizados\b/i,
 };
 for (const c of cards) {
   const html = paginas[`${c.slug}.html`] ?? '';
@@ -258,13 +262,15 @@ const COLUNA = { Colaborador: 0, 'Gestão': 1, Gestor: 1, 'Liderança': 1, 'Gest
 const linhas = todos(inicio, /<tr data-previa="([^"]+)"[^>]*><th scope="row"><a href="([^"]+)\.html">([^<]+)<\/a>[\s\S]*?<\/th>([\s\S]*?)<\/tr>/g);
 if (linhas.map((l) => l[2]).join() !== cards.map((c) => c.slug).join()) erro('index.html', 'índice da plataforma fora da ordem dos cards de projects.html');
 for (const [tudo, capa, slug, nome, celulas] of linhas) {
-  const perfis = (paginas[`${slug}.html`]?.match(/<dt>Perfis<\/dt><dd>([^<]*)/)?.[1] ?? '').split(' · ');
+  const perfis = (paginas[`${slug}.html`]?.match(/<dt>Perfis<\/dt><dd>([^<]*)/)?.[1] ?? '').replace(/&nbsp;/g, ' ').split(' · ');
   const tds = todos(celulas, /<td>([\s\S]*?)<\/td>/g).map((m) => texto(m[1]));
-  const outras = perfis.filter((p) => !(p in COLUNA)).join(', ') || 'Não';
-  const esperado = [0, 1, 2].map((i) => (perfis.some((p) => COLUNA[p] === i) ? 'Sim' : 'Não')).concat(outras);
+  // cases da base do produto valem para todo mundo que usa o sistema
+  const geral = perfis.join() === 'Todos os perfis';
+  const outras = geral ? 'Demais áreas' : perfis.filter((p) => !(p in COLUNA)).join(', ') || 'Não';
+  const esperado = [0, 1, 2].map((i) => (geral || perfis.some((p) => COLUNA[p] === i) ? 'Sim' : 'Não')).concat(outras);
   if (tds.join('|') !== esperado.join('|')) erro('index.html', `índice: ${slug} mostra ${tds.join('/')}, o case diz ${esperado.join('/')}`);
   // no celular a última coluna some e a área aparece junto da categoria
-  const junto = tudo.match(/<span class="indice__outra"> · também ([^<]+)<\/span>/)?.[1] ?? 'Não';
+  const junto = tudo.match(/<span class="indice__outra">outros perfis: ([^<]+)<\/span>/)?.[1] ?? 'Não';
   if (junto !== outras) erro('index.html', `índice: ${slug} mostra "${junto}" no celular e "${outras}" no computador`);
   if (nome !== cards.find((c) => c.slug === slug)?.nome) erro('index.html', `índice: nome de ${slug} difere do card`);
   if (!existsSync(join(raiz, `assets/projetos/${capa}-960.webp`))) erro('index.html', `índice: prévia inexistente ${capa}`);

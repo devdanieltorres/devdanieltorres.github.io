@@ -2,6 +2,7 @@
 
      node testes/capturas.mjs index.html psicosocial.html
      node testes/capturas.mjs --larguras=390 --temas=light projects.html
+     node testes/capturas.mjs --porta=4176 curriculo.html   (para rodar partes ao mesmo tempo)
 
    Salva em previas/<pagina>-<largura>-<tema>-NN.png (pasta fora do git).
    As animações ficam desligadas para que todo o conteúdo apareça, e até 700 px
@@ -12,8 +13,8 @@ import { mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { once } from 'node:events';
 
 const FATIA = 1500;
-const PORTA = 4175;
 const opcao = (nome, padrao) => (process.argv.find((a) => a.startsWith(`--${nome}=`))?.split('=')[1] ?? padrao).split(',');
+const PORTA = +opcao('porta', '4175')[0];
 const paginas = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 if (!paginas.length) { console.error('Informe ao menos uma página, ex.: node testes/capturas.mjs index.html'); process.exit(1); }
 

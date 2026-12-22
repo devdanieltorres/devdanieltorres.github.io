@@ -111,16 +111,57 @@ test.describe('interações', () => {
     await expect(caixa).toBeHidden();
   });
 
+  test('no celular, a imagem aberta troca ao arrastar e amplia com dois dedos', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await ctx.newPage();
+    await page.goto('/psicosocial.html');
+    await page.locator('#telas [data-lightbox]').first().press('Enter');
+    const caixa = page.getByRole('dialog', { name: 'Visualização ampliada' });
+    const cdp = await ctx.newCDPSession(page);
+    // cada dedo vai de um x a outro, na altura do meio da imagem
+    const mover = async (...dedos) => {
+      const passo = (type, i) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : dedos.map(([de, ate], id) => ({ id, x: de + ((ate - de) * i) / 10, y: 420 })) });
+      await passo('touchStart', 0);
+      for (let i = 1; i <= 10; i++) await passo('touchMove', i);
+      await passo('touchEnd');
+    };
+    await mover([300, 120]);
+    await expect(caixa).toContainText('2 / 9');
+    await mover([165, 105], [225, 285]);
+    await expect.poll(() => page.evaluate(() => window.visualViewport.scale)).toBeGreaterThan(1.5);
+    const esquerda = () => page.evaluate(() => window.visualViewport.offsetLeft);
+    const antes = await esquerda();
+    await mover([300, 120]); // com zoom, o dedo move a imagem
+    await expect.poll(esquerda).toBeGreaterThan(antes + 10);
+    await expect(caixa).toContainText('2 / 9');
+    await ctx.close();
+  });
+
   test('os filtros e a busca de projetos funcionam', async ({ page }) => {
     await page.goto('/projects.html#cat=jornada');
     const visiveis = page.locator('[data-projects] > article:not([hidden])');
     await expect(visiveis).toHaveCount(4);
     await page.getByRole('button', { name: /^Todos/ }).click();
-    await expect(visiveis).toHaveCount(19);
+    await expect(visiveis).toHaveCount(28);
     await page.getByRole('searchbox').fill('termo que não existe');
     await expect(page.locator('[data-empty]')).toBeVisible();
     await page.locator('[data-clear]').click();
-    await expect(visiveis).toHaveCount(19);
+    await expect(visiveis).toHaveCount(28);
+    await page.getByRole('button', { name: /^Plataforma e integrações/ }).click();
+    await expect(visiveis).toHaveCount(4);
+  });
+
+  test('o fluxo do case fica em linha no computador e empilhado no celular', async ({ page }) => {
+    const topos = () => page.locator('.fluxo > li').evaluateAll((ls) => ls.map((l) => Math.round(l.getBoundingClientRect().top)));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/canal-denuncias.html');
+    const emLinha = await topos();
+    expect(emLinha).toHaveLength(5);
+    expect(new Set(emLinha).size).toBe(1);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const empilhado = await topos();
+    expect(empilhado).toEqual([...new Set(empilhado)].sort((a, b) => a - b));
+    expect(empilhado).toHaveLength(5);
   });
 
   test('"Voltar ao topo" não desfaz o filtro', async ({ page }) => {
@@ -132,15 +173,20 @@ test.describe('interações', () => {
     await expect(visiveis).toHaveCount(4);
   });
 
-  test('cada tecnologia da stack leva exatamente aos cases que ela anuncia', async ({ page }) => {
+  test('cada tecnologia da stack leva exatamente aos cases que ela anuncia', async ({ page, context }) => {
     await page.goto('/index.html');
     const links = await page.locator('#stack a.chip').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), parseInt(a.querySelector('small').textContent, 10)]));
     expect(links.length).toBeGreaterThan(8);
-    for (const [href, n] of links) {
-      await page.goto('about:blank');
-      await page.goto(`/${href}`);
-      await expect(page.locator('[data-projects] > article:not([hidden])'), href).toHaveCount(n);
-    }
+    // quatro abas dividem a lista: em uma só, o teste chega perto do tempo limite
+    await Promise.all(Array.from({ length: 4 }, async () => {
+      const aba = await context.newPage();
+      for (let link; (link = links.shift());) {
+        const [href, n] = link;
+        await aba.goto('about:blank');
+        await aba.goto(`/${href}`);
+        await expect(aba.locator('[data-projects] > article:not([hidden])'), href).toHaveCount(n);
+      }
+    }));
   });
 
   test('o índice da plataforma troca a prévia com o mouse e com o teclado', async ({ page }) => {
