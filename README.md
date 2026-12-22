@@ -21,6 +21,7 @@ partials/               head, header e footer comuns a todas as páginas
 scripts/                utilitários em PowerShell (usam o Microsoft Edge do Windows)
 testes/                 verificador, testes de navegador, prévia e capturas
 docs/                   roadmap, decisões, tecnologias e histórico
+documentos/             material bruto do autor; ignorado pelo git, nunca publicar
 .claude/                skills, revisores e verificação automática do Claude Code
 ```
 

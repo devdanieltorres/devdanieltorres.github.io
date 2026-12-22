@@ -114,6 +114,14 @@ A ordem segue dependência e impacto: primeiro a rede de proteção, depois o qu
 - **Depende de:** todas.
 - **Pronto quando:** os achados relevantes estão corrigidos e o resto está registrado como pendência.
 
+### Fase 7: conteúdo do LinkedIn e projetos novos
+
+- **Objetivo:** pôr o site em dia com o perfil do autor, que tinha ficado à frente dele.
+- **Melhorias:** nove cases, textos da home e do currículo, stack, dados estruturados e endereço do LinkedIn.
+- **Depende de:** Fases 1 a 5 (verificador, tarjas e roteiro de case).
+- **Riscos:** capturas novas com dados reais e afirmação sem fonte; por isso, tudo passa por tarja, revisão de privacidade e conferência com o texto do autor.
+- **Pronto quando:** 28 cases no verificador, testes sem falha e site publicado.
+
 ## Avaliado e deixado de fora
 
 | Ideia | Motivo |
@@ -124,4 +132,6 @@ A ordem segue dependência e impacto: primeiro a rede de proteção, depois o qu
 | Formulário de contato | Depende de serviço externo; e-mail e WhatsApp já funcionam |
 | Análise de visitas | Decisão do dono do site: envolve terceiros e LGPD |
 | Versão em inglês | Boa ideia, mas é conteúdo profissional que precisa de aprovação do autor |
+| Capas azuis usadas no LinkedIn | Destoam da identidade do site; o fluxo que elas mostram virou o componente `.fluxo` |
+| Case de avaliação de desempenho e PDI | Escolha do autor |
 | Imagem ou esquema no hero | Já testado e removido em 16/10/2026, por escolha de uma composição tipográfica |

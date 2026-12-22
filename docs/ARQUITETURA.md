@@ -18,7 +18,7 @@ O visitante recebe só HTML, CSS, um arquivo JavaScript, fontes e imagens do pr�
 ## Decisões
 
 ### Continuar sem build
-O conteúdo muda pouco e cabe em 23 páginas. Um gerador resolveria a repetição do layout, que `sync-layout.ps1` já resolve, e custaria a prévia direto do disco. **Rever se** o site ganhar conteúdo em outro idioma ou passar de umas 40 páginas.
+O conteúdo muda pouco e cabe em 32 páginas. Um gerador resolveria a repetição do layout, que `sync-layout.ps1` já resolve, e custaria a prévia direto do disco. **Rever se** o site ganhar conteúdo em outro idioma ou passar de umas 40 páginas.
 
 ### Consistência por verificação, não por geração
 Contagens, pager, trilhas, metadados e índice da home continuam escritos à mão no HTML, onde são fáceis de ler e editar. `testes/verificar.mjs` compara tudo e diz arquivo e motivo. É um script só, sem dependências, em menos de um segundo.
@@ -50,6 +50,14 @@ Papel usa sempre as cores claras, qualquer que seja o tema. Grades aninhadas vir
 - **Stack:** cada tecnologia citada em algum case vira link para a lista filtrada, com a contagem. As que nenhum case cita levam o nome do empregador onde foram usadas. O verificador lê a ficha e a seção Tecnologias de cada case, então o número não pode ser inflado.
 - **Índice da plataforma:** a tabela da home mostra os módulos e quem usa cada um, conforme o campo "Perfis" de cada case.
 
+- **Perfis fora das três colunas:** o índice da home tem Colaborador, Gestão, RH e "Outros perfis". Um case com "Todos os perfis" marca as três primeiras e mostra "Demais áreas" na última. O verificador confere as duas pontas.
+
+### Fluxo do case em HTML, não em imagem
+Os cases novos explicam o caminho do processo com `.fluxo`: uma lista ordenada, com setas feitas em CSS e sem texto para o leitor de tela. Fica em linha a partir de 1100 px e empilhada abaixo disso. Acompanha o tema, é lida, traduzida e impressa como texto, o que uma imagem não faria.
+
+### Capturas de formatos diferentes
+A moldura `.browser` corta toda imagem na mesma proporção larga (1900 × 908), que alinha a galeria. `.browser--inteira` mostra a captura toda e `.browser--celular` mostra o topo de telas de telefone em 3:4, sem esticar até a coluna, e `.browser--estreita` faz o mesmo com janelas pequenas. A capa de `modernizacao-php` junta duas capturas reais de celular em uma imagem larga, para caber no card e no cartão de compartilhamento.
+
 ### Hero tipográfico
 Uma ilustração técnica já foi testada e retirada pelo autor. A evolução ficou na escala do título.
 
@@ -58,8 +66,8 @@ Uma ilustração técnica já foi testada e retirada pelo autor. A evolução fi
 | Camada | O que cobre | Tempo |
 |---|---|---|
 | `testes/verificar.mjs` | consistência entre arquivos, metadados, imagens, dados estruturados, CSP, codificação | menos de 1 s |
-| `testes/paginas.spec.mjs` | toda página nos dois temas: axe (WCAG 2.2 AA e boas práticas), console, rede externa; largura de 320 a 1440 px | cerca de 30 s |
-| `testes/comportamento.spec.mjs` | tema, menu, filtros, busca, índice, letreiro, lightbox, copiar, falha do JavaScript, sem JavaScript, `file://`, movimento reduzido | cerca de 20 s |
+| `testes/paginas.spec.mjs` | toda página nos dois temas: axe (WCAG 2.2 AA e boas práticas), console, rede externa; largura de 320 a 1440 px | cerca de 40 s |
+| `testes/comportamento.spec.mjs` | tema, menu, filtros, busca, índice, fluxo do case, letreiro, lightbox, copiar, falha do JavaScript, sem JavaScript, `file://`, movimento reduzido | cerca de 20 s |
 | `testes/capturas.mjs` | imagens para revisão visual (não reprova sozinho) | cerca de 20 s para 4 páginas |
 
 Usam o navegador já instalado: Edge no Windows, Chrome no GitHub Actions. O workflow só verifica; a publicação continua sendo o push na `main`.

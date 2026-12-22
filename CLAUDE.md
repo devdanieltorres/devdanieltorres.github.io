@@ -66,6 +66,7 @@ Decisions and their reasons are in `docs/ARQUITETURA.md`; roadmap and history in
 One file in cascade layers: `@layer reset, tokens, base, layout, components, utilities`, with page-transition, reduced-motion and print rules unlayered at the end. Put new rules in the right layer.
 
 - Dark is the default theme. Any new colour token needs a value in both theme blocks. Use tokens, not literal colours.
+- Case screenshots sit in `.browser` (cropped to 1900×908), `.browser--inteira` (whole image) `.browser--celular` (phone) or `.browser--estreita` (small dialog, not stretched). `.fluxo` is an ordered list drawn as a process diagram.
 - Scroll-driven animation goes inside `@supports` and `prefers-reduced-motion: no-preference`; the page must be complete without it.
 - Fonts are local, in `assets/fontes/`.
 
@@ -75,7 +76,7 @@ A single classic `defer` script: one IIFE, ES5 style, no dependencies. Every fea
 
 ### Images and privacy
 
-The screenshots come from a production HR system and the repo is public. Names, IDs, CPF, phone numbers, signatures, amounts, health data and company names must be redacted **before** an image enters the repo; follow `tarjar-capturas`. Never commit raw captures (PNG) or the `doc.txt` drafts, and never write in docs or commits which data was exposed or where.
+The screenshots come from a production HR system and the repo is public. Names, IDs, CPF, phone numbers, signatures, amounts, health data and company names must be redacted **before** an image enters the repo; follow `tarjar-capturas`. Never commit raw captures (PNG), the `doc.txt` drafts or anything from `documentos/` (the author's raw material, gitignored), and never write in docs or commits which data was exposed or where.
 
 - `NN.webp` is full size (1900 px wide), `NN-960.webp` the thumbnail. Keep `width`/`height` in the HTML matching the file's ratio. Alt text of a redacted image ends with "(dados ocultados)".
 - Older unredacted captures are still in the public git history. `README.md` documents the purge; it is irreversible and rewrites every commit, so only run it when explicitly asked.

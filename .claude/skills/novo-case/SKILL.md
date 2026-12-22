@@ -14,8 +14,10 @@ O verificador (`node testes/verificar.mjs`) acusa quase todo esquecimento abaixo
    - `<title>`, `description` (50 a 170 caracteres), canonical e todos os `og:*`, inclusive `og:image:alt`;
    - o `BreadcrumbList` em JSON-LD e a trilha visível, que precisam ser iguais;
    - `<h1>` em uma linha só, ficha (`Perfis` separados por ` · `), textos, imagens e `view-transition-name: capa-<slug>`;
+   - na Solução, o caminho do processo em `<ol class="fluxo">`, quatro a seis passos curtos (veja `recrutamento-selecao.html`);
+   - moldura conforme a captura: `.browser` corta em 1900 × 908, `.browser--inteira` mostra tudo, `.browser--celular` é para telefone (3:4, a partir do topo) e `.browser--estreita` não deixa uma janela pequena esticar;
    - textos alternativos: descreva a tela e termine com "(dados ocultados)" se houve tarja.
-4. **Liste em `projects.html`:** card com `data-category` (um dos filtros existentes), `data-tec` com as tecnologias que o case cita na ficha ou na seção Tecnologias, `data-tags` para busca, e o mesmo nome do `<h1>`.
+4. **Liste em `projects.html`:** card com `data-category` (um dos filtros existentes), `data-tec` com as tecnologias que o case cita na ficha ou na seção Tecnologias, `data-tags` para busca, e o mesmo nome do `<h1>`. Tecnologia ou perfil que o verificador ainda não conhece entra em `CITA` ou `COLUNA`, em `testes/verificar.mjs`.
 5. **Ligue o pager:** os links "Anterior" e "Próximo" do case novo e dos dois vizinhos seguem a ordem dos cards, em anel.
 6. **Atualize a home:** linha no índice "Uma plataforma" (mesma ordem dos cards, colunas conforme `Perfis`), números nos chips da stack e as contagens de projetos. O verificador lista cada número errado em `index.html`, `projects.html`, `curriculo.html` e `scripts/gerar-og.ps1`.
 7. **Feche:**

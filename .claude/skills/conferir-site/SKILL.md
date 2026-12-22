@@ -12,7 +12,7 @@ Do mais barato ao mais caro. Pare e corrija no primeiro que falhar.
    ```
    node testes/verificar.mjs
    ```
-2. **Testes de navegador** (cerca de 30 s; `npm ci` na primeira vez). Rode as duas partes ao mesmo tempo:
+2. **Testes de navegador** (cerca de 40 s; `npm ci` na primeira vez). Rode as duas partes ao mesmo tempo:
    ```
    npx playwright test paginas --workers=5 --output test-results/a
    npx playwright test comportamento --workers=3 --output test-results/b
@@ -22,6 +22,7 @@ Do mais barato ao mais caro. Pare e corrija no primeiro que falhar.
    ```
    node testes/capturas.mjs <páginas alteradas>
    ```
+   Muitas páginas: divida em partes simultâneas, cada uma com a sua porta (`--porta=4176`, `--porta=4177`).
    Abra as imagens de `previas/`, ou passe os caminhos ao agente `revisor-visual` quando forem muitas. Mudou animação? As capturas são feitas com movimento reduzido: confira também no navegador.
 4. **Desempenho**, só quando mudar `<head>`, fontes, imagens da primeira tela ou `main.js`. Meça com o Lighthouse do navegador (modo anônimo, celular) na página servida, sem outros testes rodando junto, e compare com a tabela de `docs/PROGRESSO.md`.
 

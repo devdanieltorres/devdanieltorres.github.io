@@ -14,10 +14,10 @@ Nomes de pessoas, matrícula, CPF, telefone, e-mail, assinatura, foto, valores d
 
 ## Passos
 
-1. Os originais ficam fora do repositório, em `..\portfolio-originais\projetos\<pasta>\N.png` (outro lugar: `-Origem` e `-Destino`). Os nomes precisam ser números: qualquer outro vira `01`.
+1. Os originais ficam fora do repositório, em `..\portfolio-originais\projetos\<pasta>\N.png` (outro lugar: `-Origem` e `-Destino`). O nome começa com o número da imagem (`3.png` ou `03_triagem.png` viram `03.webp`); arquivos `00_*` são ignorados. Material entregue em `documentos/` também serve de origem: a pasta está no `.gitignore` e nunca é publicada.
 2. Amplie cada captura antes de decidir. Texto ilegível na miniatura costuma ser legível em 1900 px.
 3. Registre os retângulos em `scripts\tarjas.json`, com a chave `"<pasta>/<N>.png"` e `[x, y, largura, altura]` em pixels do original. A cor é tirada do fundo em volta; se a tarja ficar clara demais ou deixar o texto transparecer, force com um quinto valor `"#rrggbb"`. Use sempre cor sólida, nunca desfoque ou pixelização, que podem ser revertidos.
-4. Se a pasta é nova, acrescente-a ao `$mapa` de `scripts\otimizar-imagens.ps1`.
+4. Se a pasta é nova, acrescente-a ao `$mapa` de `scripts\otimizar-imagens.ps1`. Captura que não vai ao ar entra em `$ignorar`, para não voltar na próxima conversão.
 5. Gere:
    ```
    powershell -ExecutionPolicy Bypass -File scripts\tarjar-imagens.ps1 -Somente "<pasta>"

@@ -14,7 +14,8 @@ O que foi feito em cada fase do [roadmap](EVOLUCAO.md), como foi conferido e o q
 | 4. Alcance | concluída |
 | 5. Projeto pronto para agentes | concluída |
 | 6. Revisão independente | concluída |
-| Publicação | pendente: nada foi commitado nem enviado ao GitHub |
+| 7. Conteúdo do LinkedIn e projetos novos | concluída |
+| Publicação | push na `main` em 22/12/2026 |
 
 ### Antes e depois
 
@@ -29,12 +30,14 @@ Lighthouse, perfil de celular, servidor local. Notas na ordem Performance / Aces
 
 O tempo varia alguns décimos de uma medição para outra. São números de laboratório, não de visitantes.
 
+Nova medição depois da Fase 7, no mesmo dia: Performance 97 a 100 e as outras três notas em 100, com LCP entre 1,4 e 1,7 s. A versão anterior, medida nas mesmas condições, deu 99 e 1,7 s na home: a diferença para a tabela é da máquina, não do conteúdo novo.
+
 | Verificação | Antes | Depois |
 |---|---|---|
 | Regras do axe violadas | 4 | 0, em todas as páginas e nos dois temas |
 | Páginas com rolagem horizontal em 320 px | 10 | 0 |
 | Requisições a terceiros | fontes do Google | nenhuma |
-| Testes automáticos | nenhum | verificador estático e 61 testes de navegador |
+| Testes automáticos | nenhum | verificador estático e 81 testes de navegador |
 
 ## Fase 1: fundação confiável (21/12/2026)
 
@@ -79,19 +82,24 @@ O que elas acharam e foi corrigido:
 
 Os quatro testes novos foram rodados também contra uma cópia com os defeitos antigos, e falharam como deviam.
 
+## Fase 7: conteúdo do LinkedIn e projetos novos (22/12/2026)
+
+- **Feito:** nove cases novos, 28 no total, com filtro "Plataforma e integrações"; home, currículo e PDF reescritos a partir do perfil novo do LinkedIn, com SQL Server como banco principal, integração com ERP, IA e as experiências anteriores; endereço novo do LinkedIn em todas as páginas e no cartão de contato; diagrama `.fluxo` na solução dos cases novos.
+- **Corrigido pela revisão:** a imagem aberta no celular não ampliava com dois dedos (defeito antigo, agora com teste); telas de telefone e janelas pequenas esticavam na galeria; textos que iam além do que o autor escreveu; datas do trabalho que pareciam datas do produto.
+- **Conferido:** privacidade das imagens novas, visual, e fatos contra o texto do autor, cada um por um revisor separado; verificador, testes de navegador e Lighthouse.
+- **Arquivos:** os nove `<slug>.html`, `index.html`, `projects.html`, `curriculo.html`, `main.css`, `assets/projetos/`, `assets/img/og/`, `scripts/`, `testes/`.
+
 ## Pendências
 
 **Dependem do autor**
 
-- Commitar e publicar. As imagens e os cartões novos só valem para o visitante depois do push.
 - Decidir sobre a limpeza do histórico do git, descrita no `README.md`. É irreversível.
-- Responder às dúvidas de conteúdo levantadas na revisão.
+- Responder às dúvidas de conteúdo dos cases antigos, levantadas na revisão.
 
 **Não verificado**
 
-- O workflow do GitHub Actions nunca rodou: depende do primeiro push.
 - Leitor de tela real e uso por pessoas. Firefox e Safari ficam fora dos testes automáticos.
-- Impressão de `projects.html` e dos outros 18 cases, que usam as mesmas regras de CSS.
+- Impressão de `projects.html` e dos outros 27 cases, que usam as mesmas regras de CSS.
 
 **Ideias para depois**
 
