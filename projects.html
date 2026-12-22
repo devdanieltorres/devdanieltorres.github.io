@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <title>Projetos — Daniel Torres</title>
-    <meta name="description" content="19 projetos reais de Daniel Torres: dashboards, integrações, fluxos operacionais, assinatura eletrônica, automação e redesign de interfaces.">
+    <meta name="description" content="19 projetos reais de Daniel Torres: dashboards, integrações, fluxos operacionais, assinatura eletrônica e redesign de interfaces.">
     <link rel="canonical" href="https://devdanieltorres.github.io/projects.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
@@ -12,21 +12,34 @@
     <meta property="og:description" content="19 projetos reais em produção, com contexto, solução, telas e resultados.">
     <meta property="og:url" content="https://devdanieltorres.github.io/projects.html">
     <meta property="og:image" content="https://devdanieltorres.github.io/assets/img/og/home.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Daniel Torres, desenvolvedor full-stack: software que resolve, do banco de dados à interface">
     <meta name="twitter:card" content="summary_large_image">
     <!-- layout:head -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-FmGTueso0RD8oXcim5Ght7CpHp7/Y0XFT2GzGsWixdM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="theme-color" content="#0f0d0a">
     <meta name="color-scheme" content="dark light">
     <meta name="author" content="Daniel Torres">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap">
+    <link rel="preload" href="assets/fontes/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fontes/geist.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/main.css">
-    <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}})();</script>
+    <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}addEventListener('load',function(){if(!d.hasAttribute('data-pronto'))d.classList.remove('js')})})();</script>
     <script src="assets/js/main.js" defer></script>
     <!-- /layout:head -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://devdanieltorres.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://devdanieltorres.github.io/projects.html" }
+      ]
+    }
+    </script>
 </head>
 <body>
     <!-- layout:header -->
@@ -45,6 +58,7 @@
         <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
         <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
         <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+        <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></symbol>
         <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
         <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
         <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
@@ -67,9 +81,9 @@
 
     <header class="site-header">
       <div class="container site-header__inner">
-        <a class="brand" href="index.html" aria-label="Daniel Torres, página inicial">
+        <a class="brand" href="index.html">
           <span class="brand__mark" aria-hidden="true">DT</span>
-          <span class="brand__text">Daniel Torres <small>dev full-stack</small></span>
+          <span class="brand__text">Daniel Torres <small>dev full-stack</small></span><span class="visually-hidden">: página inicial</span>
         </a>
         <nav class="nav" aria-label="Principal">
           <ul role="list">
@@ -77,6 +91,7 @@
             <li><a href="index.html#experiencia">Experiência</a></li>
             <li><a href="index.html#stack">Stack</a></li>
             <li><a href="projects.html" data-nav="projects">Projetos</a></li>
+            <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
             <li><a href="index.html#contato">Contato</a></li>
           </ul>
         </nav>
@@ -104,6 +119,7 @@
           <li><a href="index.html#experiencia">Experiência</a></li>
           <li><a href="index.html#stack">Stack</a></li>
           <li><a href="projects.html" data-nav="projects">Projetos</a></li>
+          <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
           <li><a href="index.html#contato">Contato</a></li>
         </ul>
         <div class="mobile-nav__cta">
@@ -144,11 +160,12 @@
             </div>
             <p class="results-count" data-count aria-live="polite">Mostrando 19 de 19 projetos</p>
 
+            <h2 class="visually-hidden">Lista de projetos</h2>
             <div class="projects-grid" data-projects>
 
-                <article class="project-card plate-hover" data-category="saude" data-tags="nr-01 google charts irpg risco questionario">
+                <article class="project-card plate-hover" data-category="saude" data-tags="nr-01 google charts irpg risco questionario" data-tec="PHP, MVC, SQL, JavaScript, jQuery, HTML/CSS, Google Charts">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / psicossocial</span></div>
-                        <img src="assets/projetos/psicosocial/05-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Painel psicossocial com indicadores de risco" style="view-transition-name: capa-psicosocial">
+                        <img src="assets/projetos/psicosocial/05-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Painel psicossocial com indicadores de risco (dados ocultados)" style="view-transition-name: capa-psicosocial">
                     </div></div>
                     <div class="project-card__body">
                         <span class="project-card__cat">Saúde e segurança</span>
@@ -158,21 +175,21 @@
                     </div>
                 </article>
 
-                <article class="project-card plate-hover" data-category="atendimento" data-tags="chat chamados suporte analytics ajax">
+                <article class="project-card plate-hover" data-category="atendimento" data-tags="chat chamados suporte analytics ajax" data-tec="PHP, MVC, JavaScript, jQuery, AJAX, HTML/CSS, Bootstrap">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / atendimentos</span></div>
-                        <img src="assets/projetos/central-atendimentos/05-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Painel analítico de atendimentos" style="view-transition-name: capa-central-atendimentos">
+                        <img src="assets/projetos/central-atendimentos/05-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Painel analítico de atendimentos (dados ocultados)" style="view-transition-name: capa-central-atendimentos">
                     </div></div>
                     <div class="project-card__body">
                         <span class="project-card__cat">Atendimento</span>
                         <h3><a href="central-atendimentos.html">Central de atendimentos</a></h3>
-                        <p>Abertura de solicitações, chat por chamado e painel analítico com filtros por perfil.</p>
+                        <p>Abertura de solicitações, chat por chamado e painel analítico com filtros e acesso por perfil.</p>
                         <div class="project-card__foot"><div class="chips"><span class="chip">PHP</span><span class="chip">AJAX</span></div><span class="project-card__go" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span></div>
                     </div>
                 </article>
 
-                <article class="project-card plate-hover" data-category="saude" data-tags="atestados ssma chat chart.js medico">
+                <article class="project-card plate-hover" data-category="saude" data-tags="atestados ssma chat chart.js medico" data-tec="PHP, MVC, JavaScript, jQuery, AJAX, HTML/CSS, Bootstrap, Chart.js">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>ssma / atestados</span></div>
-                        <img src="assets/projetos/gestao-atestados/08-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Estatísticas de atestados" style="view-transition-name: capa-gestao-atestados">
+                        <img src="assets/projetos/gestao-atestados/08-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Estatísticas de atestados (dados ocultados)" style="view-transition-name: capa-gestao-atestados">
                     </div></div>
                     <div class="project-card__body">
                         <span class="project-card__cat">Saúde e segurança</span>
@@ -182,9 +199,9 @@
                     </div>
                 </article>
 
-                <article class="project-card plate-hover" data-category="pessoas" data-tags="headcount planejado realizado filial centro de custo sql">
+                <article class="project-card plate-hover" data-category="pessoas" data-tags="headcount planejado realizado filial centro de custo sql" data-tec="PHP, MVC, SQL, JavaScript, HTML/CSS">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / controle-de-quadro</span></div>
-                        <img src="assets/projetos/controle-quadro/02-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Painel de controle de quadro" style="view-transition-name: capa-controle-quadro">
+                        <img src="assets/projetos/controle-quadro/02-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Painel de controle de quadro (dados ocultados)" style="view-transition-name: capa-controle-quadro">
                     </div></div>
                     <div class="project-card__body">
                         <span class="project-card__cat">Gestão de pessoas</span>
@@ -194,9 +211,9 @@
                     </div>
                 </article>
 
-                <article class="project-card plate-hover" data-category="jornada" data-tags="escala folgas turno frequencia jquery edicao inline">
+                <article class="project-card plate-hover" data-category="jornada" data-tags="escala folgas turno frequencia jquery edicao inline" data-tec="PHP, MVC, SQL, JavaScript, jQuery, AJAX, HTML/CSS, Bootstrap">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>gestor / escala</span></div>
-                        <img src="assets/projetos/escala-folgas/01-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Grade de escala de folgas" style="view-transition-name: capa-escala-folgas">
+                        <img src="assets/projetos/escala-folgas/01-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Grade de escala de folgas (dados ocultados)" style="view-transition-name: capa-escala-folgas">
                     </div></div>
                     <div class="project-card__body">
                         <span class="project-card__cat">Jornada e ponto</span>
@@ -206,9 +223,9 @@
                     </div>
                 </article>
 
-                <article class="project-card plate-hover" data-category="dashboards" data-tags="indicadores equipe busca colaboradores lideranca">
+                <article class="project-card plate-hover" data-category="dashboards" data-tags="indicadores equipe busca colaboradores lideranca" data-tec="PHP, MVC, JavaScript, jQuery, HTML/CSS, Bootstrap">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / inicio</span></div>
-                        <img src="assets/projetos/tela-inicial-rh/05-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Área inicial do RH com atalhos e pendências" style="view-transition-name: capa-tela-inicial-rh">
+                        <img src="assets/projetos/tela-inicial-rh/05-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Área inicial do RH com atalhos e pendências (dados ocultados)" style="view-transition-name: capa-tela-inicial-rh">
                     </div></div>
                     <div class="project-card__body">
                         <span class="project-card__cat">Dashboards</span>
@@ -218,21 +235,21 @@
                     </div>
                 </article>
 
-                <article class="project-card plate-hover" data-category="dashboards" data-tags="projetos fluxo fase drill-down chart.js">
+                <article class="project-card plate-hover" data-category="dashboards" data-tags="projetos fluxo fase drill-down chart.js" data-tec="PHP, MVC, SQL, JavaScript, Chart.js">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / gestao-de-projetos</span></div>
-                        <img src="assets/projetos/gestao-projetos/02-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Visão geral de projetos com gráficos de status" style="view-transition-name: capa-gestao-projetos">
+                        <img src="assets/projetos/gestao-projetos/02-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Visão geral de projetos com gráficos de status (dados ocultados)" style="view-transition-name: capa-gestao-projetos">
                     </div></div>
                     <div class="project-card__body">
                         <span class="project-card__cat">Dashboards</span>
                         <h3><a href="gestao-projetos.html">Gestão de projetos</a></h3>
-                        <p>Painel hierárquico com drill-down de projeto para fluxo e fase, para achar gargalos.</p>
+                        <p>Painel hierárquico com drill-down de projeto a fluxo e fase, que ajuda a achar gargalos.</p>
                         <div class="project-card__foot"><div class="chips"><span class="chip">PHP</span><span class="chip">Chart.js</span></div><span class="project-card__go" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span></div>
                     </div>
                 </article>
 
-                <article class="project-card plate-hover" data-category="pessoas" data-tags="recrutamento indicacao vagas datatables exportacao curriculo">
+                <article class="project-card plate-hover" data-category="pessoas" data-tags="recrutamento indicacao vagas datatables exportacao curriculo" data-tec="PHP, MVC, SQL, JavaScript, jQuery, HTML/CSS, Bootstrap, DataTables">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>colaborador / indicacao</span></div>
-                        <img src="assets/projetos/indicacao-vagas/04-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Formulário de indicação de candidato" style="view-transition-name: capa-indicacao-vagas">
+                        <img src="assets/projetos/indicacao-vagas/04-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Formulário de indicação de candidato (dados ocultados)" style="view-transition-name: capa-indicacao-vagas">
                     </div></div>
                     <div class="project-card__body">
                         <span class="project-card__cat">Gestão de pessoas</span>
@@ -242,7 +259,7 @@
                     </div>
                 </article>
 
-                <article class="project-card plate-hover" data-category="pessoas" data-tags="anotacoes ocorrencias advertencias feedback historico chart.js">
+                <article class="project-card plate-hover" data-category="pessoas" data-tags="anotacoes ocorrencias advertencias feedback historico chart.js" data-tec="PHP, MVC, JavaScript, jQuery, HTML/CSS, Bootstrap, Chart.js">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / anotacoes</span></div>
                         <img src="assets/projetos/anotacoes-colaborador/03-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Histórico de anotações com filtros (dados ocultados)" style="view-transition-name: capa-anotacoes-colaborador">
                     </div></div>
@@ -254,9 +271,9 @@
                     </div>
                 </article>
 
-                <article class="project-card plate-hover" data-category="assinatura" data-tags="documentos assinados dashboard filtros chart.js datatables">
+                <article class="project-card plate-hover" data-category="assinatura" data-tags="documentos assinados dashboard filtros chart.js datatables" data-tec="PHP, MVC, SQL, JavaScript, jQuery, AJAX, HTML/CSS, Bootstrap, DataTables, Chart.js">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / documentos</span></div>
-                        <img src="assets/projetos/documentos-assinados/02-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Gráfico de documentos assinados e pendentes" style="view-transition-name: capa-documentos-assinados">
+                        <img src="assets/projetos/documentos-assinados/02-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Gráfico de documentos assinados e pendentes (dados ocultados)" style="view-transition-name: capa-documentos-assinados">
                     </div></div>
                     <div class="project-card__body">
                         <span class="project-card__cat">Assinatura eletrônica</span>
@@ -266,9 +283,9 @@
                     </div>
                 </article>
 
-                <article class="project-card plate-hover" data-category="atendimento" data-tags="avaliacao satisfacao feedback chart.js paginacao">
+                <article class="project-card plate-hover" data-category="atendimento" data-tags="avaliacao satisfacao feedback chart.js paginacao" data-tec="PHP, MVC, SQL, JavaScript, jQuery, HTML/CSS, Chart.js">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>colaborador / avaliacao</span></div>
-                        <img src="assets/projetos/avaliacao-atendimento/01-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Formulário de avaliação de atendimento" style="view-transition-name: capa-avaliacao-atendimento">
+                        <img src="assets/projetos/avaliacao-atendimento/01-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Formulário de avaliação de atendimento (dados ocultados)" style="view-transition-name: capa-avaliacao-atendimento">
                     </div></div>
                     <div class="project-card__body">
                         <span class="project-card__cat">Atendimento</span>
@@ -278,7 +295,7 @@
                     </div>
                 </article>
 
-                <article class="project-card plate-hover" data-category="assinatura" data-tags="holerite demonstrativo pdf soap assinatura">
+                <article class="project-card plate-hover" data-category="assinatura" data-tags="holerite demonstrativo pdf soap assinatura" data-tec="PHP, MVC, SOAP">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>colaborador / demonstrativo</span></div>
                         <img src="assets/projetos/assinatura-documentos/03-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Demonstrativo de pagamento (dados ocultados)" style="view-transition-name: capa-assinatura-documentos">
                     </div></div>
@@ -290,9 +307,9 @@
                     </div>
                 </article>
 
-                <article class="project-card plate-hover" data-category="jornada" data-tags="banco de horas saldos relatorio select2 datatables">
+                <article class="project-card plate-hover" data-category="jornada" data-tags="banco de horas saldos relatorio select2 datatables" data-tec="PHP, MVC, JavaScript, jQuery, AJAX, HTML/CSS, DataTables, Select2">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / banco-de-horas</span></div>
-                        <img src="assets/projetos/banco-horas/02-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Painel de saldos de banco de horas" style="view-transition-name: capa-banco-horas">
+                        <img src="assets/projetos/banco-horas/02-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Painel de saldos de banco de horas (dados ocultados)" style="view-transition-name: capa-banco-horas">
                     </div></div>
                     <div class="project-card__body">
                         <span class="project-card__cat">Jornada e ponto</span>
@@ -302,7 +319,7 @@
                     </div>
                 </article>
 
-                <article class="project-card plate-hover" data-category="jornada" data-tags="batidas ponto marcacoes comprovante select2 datatables">
+                <article class="project-card plate-hover" data-category="jornada" data-tags="batidas ponto marcacoes comprovante select2 datatables" data-tec="PHP, MVC, SQL, JavaScript, jQuery, AJAX, HTML/CSS, DataTables, Select2">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / batidas</span></div>
                         <img src="assets/projetos/batidas-ponto/01-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Tabela de batidas de ponto (dados ocultados)" style="view-transition-name: capa-batidas-ponto">
                     </div></div>
@@ -314,9 +331,9 @@
                     </div>
                 </article>
 
-                <article class="project-card plate-hover" data-category="assinatura" data-tags="canvas html2canvas assinatura desenho png">
+                <article class="project-card plate-hover" data-category="assinatura" data-tags="canvas html2canvas assinatura desenho png" data-tec="PHP, MVC, JavaScript, jQuery, HTML/CSS">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>colaborador / assinatura</span></div>
-                        <img src="assets/projetos/cadastro-assinatura/02-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Área de desenho da assinatura" style="view-transition-name: capa-cadastro-assinatura">
+                        <img src="assets/projetos/cadastro-assinatura/02-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Área de desenho da assinatura (dados ocultados)" style="view-transition-name: capa-cadastro-assinatura">
                     </div></div>
                     <div class="project-card__body">
                         <span class="project-card__cat">Assinatura eletrônica</span>
@@ -326,9 +343,9 @@
                     </div>
                 </article>
 
-                <article class="project-card plate-hover" data-category="assinatura" data-tags="pendencias autoatendimento selectpicker termo">
+                <article class="project-card plate-hover" data-category="assinatura" data-tags="pendencias autoatendimento selectpicker termo" data-tec="PHP, JavaScript, HTML/CSS, Bootstrap">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>colaborador / documentos</span></div>
-                        <img src="assets/projetos/documentos-assinar/01-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Lista de documentos a assinar" style="view-transition-name: capa-documentos-assinar">
+                        <img src="assets/projetos/documentos-assinar/01-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Lista de documentos a assinar (dados ocultados)" style="view-transition-name: capa-documentos-assinar">
                     </div></div>
                     <div class="project-card__body">
                         <span class="project-card__cat">Assinatura eletrônica</span>
@@ -338,9 +355,9 @@
                     </div>
                 </article>
 
-                <article class="project-card plate-hover" data-category="comunicacao" data-tags="ui ux redesign dashboard colaborador antes depois">
+                <article class="project-card plate-hover" data-category="comunicacao" data-tags="ui ux redesign dashboard colaborador antes depois" data-tec="JavaScript, HTML/CSS">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>colaborador / inicio</span></div>
-                        <img src="assets/projetos/tela-inicial-colab/02-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Nova tela inicial do colaborador" style="view-transition-name: capa-tela-inicial-colab">
+                        <img src="assets/projetos/tela-inicial-colab/02-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Nova tela inicial do colaborador (dados ocultados)" style="view-transition-name: capa-tela-inicial-colab">
                     </div></div>
                     <div class="project-card__body">
                         <span class="project-card__cat">Comunicação e UX</span>
@@ -350,9 +367,9 @@
                     </div>
                 </article>
 
-                <article class="project-card plate-hover" data-category="comunicacao" data-tags="mural feed social publicacoes notificacoes">
+                <article class="project-card plate-hover" data-category="comunicacao" data-tags="mural feed social publicacoes notificacoes" data-tec="PHP, MVC, SQL, JavaScript, jQuery, AJAX, HTML/CSS, DataTables">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>social / publicar</span></div>
-                        <img src="assets/projetos/modulo-social/01-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Formulário de nova publicação" style="view-transition-name: capa-modulo-social">
+                        <img src="assets/projetos/modulo-social/01-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Formulário de nova publicação (dados ocultados)" style="view-transition-name: capa-modulo-social">
                     </div></div>
                     <div class="project-card__body">
                         <span class="project-card__cat">Comunicação e UX</span>
@@ -362,7 +379,7 @@
                     </div>
                 </article>
 
-                <article class="project-card plate-hover" data-category="jornada" data-tags="nao batidas ausencia ponto monitoramento">
+                <article class="project-card plate-hover" data-category="jornada" data-tags="nao batidas ausencia ponto monitoramento" data-tec="PHP, MVC, JavaScript, jQuery, AJAX, HTML/CSS, DataTables, Select2">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / batidas-atrasadas</span></div>
                         <img src="assets/projetos/batidas-atrasadas/01-960.webp" width="960" height="459" loading="lazy" decoding="async" alt="Lista de colaboradores sem batida (dados ocultados)" style="view-transition-name: capa-batidas-atrasadas">
                     </div></div>
@@ -411,7 +428,7 @@
           </ul>
         </nav>
         <a class="to-top" href="#conteudo"><svg width="14" height="14" aria-hidden="true"><use href="#i-arrow-up"/></svg>Voltar ao topo</a>
-        <p class="site-footer__note">Feito à mão — HTML, CSS e JS puros, sem build · Tipografia: Instrument Serif, Geist e Geist Mono</p>
+        <p class="site-footer__note"><span>Feito à mão — HTML, CSS e JS puros, sem build.</span> <span>Tipografia: Instrument Serif, Geist e Geist Mono.</span></p>
       </div>
     </footer>
     <!-- /layout:footer -->

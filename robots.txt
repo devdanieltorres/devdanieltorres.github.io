@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /scripts/
 Disallow: /partials/
+Disallow: /testes/
+Disallow: /docs/
 
 Sitemap: https://devdanieltorres.github.io/sitemap.xml

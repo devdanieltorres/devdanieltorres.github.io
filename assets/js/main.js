@@ -100,7 +100,8 @@
   spy($$('.toc a[href^="#"]'), '-20% 0px -70% 0px');
 
   /* ------------------------------------------------ revelar ao rolar --- */
-  var reveals = $$('.reveal, .reveal-mask');
+  // o hero fica de fora: anima só com CSS
+  var reveals = $$('.reveal, .reveal-mask').filter(function (el) { return !el.closest('.hero'); });
   if (reveals.length) {
     if ('IntersectionObserver' in window && !reduceMotion) {
       var rio = new IntersectionObserver(function (entries) {
@@ -133,15 +134,21 @@
   });
   $$('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
 
+  /* ------------------------------------------------------ imprimir --- */
+  $$('[data-print]').forEach(function (btn) {
+    btn.addEventListener('click', function () { window.print(); });
+  });
+
   /* ------------------------------------------------- copiar e-mail --- */
+  // a região viva precisa existir antes da mensagem para o leitor de tela anunciar
   var toast;
+  if ($('[data-copy]')) {
+    toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.setAttribute('role', 'status');
+    document.body.appendChild(toast);
+  }
   function showToast(msg) {
-    if (!toast) {
-      toast = document.createElement('div');
-      toast.className = 'toast';
-      toast.setAttribute('role', 'status');
-      document.body.appendChild(toast);
-    }
     toast.textContent = msg;
     toast.classList.add('is-visible');
     clearTimeout(showToast.t);
@@ -235,6 +242,35 @@
     });
   }
 
+  /* --------------------------------- prévia do índice da plataforma --- */
+  var previa = $('[data-previa-img]');
+  if (previa) {
+    var larga = window.matchMedia('(min-width: 1024px)');
+    var rotulo = $('[data-previa-rotulo]');
+    var pedida = '';
+    var linhas = $$('[data-previa]');
+    linhas[0].classList.add('is-ativa');
+    linhas.forEach(function (linha) {
+      var mostrar = function () {
+        if (!larga.matches) return; // a prévia só existe na tela larga
+        var src = 'assets/projetos/' + linha.getAttribute('data-previa') + '-960.webp';
+        if (src === pedida) return;
+        pedida = src;
+        linhas.forEach(function (l) { l.classList.toggle('is-ativa', l === linha); });
+        // troca só depois de carregar, para não piscar; ignora pedidos antigos
+        var nova = new Image();
+        nova.onload = function () {
+          if (src !== pedida) return;
+          previa.src = src;
+          rotulo.textContent = linha.getAttribute('data-rotulo');
+        };
+        nova.src = src;
+      };
+      linha.addEventListener('pointerenter', mostrar);
+      linha.addEventListener('focusin', mostrar);
+    });
+  }
+
   /* --------------------------------------------- filtros de projetos --- */
   var grid = $('[data-projects]');
   if (grid) {
@@ -247,7 +283,7 @@
     var norm = function (s) {
       return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     };
-    cards.forEach(function (c) { c._text = norm(c.textContent + ' ' + (c.getAttribute('data-tags') || '')); });
+    cards.forEach(function (c) { c._text = norm(c.textContent + ' ' + (c.getAttribute('data-tags') || '') + ' ' + (c.getAttribute('data-tec') || '')); });
 
     var apply = function () {
       var shown = 0, q = norm(state.q).trim();
@@ -262,8 +298,16 @@
     };
 
     var fromHash = function () {
+      // outras âncoras (a de "Voltar ao topo") não mexem no filtro
+      if (location.hash.length > 1 && !/^#(cat|busca)=/.test(location.hash)) return;
       var m = location.hash.match(/cat=([\w-]+)/);
       state.cat = m && buttons.some(function (b) { return b.getAttribute('data-filter') === m[1]; }) ? m[1] : 'todos';
+      // #busca=<termo>: usado pelos links da seção Stack
+      var b = location.hash.match(/busca=([^&]+)/);
+      if (b && search) {
+        try { search.value = decodeURIComponent(b[1]); } catch (e) { search.value = ''; }
+        state.q = search.value;
+      }
       apply();
     };
 
@@ -285,4 +329,8 @@
     window.addEventListener('hashchange', fromHash);
     fromHash();
   }
+
+  // Sinal para o script do <head>: sem ele (arquivo não carregou ou deu erro),
+  // a classe "js" sai no evento load e todo o conteúdo volta a aparecer.
+  root.setAttribute('data-pronto', '');
 })();

@@ -3,30 +3,44 @@
 <head>
     <meta charset="utf-8">
     <title>Gestão de projetos — Case | Daniel Torres</title>
-    <meta name="description" content="Gest&#227;o de projetos: painel hier&#225;rquico com drill-down de projeto para fluxo e fase, filtro por per&#237;odo e detalhe ass&#237;ncrono em modal.">
+    <meta name="description" content="Gestão de projetos: painel hierárquico com drill-down de projeto para fluxo e fase, filtro por período e detalhe assíncrono em modal.">
     <link rel="canonical" href="https://devdanieltorres.github.io/gestao-projetos.html">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Daniel Torres">
     <meta property="og:title" content="Gestão de projetos — case de Daniel Torres">
-    <meta property="og:description" content="Gest&#227;o de projetos: painel hier&#225;rquico com drill-down de projeto para fluxo e fase, filtro por per&#237;odo e detalhe ass&#237;ncrono em modal.">
+    <meta property="og:description" content="Gestão de projetos: painel hierárquico com drill-down de projeto para fluxo e fase, filtro por período e detalhe assíncrono em modal.">
     <meta property="og:url" content="https://devdanieltorres.github.io/gestao-projetos.html">
     <meta property="og:image" content="https://devdanieltorres.github.io/assets/img/og/gestao-projetos.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Gestão de projetos: título do case ao lado da captura principal do módulo">
     <meta name="twitter:card" content="summary_large_image">
     <!-- layout:head -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-FmGTueso0RD8oXcim5Ght7CpHp7/Y0XFT2GzGsWixdM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="theme-color" content="#0f0d0a">
     <meta name="color-scheme" content="dark light">
     <meta name="author" content="Daniel Torres">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap">
+    <link rel="preload" href="assets/fontes/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fontes/geist.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/main.css">
-    <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}})();</script>
+    <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}addEventListener('load',function(){if(!d.hasAttribute('data-pronto'))d.classList.remove('js')})})();</script>
     <script src="assets/js/main.js" defer></script>
     <!-- /layout:head -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://devdanieltorres.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://devdanieltorres.github.io/projects.html" },
+        { "@type": "ListItem", "position": 3, "name": "Gestão de projetos", "item": "https://devdanieltorres.github.io/gestao-projetos.html" }
+      ]
+    }
+    </script>
 </head>
 <body>
     <!-- layout:header -->
@@ -45,6 +59,7 @@
         <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
         <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
         <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+        <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></symbol>
         <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
         <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
         <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
@@ -67,9 +82,9 @@
 
     <header class="site-header">
       <div class="container site-header__inner">
-        <a class="brand" href="index.html" aria-label="Daniel Torres, página inicial">
+        <a class="brand" href="index.html">
           <span class="brand__mark" aria-hidden="true">DT</span>
-          <span class="brand__text">Daniel Torres <small>dev full-stack</small></span>
+          <span class="brand__text">Daniel Torres <small>dev full-stack</small></span><span class="visually-hidden">: página inicial</span>
         </a>
         <nav class="nav" aria-label="Principal">
           <ul role="list">
@@ -77,6 +92,7 @@
             <li><a href="index.html#experiencia">Experiência</a></li>
             <li><a href="index.html#stack">Stack</a></li>
             <li><a href="projects.html" data-nav="projects">Projetos</a></li>
+            <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
             <li><a href="index.html#contato">Contato</a></li>
           </ul>
         </nav>
@@ -104,6 +120,7 @@
           <li><a href="index.html#experiencia">Experiência</a></li>
           <li><a href="index.html#stack">Stack</a></li>
           <li><a href="projects.html" data-nav="projects">Projetos</a></li>
+          <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
           <li><a href="index.html#contato">Contato</a></li>
         </ul>
         <div class="mobile-nav__cta">
@@ -129,15 +146,16 @@
                 </dl>
             </div>
             <figure class="case-hero__cover" data-gallery>
-                <a href="assets/projetos/gestao-projetos/02.webp" data-lightbox data-caption="N&#237;vel 1: cards por projeto com gr&#225;fico de rosca da distribui&#231;&#227;o por status.">
+                <a href="assets/projetos/gestao-projetos/02.webp" data-lightbox data-caption="Nível 1: cards por projeto com gráfico de rosca da distribuição por status.">
                     <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / gestao-de-projetos</span></div>
-                        <img src="assets/projetos/gestao-projetos/02.webp" srcset="assets/projetos/gestao-projetos/02-960.webp 960w, assets/projetos/gestao-projetos/02.webp 1900w" sizes="(min-width: 1220px) 1180px, 100vw" width="1900" height="908" fetchpriority="high" alt="Vis&#227;o geral dos projetos com gr&#225;ficos de rosca por status" style="view-transition-name: capa-gestao-projetos">
+                        <img src="assets/projetos/gestao-projetos/02.webp" srcset="assets/projetos/gestao-projetos/02-960.webp 960w, assets/projetos/gestao-projetos/02.webp 1900w" sizes="(min-width: 1220px) 1180px, 100vw" width="1900" height="908" fetchpriority="high" alt="Visão geral dos projetos com gráficos de rosca por status (dados ocultados)" style="view-transition-name: capa-gestao-projetos">
                     </div>
                 </a>
             </figure>
         </header>
 
-        <section class="container" aria-label="Destaques">
+        <section class="container" aria-labelledby="destaques">
+            <h2 id="destaques" class="visually-hidden">Destaques</h2>
             <div class="highlights">
                 <div class="card reveal"><h3>3 níveis de navegação</h3><p>Projeto, fluxo e fase, do macro ao detalhe.</p></div>
                 <div class="card reveal" style="--i:1"><h3>Indicadores visuais</h3><p>Gráficos por status para leitura executiva e operacional.</p></div>
@@ -173,8 +191,8 @@
                     <h2>Solução</h2>
                     <p>Desenhei um drill-down orientado por IDs, com agregações no banco e detalhe carregado só quando o usuário pede.</p>
                     <ul class="list">
-                        <li><strong>Nível 1 — projetos:</strong> cards com totais e status (abertas, finalizadas, canceladas, fechadas).</li>
-                        <li><strong>Nível 2 — fluxos:</strong> formulários e fluxos do projeto com os mesmos indicadores.</li>
+                        <li><strong>Nível 1 — projetos:</strong> cards com tarefas abertas, fechadas e total; o gráfico separa as fechadas em finalizadas e canceladas.</li>
+                        <li><strong>Nível 2 — fluxos:</strong> formulários e fluxos do projeto, com abertas, finalizadas e canceladas.</li>
                         <li><strong>Nível 3 — fases:</strong> filtro por data inicial e final e gráfico horizontal de tarefas por fase.</li>
                         <li><strong>Modal da fase:</strong> distribuição por data, pesquisa por nome e exportação para Excel.</li>
                         <li><strong>Segurança:</strong> sessão e autenticação verificadas antes de carregar os painéis.</li>
@@ -186,23 +204,23 @@
                     <p class="privacy-note"><svg aria-hidden="true"><use href="#i-shield"/></svg>Capturas do sistema em produção. Dados pessoais e de clientes foram ocultados (LGPD). Clique nas imagens para ampliar.</p>
                     <div class="gallery" data-gallery>
                         <figure>
-                            <a href="assets/projetos/gestao-projetos/01.webp" data-lightbox data-caption="N&#237;vel 2 — fluxos. Fluxos do projeto com os mesmos indicadores de status.">
+                            <a href="assets/projetos/gestao-projetos/01.webp" data-lightbox data-caption="Nível 2 — fluxos. Fluxos do projeto com os mesmos indicadores de status.">
                                 <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / gestao-de-projetos / fluxos</span></div>
-                                <img src="assets/projetos/gestao-projetos/01-960.webp" srcset="assets/projetos/gestao-projetos/01-960.webp 960w, assets/projetos/gestao-projetos/01.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="459" loading="lazy" decoding="async" alt="Segundo n&#237;vel com fluxos do projeto e gr&#225;ficos por status"></div>
+                                <img src="assets/projetos/gestao-projetos/01-960.webp" srcset="assets/projetos/gestao-projetos/01-960.webp 960w, assets/projetos/gestao-projetos/01.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="459" loading="lazy" decoding="async" alt="Segundo nível com fluxos do projeto e gráficos por status"></div>
                             </a>
                             <figcaption><b>Nível 2 — fluxos.</b> Fluxos do projeto com os mesmos indicadores de status.</figcaption>
                         </figure>
                         <figure>
-                            <a href="assets/projetos/gestao-projetos/03.webp" data-lightbox data-caption="N&#237;vel 3 — fases. Filtro de per&#237;odo e volume de tarefas por fase.">
+                            <a href="assets/projetos/gestao-projetos/03.webp" data-lightbox data-caption="Nível 3 — fases. Filtro de período e volume de tarefas por fase.">
                                 <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / gestao-de-projetos / fases</span></div>
-                                <img src="assets/projetos/gestao-projetos/03-960.webp" srcset="assets/projetos/gestao-projetos/03-960.webp 960w, assets/projetos/gestao-projetos/03.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="459" loading="lazy" decoding="async" alt="Terceiro n&#237;vel com filtro de datas e gr&#225;fico horizontal por fase"></div>
+                                <img src="assets/projetos/gestao-projetos/03-960.webp" srcset="assets/projetos/gestao-projetos/03-960.webp 960w, assets/projetos/gestao-projetos/03.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="459" loading="lazy" decoding="async" alt="Terceiro nível com filtro de datas e gráfico horizontal por fase"></div>
                             </a>
                             <figcaption><b>Nível 3 — fases.</b> Filtro de período e volume de tarefas por fase.</figcaption>
                         </figure>
                         <figure class="is-wide">
-                            <a href="assets/projetos/gestao-projetos/04.webp" data-lightbox data-caption="Detalhe da fase. Distribui&#231;&#227;o temporal, pesquisa e exporta&#231;&#227;o.">
+                            <a href="assets/projetos/gestao-projetos/04.webp" data-lightbox data-caption="Detalhe da fase. Distribuição temporal, pesquisa e exportação.">
                                 <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / gestao-de-projetos / modal</span></div>
-                                <img src="assets/projetos/gestao-projetos/04-960.webp" srcset="assets/projetos/gestao-projetos/04-960.webp 960w, assets/projetos/gestao-projetos/04.webp 1900w" sizes="(min-width: 1024px) 900px, 100vw" width="960" height="459" loading="lazy" decoding="async" alt="Modal com detalhes da fase, gr&#225;fico por data e lista de tarefas (dados ocultados)"></div>
+                                <img src="assets/projetos/gestao-projetos/04-960.webp" srcset="assets/projetos/gestao-projetos/04-960.webp 960w, assets/projetos/gestao-projetos/04.webp 1900w" sizes="(min-width: 1024px) 900px, 100vw" width="960" height="459" loading="lazy" decoding="async" alt="Modal com detalhes da fase, gráfico por data e lista de tarefas (dados ocultados)"></div>
                             </a>
                             <figcaption><b>Detalhe da fase.</b> Distribuição temporal, pesquisa e exportação.</figcaption>
                         </figure>
@@ -215,7 +233,7 @@
                         <li><strong>Back-end:</strong> PHP em MVC, com controllers e views separados por nível de análise.</li>
                         <li><strong>Banco:</strong> agregações com <code>JOIN</code>, <code>GROUP BY</code>, <code>COUNT</code>, <code>SUM</code> condicional e <code>STRING_AGG</code> para levar os IDs ao próximo nível.</li>
                         <li><strong>Visualização:</strong> Chart.js com plugin de rótulos e tooltip com percentual.</li>
-                        <li><strong>Assíncrono:</strong> requisições HTTP para abrir o detalhe da fase em modal.</li>
+                        <li><strong>Assíncrono:</strong> JavaScript com Fetch API para abrir o detalhe da fase em modal.</li>
                     </ul>
                 </section>
 
@@ -262,7 +280,7 @@
           </ul>
         </nav>
         <a class="to-top" href="#conteudo"><svg width="14" height="14" aria-hidden="true"><use href="#i-arrow-up"/></svg>Voltar ao topo</a>
-        <p class="site-footer__note">Feito à mão — HTML, CSS e JS puros, sem build · Tipografia: Instrument Serif, Geist e Geist Mono</p>
+        <p class="site-footer__note"><span>Feito à mão — HTML, CSS e JS puros, sem build.</span> <span>Tipografia: Instrument Serif, Geist e Geist Mono.</span></p>
       </div>
     </footer>
     <!-- /layout:footer -->
