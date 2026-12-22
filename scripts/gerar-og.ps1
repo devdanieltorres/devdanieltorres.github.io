@@ -89,7 +89,7 @@ $marca = '<div class="brand"><span class="mark">DT</span>Daniel Torres</div>'
 
 # home
 $foto = & $url (Join-Path $raiz 'assets\img\daniel-torres-480.webp')
-Shot 'home' "<!doctype html><meta charset=utf-8>$css<div class=wrap>$marca<p class=eyebrow>Desenvolvedor full-stack · Brasília</p><h1>Software que resolve, do banco de dados à <em>interface</em>.</h1><p class=sub>Sistemas web · APIs · Dados · Automação — 19 projetos reais</p></div><div class=shot style=`"width:330px;right:70px;bottom:120px;transform:rotate(3deg)`"><img src=`"$foto`"></div>"
+Shot 'home' "<!doctype html><meta charset=utf-8>$css<div class=wrap>$marca<p class=eyebrow>Desenvolvedor full-stack · Brasília</p><h1>Software que resolve, do banco de dados à <em>interface</em>.</h1><p class=sub>SaaS de RH · Integrações · IA — 28 projetos reais</p></div><div class=shot style=`"width:330px;right:70px;bottom:120px;transform:rotate(3deg)`"><img src=`"$foto`"></div>"
 
 Shot 'curriculo' "<!doctype html><meta charset=utf-8>$css<div class=wrap>$marca<p class=eyebrow>Currículo</p><h1 style=`"max-width:700px`">Desenvolvedor <em>full-stack</em> em Brasília</h1><p class=sub>Experiência · Projetos · Competências · PDF</p></div><div class=shot style=`"width:330px;right:70px;bottom:120px;transform:rotate(3deg)`"><img src=`"$foto`"></div>"
 
@@ -103,7 +103,9 @@ foreach ($arq in Get-ChildItem $raiz -Filter *.html) {
     $capa = [regex]::Match($h, 'case-hero__cover[\s\S]*?<img src="([^"]+)"').Groups[1].Value
     $arquivoCapa = Join-Path $raiz ($capa -replace '/', '\')
     $capaUrl = & $url $arquivoCapa
-    Shot $slug "<!doctype html><meta charset=utf-8>$css<div class=wrap>$marca<p class=eyebrow style=`"max-width:600px;line-height:1.4`">$cat</p><h1 style=`"max-width:640px;font-size:68px`">$titulo</h1><p class=sub>Case · projeto em produção</p></div><div class=shot><div class=bar><i></i><i></i><i></i></div><img src=`"$capaUrl`"></div>" (Origem $titulo $cat $arquivoCapa)
+    # módulo ainda não liberado (dito no campo Contexto do case) não pode sair como "em produção"
+    $situacao = if ($h -match '<dt>Contexto</dt><dd>[^<]*em liberação') { 'Case · módulo em liberação' } else { 'Case · projeto em produção' }
+    Shot $slug "<!doctype html><meta charset=utf-8>$css<div class=wrap>$marca<p class=eyebrow style=`"max-width:600px;line-height:1.4`">$cat</p><h1 style=`"max-width:620px;font-size:68px;text-wrap:balance`">$titulo</h1><p class=sub>$situacao</p></div><div class=shot><div class=bar><i></i><i></i><i></i></div><img src=`"$capaUrl`"></div>" (Origem $titulo $cat $arquivoCapa)
 }
 
 # apple-touch-icon (180x180)

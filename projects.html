@@ -3,13 +3,13 @@
 <head>
     <meta charset="utf-8">
     <title>Projetos — Daniel Torres</title>
-    <meta name="description" content="19 projetos reais de Daniel Torres: dashboards, integrações, fluxos operacionais, assinatura eletrônica e redesign de interfaces.">
+    <meta name="description" content="28 projetos reais de Daniel Torres em um SaaS de RH: recrutamento com IA, integração com ERP, ponto, assinatura eletrônica, segurança e dashboards.">
     <link rel="canonical" href="https://devdanieltorres.github.io/projects.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Daniel Torres">
     <meta property="og:title" content="Projetos — Daniel Torres">
-    <meta property="og:description" content="19 projetos reais em produção, com contexto, solução, telas e resultados.">
+    <meta property="og:description" content="28 projetos reais de um SaaS de RH, com contexto, solução, telas e resultados.">
     <meta property="og:url" content="https://devdanieltorres.github.io/projects.html">
     <meta property="og:image" content="https://devdanieltorres.github.io/assets/img/og/home.jpg">
     <meta property="og:image:width" content="1200">
@@ -135,20 +135,21 @@
             <nav class="breadcrumb" aria-label="Você está em"><ol><li><a href="index.html">Início</a></li><li aria-current="page">Projetos</li></ol></nav>
             <div class="case-hero__copy">
                 <span class="eyebrow">Projetos</span>
-                <h1 id="titulo">19 projetos <em class="serif">reais</em>, em produção.</h1>
-                <p class="case-hero__lead">Dashboards, integrações, fluxos operacionais, assinatura eletrônica e redesign de interfaces que desenvolvi para um sistema corporativo usado todos os dias. Cada case mostra o contexto, a solução, as telas e as decisões técnicas.</p>
+                <h1 id="titulo">28 projetos <em class="serif">reais</em> de um SaaS de RH.</h1>
+                <p class="case-hero__lead">Recrutamento com IA, integração com ERP, canal de denúncias, ponto, assinatura eletrônica e a base técnica do produto, usado todos os dias. Cada case mostra o contexto, a solução, as telas e as decisões técnicas.</p>
             </div>
         </section>
 
         <section class="container" aria-label="Lista de projetos">
             <div class="toolbar">
                 <div class="filters" role="group" aria-label="Filtrar por categoria">
-                    <button class="filter" type="button" data-filter="todos" aria-pressed="true">Todos <small>19</small></button>
+                    <button class="filter" type="button" data-filter="todos" aria-pressed="true">Todos <small>28</small></button>
                     <button class="filter" type="button" data-filter="jornada" aria-pressed="false">Jornada e ponto <small>4</small></button>
-                    <button class="filter" type="button" data-filter="assinatura" aria-pressed="false">Assinatura eletrônica <small>4</small></button>
-                    <button class="filter" type="button" data-filter="pessoas" aria-pressed="false">Gestão de pessoas <small>3</small></button>
-                    <button class="filter" type="button" data-filter="saude" aria-pressed="false">Saúde e segurança <small>2</small></button>
-                    <button class="filter" type="button" data-filter="atendimento" aria-pressed="false">Atendimento <small>2</small></button>
+                    <button class="filter" type="button" data-filter="assinatura" aria-pressed="false">Assinatura eletrônica <small>6</small></button>
+                    <button class="filter" type="button" data-filter="pessoas" aria-pressed="false">Gestão de pessoas <small>4</small></button>
+                    <button class="filter" type="button" data-filter="saude" aria-pressed="false">Saúde e segurança <small>3</small></button>
+                    <button class="filter" type="button" data-filter="atendimento" aria-pressed="false">Atendimento <small>3</small></button>
+                    <button class="filter" type="button" data-filter="plataforma" aria-pressed="false">Plataforma e integrações <small>4</small></button>
                     <button class="filter" type="button" data-filter="dashboards" aria-pressed="false">Dashboards <small>2</small></button>
                     <button class="filter" type="button" data-filter="comunicacao" aria-pressed="false">Comunicação e UX <small>2</small></button>
                 </div>
@@ -158,10 +159,118 @@
                     <input type="search" placeholder="Buscar por nome ou tecnologia…" data-search>
                 </label>
             </div>
-            <p class="results-count" data-count aria-live="polite">Mostrando 19 de 19 projetos</p>
+            <p class="results-count" data-count aria-live="polite">Mostrando 28 de 28 projetos</p>
 
             <h2 class="visually-hidden">Lista de projetos</h2>
             <div class="projects-grid" data-projects>
+
+                <article class="project-card plate-hover" data-category="pessoas" data-tags="vagas curriculo candidato kanban inteligencia artificial ia bot triagem entrevista lgpd" data-tec="PHP, SQL, SQL Server, CodeIgniter, JavaScript, jQuery, API REST, OpenAPI, Google Gemini, WhatsApp">
+                    <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / recrutamento</span></div>
+                        <img src="assets/projetos/recrutamento-selecao/01-960.webp" width="960" height="492" loading="lazy" decoding="async" alt="Kanban do processo seletivo com indicadores de conversão (dados ocultados)" style="view-transition-name: capa-recrutamento-selecao">
+                    </div></div>
+                    <div class="project-card__body">
+                        <span class="project-card__cat">Gestão de pessoas</span>
+                        <h3><a href="recrutamento-selecao.html">Recrutamento e seleção</a></h3>
+                        <p>Do pedido da vaga à admissão: portal público, Kanban, leitura de currículos com IA, WhatsApp e API REST.</p>
+                        <div class="project-card__foot"><div class="chips"><span class="chip">Google Gemini</span><span class="chip">API REST</span></div><span class="project-card__go" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span></div>
+                    </div>
+                </article>
+
+                <article class="project-card plate-hover" data-category="plataforma" data-tags="senior hcm g5 wsdl web services folha ferias salario cargo aprovacao circuit breaker cache" data-tec="PHP, SQL, SQL Server, SOAP, ERP Senior, JavaScript, jQuery, AJAX">
+                    <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>admin / parametros</span></div>
+                        <img src="assets/projetos/integracao-erp/01-960.webp" width="960" height="579" loading="lazy" decoding="async" alt="Tela de parâmetros por empresa do portal (dados ocultados)" style="view-transition-name: capa-integracao-erp">
+                    </div></div>
+                    <div class="project-card__body">
+                        <span class="project-card__cat">Plataforma e integrações</span>
+                        <h3><a href="integracao-erp.html">Integração com ERP Senior</a></h3>
+                        <p>Leitura e escrita por SOAP, com aprovação em níveis, circuit breaker e conferência no ERP.</p>
+                        <div class="project-card__foot"><div class="chips"><span class="chip">SOAP</span><span class="chip">SQL Server</span></div><span class="project-card__go" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span></div>
+                    </div>
+                </article>
+
+                <article class="project-card plate-hover" data-category="atendimento" data-tags="denuncia anonimo etica compliance protocolo hash exif gps lgpd seguranca privacidade" data-tec="PHP, SQL, SQL Server">
+                    <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>portal / denuncias</span></div>
+                        <img src="assets/projetos/canal-denuncias/01-960.webp" width="960" height="461" loading="lazy" decoding="async" alt="Portal público do canal de denúncias" style="view-transition-name: capa-canal-denuncias">
+                    </div></div>
+                    <div class="project-card__body">
+                        <span class="project-card__cat">Atendimento</span>
+                        <h3><a href="canal-denuncias.html">Canal de denúncias</a></h3>
+                        <p>Relato anônimo com protocolo e senha, auditoria sem IP e gestão do caso com prazos e plano de ação.</p>
+                        <div class="project-card__foot"><div class="chips"><span class="chip">PHP 8</span><span class="chip">SQL Server</span></div><span class="project-card__go" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span></div>
+                    </div>
+                </article>
+
+                <article class="project-card plate-hover" data-category="saude" data-tags="epi nr-6 estoque kit remessa seguranca do trabalho uniforme livro-razao movimentacao" data-tec="PHP, SQL, SQL Server, JavaScript, jQuery, AJAX, Dompdf, Testes automatizados">
+                    <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>colaborador / epi</span></div>
+                        <img src="assets/projetos/estoque-epi/05-960.webp" width="960" height="383" loading="lazy" decoding="async" alt="Pedido de reposição de EPI no portal do colaborador" style="view-transition-name: capa-estoque-epi">
+                    </div></div>
+                    <div class="project-card__body">
+                        <span class="project-card__cat">Saúde e segurança</span>
+                        <h3><a href="estoque-epi.html">Estoque e EPI</a></h3>
+                        <p>Saldo por livro-razão, remessas, retirada assinada e Ficha de EPI em PDF, com 58 operações na API.</p>
+                        <div class="project-card__foot"><div class="chips"><span class="chip">SQL Server</span><span class="chip">NR-6</span></div><span class="project-card__go" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span></div>
+                    </div>
+                </article>
+
+                <article class="project-card plate-hover" data-category="assinatura" data-tags="contrato termo declaracao template variaveis docx pdf lote kit sha-256 parser testes" data-tec="PHP, SQL, SQL Server, JavaScript, Dompdf, FPDI, Testes automatizados">
+                    <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / modelos-de-documentos</span></div>
+                        <img src="assets/projetos/modelos-documentos/01-960.webp" width="960" height="628" loading="lazy" decoding="async" alt="Editor de modelos de documentos com painel de variáveis" style="view-transition-name: capa-modelos-documentos">
+                    </div></div>
+                    <div class="project-card__body">
+                        <span class="project-card__cat">Assinatura eletrônica</span>
+                        <h3><a href="modelos-documentos.html">Modelos de documentos</a></h3>
+                        <p>Editor com variáveis e condições, emissão em lote e PDF assinado. 608 casos de teste automatizado.</p>
+                        <div class="project-card__foot"><div class="chips"><span class="chip">PHP 8</span><span class="chip">Dompdf</span></div><span class="project-card__go" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span></div>
+                    </div>
+                </article>
+
+                <article class="project-card plate-hover" data-category="assinatura" data-tags="holerite espelho de ponto ferias vale-transporte pdf zip assinatura qr code sha-256" data-tec="PHP, SQL, SQL Server, FPDI, Ghostscript">
+                    <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / documentos / exportar</span></div>
+                        <img src="assets/projetos/documentos-folha/04-960.webp" width="960" height="444" loading="lazy" decoding="async" alt="Exportação de documentos assinados por período e tipo" style="view-transition-name: capa-documentos-folha">
+                    </div></div>
+                    <div class="project-card__body">
+                        <span class="project-card__cat">Assinatura eletrônica</span>
+                        <h3><a href="documentos-folha.html">Documentos da folha</a></h3>
+                        <p>Do PDF consolidado ao documento assinado por colaborador, com evidências e exportação em ZIP.</p>
+                        <div class="project-card__foot"><div class="chips"><span class="chip">FPDI</span><span class="chip">Ghostscript</span></div><span class="project-card__go" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span></div>
+                    </div>
+                </article>
+
+                <article class="project-card plate-hover" data-category="plataforma" data-tags="mfa csrf csp captcha recaptcha login upload autenticacao owasp legado" data-tec="PHP, SQL, SQL Server, JavaScript, MFA">
+                    <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>portal / login</span></div>
+                        <img src="assets/projetos/seguranca-aplicacao/01-960.webp" width="960" height="595" loading="lazy" decoding="async" alt="Tela de login do portal (dados ocultados)" style="view-transition-name: capa-seguranca-aplicacao">
+                    </div></div>
+                    <div class="project-card__body">
+                        <span class="project-card__cat">Plataforma e integrações</span>
+                        <h3><a href="seguranca-aplicacao.html">Segurança de aplicação</a></h3>
+                        <p>Limite adaptativo de login, MFA, CSRF central, CSP e upload seguro em um sistema com centenas de telas.</p>
+                        <div class="project-card__foot"><div class="chips"><span class="chip">PHP 8</span><span class="chip">CSP</span></div><span class="project-card__go" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span></div>
+                    </div>
+                </article>
+
+                <article class="project-card plate-hover" data-category="plataforma" data-tags="legado migracao upgrade container azure pipelines service worker notificacoes push onesignal ia" data-tec="PHP, SQL, SQL Server, CodeIgniter, Docker, Azure DevOps, CI/CD, PWA, Claude Code">
+                    <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>portal / celular</span></div>
+                        <img src="assets/projetos/modernizacao-php/03-960.webp" width="960" height="540" loading="lazy" decoding="async" alt="Portal no celular: documentos a assinar e aviso sem conexão" style="view-transition-name: capa-modernizacao-php">
+                    </div></div>
+                    <div class="project-card__body">
+                        <span class="project-card__cat">Plataforma e integrações</span>
+                        <h3><a href="modernizacao-php.html">Modernização do PHP 5.6 ao 8.5</a></h3>
+                        <p>Do PHP 5.6 ao 8.5 com os clientes em operação, mais Docker, CI/CD e portal instalável no celular.</p>
+                        <div class="project-card__foot"><div class="chips"><span class="chip">Docker</span><span class="chip">CI/CD</span></div><span class="project-card__go" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span></div>
+                    </div>
+                </article>
+
+                <article class="project-card plate-hover" data-category="plataforma" data-tags="multi-tenant multitenant saas permissoes perfil escopo acesso empresa filial pdo jstree" data-tec="PHP, SQL, SQL Server, CodeIgniter, SOAP, API REST, JavaScript, jQuery">
+                    <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>admin / perfis</span></div>
+                        <img src="assets/projetos/arquitetura-multicliente/01-960.webp" width="960" height="646" loading="lazy" decoding="async" alt="Perfis de acesso por empresa" style="view-transition-name: capa-arquitetura-multicliente">
+                    </div></div>
+                    <div class="project-card__body">
+                        <span class="project-card__cat">Plataforma e integrações</span>
+                        <h3><a href="arquitetura-multicliente.html">Arquitetura multicliente</a></h3>
+                        <p>Uma aplicação, um banco por cliente e um catálogo versionado com cerca de 240 permissões.</p>
+                        <div class="project-card__foot"><div class="chips"><span class="chip">CodeIgniter</span><span class="chip">SQL Server</span></div><span class="project-card__go" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span></div>
+                    </div>
+                </article>
 
                 <article class="project-card plate-hover" data-category="saude" data-tags="nr-01 google charts irpg risco questionario" data-tec="PHP, MVC, SQL, JavaScript, jQuery, HTML/CSS, Google Charts">
                     <div class="project-card__media"><div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / psicossocial</span></div>
@@ -423,7 +532,7 @@
             <li><a href="index.html">Início</a></li>
             <li><a href="projects.html">Projetos</a></li>
             <li><a href="https://github.com/devdanieltorres" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/daniel-torres-0851581a0/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.linkedin.com/in/danieltorres-dev" target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href="mailto:danieltorres2706@hotmail.com">E-mail</a></li>
           </ul>
         </nav>

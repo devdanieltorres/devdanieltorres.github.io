@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark" data-page="projects">
+<head>
+    <meta charset="utf-8">
+    <title>Modelos de documentos — Case | Daniel Torres</title>
+    <meta name="description" content="Motor de modelos de documentos: variáveis, blocos condicionais, emissão em lote, PDF com SHA-256 e assinatura. 608 casos de teste automatizado.">
+    <link rel="canonical" href="https://devdanieltorres.github.io/modelos-documentos.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Daniel Torres">
+    <meta property="og:title" content="Modelos de documentos — case de Daniel Torres">
+    <meta property="og:description" content="Motor de modelos de documentos: variáveis, blocos condicionais, emissão em lote, PDF com SHA-256 e assinatura. 608 casos de teste automatizado.">
+    <meta property="og:url" content="https://devdanieltorres.github.io/modelos-documentos.html">
+    <meta property="og:image" content="https://devdanieltorres.github.io/assets/img/og/modelos-documentos.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Modelos de documentos: título do case ao lado da captura principal do módulo">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- layout:head -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-FmGTueso0RD8oXcim5Ght7CpHp7/Y0XFT2GzGsWixdM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="theme-color" content="#0f0d0a">
+    <meta name="color-scheme" content="dark light">
+    <meta name="author" content="Daniel Torres">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <link rel="preload" href="assets/fontes/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fontes/geist.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}addEventListener('load',function(){if(!d.hasAttribute('data-pronto'))d.classList.remove('js')})})();</script>
+    <script src="assets/js/main.js" defer></script>
+    <!-- /layout:head -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://devdanieltorres.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://devdanieltorres.github.io/projects.html" },
+        { "@type": "ListItem", "position": 3, "name": "Modelos de documentos", "item": "https://devdanieltorres.github.io/modelos-documentos.html" }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <!-- layout:header -->
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+        <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+        <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 21h14"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+        <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5A8.4 8.4 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/></symbol>
+        <symbol id="i-github" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+        <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+        <symbol id="i-contact" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+        <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></symbol>
+        <symbol id="i-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
+        <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></symbol>
+        <symbol id="i-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="8" r="3"/><path d="M6 9v6M18 11a6 6 0 0 1-6 6H9"/></symbol>
+        <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M9 12h.01M15 12h.01M9 16h6"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+        <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+        <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
+      </defs>
+    </svg>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">DT</span>
+          <span class="brand__text">Daniel Torres <small>dev full-stack</small></span><span class="visually-hidden">: página inicial</span>
+        </a>
+        <nav class="nav" aria-label="Principal">
+          <ul role="list">
+            <li><a href="index.html#sobre">Sobre</a></li>
+            <li><a href="index.html#experiencia">Experiência</a></li>
+            <li><a href="index.html#stack">Stack</a></li>
+            <li><a href="projects.html" data-nav="projects">Projetos</a></li>
+            <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
+            <li><a href="index.html#contato">Contato</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema">
+            <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          </button>
+          <a class="btn btn--primary btn--sm" href="index.html#contato">Fale comigo</a>
+          <button class="icon-button menu-button" type="button" data-menu-open aria-controls="mobile-nav" aria-expanded="false" aria-label="Abrir menu">
+            <svg aria-hidden="true"><use href="#i-menu"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <dialog class="mobile-nav" id="mobile-nav" aria-label="Menu">
+      <div class="container">
+        <div class="mobile-nav__top">
+          <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span></a>
+          <button class="icon-button" type="button" data-menu-close aria-label="Fechar menu"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <ul role="list">
+          <li><a href="index.html#sobre">Sobre</a></li>
+          <li><a href="index.html#experiencia">Experiência</a></li>
+          <li><a href="index.html#stack">Stack</a></li>
+          <li><a href="projects.html" data-nav="projects">Projetos</a></li>
+          <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
+          <li><a href="index.html#contato">Contato</a></li>
+        </ul>
+        <div class="mobile-nav__cta">
+          <a class="btn btn--primary btn--lg" href="index.html#contato">Fale comigo</a>
+          <a class="btn btn--lg" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg>Baixar currículo</a>
+        </div>
+      </div>
+    </dialog>
+    <!-- /layout:header -->
+
+    <main id="conteudo">
+        <header class="case-hero container">
+            <nav class="breadcrumb" aria-label="Você está em"><ol><li><a href="index.html">Início</a></li><li><a href="projects.html">Projetos</a></li><li aria-current="page">Modelos de documentos</li></ol></nav>
+            <div class="case-hero__copy">
+                <span class="eyebrow">Assinatura eletrônica · Editor e emissão</span>
+                <h1>Modelos de documentos</h1>
+                <p class="case-hero__lead">Módulo para o RH criar contratos, termos e declarações sem depender de TI: editor com variáveis e blocos condicionais, emissão em lote e assinatura eletrônica do colaborador e da empresa.</p>
+                <dl class="facts">
+                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH, desde 2026. Concluído, em liberação aos clientes</dd></div>
+                    <div><dt>Perfis</dt><dd>RH&nbsp;· Colaborador</dd></div>
+                    <div><dt>Meu papel</dt><dd>Projeto e desenvolvimento do módulo</dd></div>
+                    <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span><span class="chip">SQL Server</span><span class="chip">JavaScript</span><span class="chip">Dompdf</span><span class="chip">FPDI</span></dd></div>
+                </dl>
+            </div>
+            <figure class="case-hero__cover" data-gallery>
+                <a href="assets/projetos/modelos-documentos/01.webp" data-lightbox data-caption="Editor de modelos: contrato com variáveis, formatação e painel de variáveis ao lado.">
+                    <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / modelos-de-documentos</span></div>
+                        <img src="assets/projetos/modelos-documentos/01.webp" srcset="assets/projetos/modelos-documentos/01-960.webp 960w, assets/projetos/modelos-documentos/01.webp 1900w" sizes="(min-width: 1220px) 1180px, 100vw" width="1900" height="1243" fetchpriority="high" alt="Editor de um contrato com variáveis no texto e painel de variáveis ao lado" style="view-transition-name: capa-modelos-documentos">
+                    </div>
+                </a>
+            </figure>
+        </header>
+
+        <section class="container" aria-labelledby="destaques">
+            <h2 id="destaques" class="visually-hidden">Destaques</h2>
+            <div class="highlights">
+                <div class="card reveal"><h3>608 casos de teste</h3><p>Testes automatizados do módulo.</p></div>
+                <div class="card reveal" style="--i:1"><h3>Cerca de 50 classes</h3><p>Arquitetura em camadas, com Service e Repository.</p></div>
+                <div class="card reveal" style="--i:2"><h3>Lote de até 500</h3><p>Emissão individual, por kit ou para até 500 colaboradores.</p></div>
+                <div class="card reveal" style="--i:3"><h3>Versões imutáveis</h3><p>O que foi publicado não muda; uma edição gera nova versão.</p></div>
+            </div>
+        </section>
+
+        <div class="section container case-layout">
+            <aside class="toc" aria-label="Nesta página">
+                <p>Nesta página</p>
+                <ol>
+                    <li><a href="#contexto">Contexto e problema</a></li>
+                    <li><a href="#solucao">Solução</a></li>
+                    <li><a href="#telas">Telas</a></li>
+                    <li><a href="#tecnologias">Tecnologias</a></li>
+                    <li><a href="#desafios">Desafios</a></li>
+                    <li><a href="#resultados">Resultados</a></li>
+                </ol>
+            </aside>
+
+            <div class="case-body">
+                <section class="case-section" id="contexto">
+                    <h2>Contexto e problema</h2>
+                    <p>Contratos, termos e declarações mudam com frequência e variam por colaborador. O módulo entrega ao RH o controle do texto, sem abrir mão da segurança do documento final.</p>
+                    <ul class="list">
+                        <li>Texto editável por quem entende do documento, não por quem programa.</li>
+                        <li>Trechos que só aparecem para quem precisa deles.</li>
+                        <li>Forma de conferir se o arquivo assinado foi alterado.</li>
+                    </ul>
+                </section>
+
+                <section class="case-section" id="solucao">
+                    <h2>Solução</h2>
+                    <p>Separei o modelo, a versão publicada e o documento emitido, cada um com regras próprias.</p>
+                    <ol class="fluxo">
+                        <li><strong>Modelo</strong><span>Editor visual ou importação de DOCX.</span></li>
+                        <li><strong>Versão publicada</strong><span>Imutável, com opção de comparar e restaurar.</span></li>
+                        <li><strong>Emissão</strong><span>Individual, por kit ou em lote.</span></li>
+                        <li><strong>PDF íntegro</strong><span>Hash SHA-256 na gravação e a cada download.</span></li>
+                        <li><strong>Assinatura</strong><span>Colaborador e representante da empresa.</span></li>
+                    </ol>
+                    <ul class="list">
+                        <li><strong>Variáveis com formato:</strong> nome em maiúsculas, salário por extenso, datas e valor padrão.</li>
+                        <li><strong>Blocos condicionais e listas repetitivas,</strong> além de cabeçalho, rodapé e área de assinaturas.</li>
+                        <li><strong>Acompanhamento do lote:</strong> total processado e o motivo de cada erro.</li>
+                        <li><strong>Assinatura eletrônica</strong> com hash de evidência.</li>
+                        <li><strong>Relacionado:</strong> <a class="link" href="documentos-folha.html">Documentos da folha</a>, com o ciclo de holerite, ponto e férias.</li>
+                    </ul>
+                </section>
+
+                <section class="case-section" id="telas">
+                    <h2>Telas</h2>
+                    <p class="privacy-note"><svg aria-hidden="true"><use href="#i-shield"/></svg>Dados pessoais e de clientes foram ocultados (LGPD). Clique nas imagens para ampliar.</p>
+                    <div class="gallery" data-gallery>
+                        <figure class="is-wide">
+                            <a href="assets/projetos/modelos-documentos/02.webp" data-lightbox data-caption="Bloco condicional. O trecho selecionado só sai no documento quando a condição é verdadeira.">
+                                <div class="browser browser--inteira browser--estreita"><div class="browser__bar"><i></i><i></i><i></i><span>rh / modelos / condicional</span></div>
+                                <img src="assets/projetos/modelos-documentos/02-960.webp" srcset="assets/projetos/modelos-documentos/02-960.webp 960w, assets/projetos/modelos-documentos/02.webp 1104w" sizes="(min-width: 640px) 576px, 100vw" width="960" height="797" loading="lazy" decoding="async" alt="Janela de bloco condicional, com variável, comparação e valor"></div>
+                            </a>
+                            <figcaption><b>Bloco condicional.</b> O trecho selecionado só sai no documento quando a condição é verdadeira.</figcaption>
+                        </figure>
+                        <figure class="is-wide">
+                            <a href="assets/projetos/modelos-documentos/03.webp" data-lightbox data-caption="Lote. Total processado e o motivo de cada erro, como um dado que falta no cadastro.">
+                                <div class="browser browser--inteira"><div class="browser__bar"><i></i><i></i><i></i><span>rh / modelos / lote</span></div>
+                                <img src="assets/projetos/modelos-documentos/03-960.webp" srcset="assets/projetos/modelos-documentos/03-960.webp 960w, assets/projetos/modelos-documentos/03.webp 1900w" sizes="(min-width: 1220px) 968px, 100vw" width="960" height="327" loading="lazy" decoding="async" alt="Acompanhamento de um lote de emissão, com total processado e lista de erros (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Lote.</b> Total processado e o motivo de cada erro, como um dado que falta no cadastro.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <section class="case-section" id="tecnologias">
+                    <h2>Tecnologias</h2>
+                    <ul class="list">
+                        <li><strong>Back-end:</strong> PHP 8, com cerca de 50 classes em camadas.</li>
+                        <li><strong>Banco de dados:</strong> SQL Server.</li>
+                        <li><strong>Editor:</strong> JavaScript com Jodit.</li>
+                        <li><strong>PDF:</strong> Dompdf e FPDI, em geração isolada.</li>
+                        <li><strong>Segurança:</strong> HTMLPurifier e SHA-256.</li>
+                        <li><strong>Qualidade:</strong> testes automatizados, com 608 casos.</li>
+                    </ul>
+                </section>
+
+                <section class="case-section" id="desafios">
+                    <h2>Desafios técnicos</h2>
+                    <div class="challenges">
+                        <div class="challenge"><h3>Variáveis sem eval</h3><p>Parser próprio lê e valida as expressões do modelo sem executar código.</p></div>
+                        <div class="challenge"><h3>HTML colado pelo usuário</h3><p>Sanitização por lista fechada: só passa o que é permitido.</p></div>
+                        <div class="challenge"><h3>DOCX de fora</h3><p>Importação com proteção contra arquivos maliciosos.</p></div>
+                        <div class="challenge"><h3>Integridade do PDF</h3><p>SHA-256 conferido na gravação e a cada download.</p></div>
+                    </div>
+                </section>
+
+                <section class="case-section" id="resultados">
+                    <h2>Resultados</h2>
+                    <p>Módulo concluído e em fase de liberação aos clientes, com o RH no controle dos próprios documentos.</p>
+                    <div class="results">
+                        <div class="result"><h3>Autonomia</h3><p>O RH cria e publica modelos sem depender de TI.</p></div>
+                        <div class="result"><h3>Escala</h3><p>Até 500 colaboradores em uma emissão.</p></div>
+                        <div class="result"><h3>Integridade</h3><p>Documento conferido por hash a cada download.</p></div>
+                        <div class="result"><h3>Confiança</h3><p>608 casos de teste automatizado.</p></div>
+                    </div>
+                </section>
+
+                <nav class="pager" aria-label="Outros projetos">
+                    <a href="estoque-epi.html"><small>← Anterior</small><strong>Estoque e EPI</strong></a>
+                    <a class="next" href="documentos-folha.html"><small>Próximo →</small><strong>Documentos da folha</strong></a>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <!-- layout:footer -->
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>© <span data-year>2026</span> Daniel Torres · Desenvolvedor full-stack em Brasília, DF</p>
+        <nav aria-label="Rodapé">
+          <ul role="list">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="projects.html">Projetos</a></li>
+            <li><a href="https://github.com/devdanieltorres" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/danieltorres-dev" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="mailto:danieltorres2706@hotmail.com">E-mail</a></li>
+          </ul>
+        </nav>
+        <a class="to-top" href="#conteudo"><svg width="14" height="14" aria-hidden="true"><use href="#i-arrow-up"/></svg>Voltar ao topo</a>
+        <p class="site-footer__note"><span>Feito à mão — HTML, CSS e JS puros, sem build.</span> <span>Tipografia: Instrument Serif, Geist e Geist Mono.</span></p>
+      </div>
+    </footer>
+    <!-- /layout:footer -->
+</body>
+</html>

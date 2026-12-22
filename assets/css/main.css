@@ -661,6 +661,12 @@
     object-position: top left;
     background: #f4f5f7;
   }
+  /* proporção própria: capturas largas e janelas; no celular, só o topo da tela */
+  .browser--inteira img { aspect-ratio: auto; }
+  .browser--celular img { aspect-ratio: 3 / 4; object-position: top; }
+  /* tela pequena não estica até a largura da coluna */
+  .browser--celular img { width: min(100%, 19rem); margin-inline: auto; }
+  .browser--estreita img { width: min(100%, 36rem); margin-inline: auto; }
 
   /* marcas de corte (registro de impressão) nas pranchetas interativas */
   .plate-hover {
@@ -1098,8 +1104,8 @@
   .indice__topo h3 { font-family: var(--font-serif); font-weight: 400; font-size: var(--step-3); letter-spacing: -0.01em; }
   .indice__topo p { color: var(--text-muted); max-width: 44rem; }
   .indice__corpo { display: grid; gap: 2.5rem; align-items: start; }
-  .indice table { width: 100%; border-collapse: collapse; border-top: var(--rule-strong); }
-  .indice th, .indice td { padding: 0.62rem 0.5rem; border-bottom: var(--rule); text-align: center; vertical-align: middle; }
+  .indice table { width: 100%; border-collapse: collapse; }
+  .indice th, .indice td { padding: 0.46rem 0.5rem; border-bottom: var(--rule); text-align: center; vertical-align: middle; }
   .indice :is(th, td):first-child { padding-left: 0; text-align: left; }
   .indice :is(th, td):last-child { text-align: left; }
   .indice thead th {
@@ -1107,14 +1113,14 @@
     top: var(--header-h);
     z-index: 1;
     background: color-mix(in srgb, var(--bg), var(--text) 2%); /* o fundo já somado ao grão */
-    box-shadow: 0 1px 0 var(--border);
+    box-shadow: inset 0 1px 0 var(--border-strong), 0 1px 0 var(--border); /* borda de tabela não acompanha célula fixa */
     font-family: var(--font-mono);
     font-size: 0.7rem;
     font-weight: 400;
     letter-spacing: 0.06em;
     color: var(--text-subtle);
   }
-  .indice tbody th { font-weight: 500; line-height: 1.25; }
+  .indice tbody th { font-weight: 500; line-height: 1.25; text-wrap: balance; }
   .indice tbody th a {
     text-decoration: underline 1px var(--accent-line);
     text-underline-offset: 0.25em;
@@ -1130,7 +1136,7 @@
   .indice__sim { display: inline-block; width: 0.55rem; height: 0.55rem; background: var(--accent); }
   .indice__previa, .indice__outra { display: none; }
   @media (max-width: 699px) {
-    .indice__outra { display: inline; }
+    .indice__outra { display: block; }
     .indice__resto, .indice :is(th, td):last-child { display: none; }
     .indice thead th { letter-spacing: 0; }
   }
@@ -1326,7 +1332,7 @@
     text-transform: uppercase;
     color: var(--text-subtle);
   }
-  .facts dd { margin: 0; font-size: 0.95rem; }
+  .facts dd { margin: 0; font-size: 0.95rem; text-wrap: pretty; }
 
   .highlights {
     display: grid;
@@ -1417,6 +1423,58 @@
   .case-section > p { color: var(--text-muted); max-width: 44rem; }
   .case-section .list { max-width: 44rem; }
 
+  /* caminho de um processo: lista ordenada; em linha quando a coluna do case comporta */
+  .fluxo { display: grid; margin-block: 0.6rem; padding: 0; list-style: none; }
+  .fluxo li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+    padding: 0 0 1.4rem 1.6rem;
+    border-left: 1px solid var(--border-strong);
+  }
+  .fluxo li:last-child { padding-bottom: 0; }
+  .fluxo li::before {
+    content: "";
+    position: absolute;
+    left: -0.3rem;
+    top: 0.45rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    background: var(--accent);
+  }
+  .fluxo li:not(:last-child)::after {
+    content: "↓";
+    content: "↓" / "";
+    position: absolute;
+    left: 0;
+    bottom: 0.1rem;
+    translate: -50% 0;
+    background: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.2;
+    color: var(--accent);
+  }
+  .fluxo strong { font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+  .fluxo span { color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; text-wrap: pretty; }
+  @media (min-width: 1100px) {
+    .fluxo { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+    .fluxo li { padding: 1.2rem 1.1rem 0 0; border-left: 0; border-top: 1px solid var(--border-strong); }
+    .fluxo li:last-child { border-top-color: transparent; }
+    .fluxo li::before { left: 0; top: -0.3rem; }
+    .fluxo li:not(:last-child)::after {
+      content: "→";
+      content: "→" / "";
+      left: auto;
+      right: 0;
+      bottom: auto;
+      top: 0;
+      translate: 0 -55%;
+      padding-inline: 0.3rem;
+    }
+  }
+
   .challenge {
     display: grid;
     align-content: start;
@@ -1476,7 +1534,7 @@
   }
   .gallery a:hover .browser::after,
   .gallery a:focus-visible .browser::after { opacity: 1; translate: 0 0; }
-  .gallery figcaption { font-size: 0.9rem; color: var(--text-muted); }
+  .gallery figcaption { font-size: 0.9rem; color: var(--text-muted); text-wrap: pretty; }
   .gallery figcaption::before {
     content: "fig. " counter(fig, decimal-leading-zero) " — ";
     font-family: var(--font-mono);
@@ -1529,7 +1587,7 @@
     place-items: center;
     min-height: 0;
     padding-inline: clamp(0.5rem, 5vw, 5rem);
-    touch-action: pan-y;
+    touch-action: pan-y pinch-zoom;
   }
   .lightbox__stage img {
     max-width: 100%;
@@ -1910,7 +1968,7 @@
   .case-layout > * > * + *, .case-section > * + *, .gallery > * + *, .challenges > * + * { margin-top: 1.1rem; }
   .case-layout .case-section + .case-section { margin-top: 2.2rem; }
   :is(h2, h3), .eyebrow { break-after: avoid; }
-  .browser, .gallery figure, .highlights > *, .challenge, .result, .project-card, .stack-card, .section-head, .job, .indice tr, .list li, .contact-item { break-inside: avoid; }
+  .browser, .gallery figure, .highlights > *, .challenge, .result, .fluxo li, .project-card, .stack-card, .section-head, .job, .indice tr, .list li, .contact-item { break-inside: avoid; }
   .reveal-mask { overflow: visible; }
 
   .cv-topo, [data-page="curriculo"] .site-footer { display: none; }
