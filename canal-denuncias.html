@@ -139,7 +139,7 @@
                 <h1>Canal de denúncias</h1>
                 <p class="case-hero__lead">Canal com portal público por cliente, projetado para preservar o anonimato em cada detalhe: relato com ou sem identificação, acompanhamento por protocolo e senha e gestão do caso pela equipe interna.</p>
                 <dl class="facts">
-                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH multicliente, desde 2026</dd></div>
+                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH multi-tenant, desde 2026</dd></div>
                     <div><dt>Perfis</dt><dd>Denunciante&nbsp;· SSMA</dd></div>
                     <div><dt>Meu papel</dt><dd>Desenvolvimento do portal público e da gestão interna</dd></div>
                     <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span><span class="chip">SQL Server</span><span class="chip">GD</span></dd></div>
@@ -202,13 +202,14 @@
                         <li><strong>Para quem relata:</strong> anexos opcionais, situação do caso, nota pública e troca de mensagens com a equipe.</li>
                         <li><strong>Para a equipe:</strong> filtros por status, categoria, empresa, prazo e período, com exportação para Excel e PDF.</li>
                         <li><strong>Prazos em dias úteis</strong> para resposta e conclusão.</li>
+                        <li><strong>Histórico do caso</strong> que não pode ser alterado.</li>
                         <li><strong>Notas separadas:</strong> a pública aparece para o denunciante; a interna fica com a equipe.</li>
                     </ul>
                 </section>
 
                 <section class="case-section" id="telas">
                     <h2>Telas</h2>
-                    <p class="privacy-note"><svg aria-hidden="true"><use href="#i-shield"/></svg>Registro fictício de demonstração, com protocolo e senha ocultados. Clique nas imagens para ampliar.</p>
+                    <p class="privacy-note"><svg aria-hidden="true"><use href="#i-shield"/></svg>Registro fictício de demonstração. Protocolo, senha e totais do canal foram ocultados. Clique nas imagens para ampliar.</p>
                     <div class="gallery" data-gallery>
                         <figure>
                             <a href="assets/projetos/canal-denuncias/02.webp" data-lightbox data-caption="Relato. A escolha de se identificar ou não e os dados do ocorrido.">
@@ -251,6 +252,13 @@
                                 <img src="assets/projetos/canal-denuncias/07-960.webp" srcset="assets/projetos/canal-denuncias/07-960.webp 960w, assets/projetos/canal-denuncias/07.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="541" loading="lazy" decoding="async" alt="Plano de ação ligado ao caso, com responsável, prazo e andamento"></div>
                             </a>
                             <figcaption><b>Plano de ação.</b> Medida, responsável, prazo e registro do andamento.</figcaption>
+                        </figure>
+                        <figure class="is-wide">
+                            <a href="assets/projetos/canal-denuncias/08.webp" data-lightbox data-caption="Painel. Totais por situação, com os casos atrasados e os escalonados.">
+                                <div class="browser browser--inteira"><div class="browser__bar"><i></i><i></i><i></i><span>ssma / denuncias / painel</span></div>
+                                <img src="assets/projetos/canal-denuncias/08-960.webp" srcset="assets/projetos/canal-denuncias/08-960.webp 960w, assets/projetos/canal-denuncias/08.webp 1900w" sizes="(min-width: 1220px) 968px, 100vw" width="960" height="346" loading="lazy" decoding="async" alt="Painel do canal com totais por situação, incluindo atrasadas e escalonadas (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Painel.</b> Totais por situação, com os casos atrasados e os escalonados.</figcaption>
                         </figure>
                     </div>
                 </section>

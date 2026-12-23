@@ -139,7 +139,7 @@
                 <h1>Documentos da folha</h1>
                 <p class="case-hero__lead">Ciclo digital de holerite, espelho de ponto, férias e vale-transporte: o RH envia um PDF, o sistema separa por colaborador, cada pessoa assina no portal ou no celular e os assinados são exportados em ZIP.</p>
                 <dl class="facts">
-                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH multicliente, desde 2024</dd></div>
+                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH multi-tenant, desde 2024</dd></div>
                     <div><dt>Perfis</dt><dd>RH&nbsp;· Colaborador</dd></div>
                     <div><dt>Meu papel</dt><dd>Desenvolvimento do ciclo completo</dd></div>
                     <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span><span class="chip">SQL Server</span><span class="chip">FPDI</span><span class="chip">Ghostscript</span></dd></div>
@@ -195,7 +195,7 @@
                         <li><strong>PDF consolidado</strong><span>O RH envia um arquivo com todos os colaboradores.</span></li>
                         <li><strong>Separação</strong><span>Leitor de texto próprio identifica cada um pelo CPF.</span></li>
                         <li><strong>Assinatura</strong><span>No portal ou no celular, na ordem da fila.</span></li>
-                        <li><strong>Exportação</strong><span>Partes ZIP que continuam de onde pararam.</span></li>
+                        <li><strong>Exportação</strong><span>ZIP em partes, que continua de onde parou.</span></li>
                     </ol>
                     <ul class="list">
                         <li><strong>Documentos:</strong> holerite, espelho de ponto, férias e vale-transporte.</li>
@@ -207,7 +207,7 @@
 
                 <section class="case-section" id="telas">
                     <h2>Telas</h2>
-                    <p class="privacy-note"><svg aria-hidden="true"><use href="#i-shield"/></svg>Telas sem dados pessoais. Clique nas imagens para ampliar.</p>
+                    <p class="privacy-note"><svg aria-hidden="true"><use href="#i-shield"/></svg>Dados pessoais e de clientes foram ocultados (LGPD). Clique nas imagens para ampliar.</p>
                     <div class="gallery" data-gallery>
                         <figure>
                             <a href="assets/projetos/documentos-folha/01.webp" data-lightbox data-caption="Fila de assinatura. O próximo obrigatório em destaque; o seguinte espera o anterior. A fila também recebe documentos da empresa.">
@@ -222,6 +222,20 @@
                                 <img src="assets/projetos/documentos-folha/05-960.webp" width="780" height="1500" loading="lazy" decoding="async" alt="A mesma fila de documentos a assinar vista no celular"></div>
                             </a>
                             <figcaption><b>No celular.</b> A mesma fila, com o próximo documento no topo.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="assets/projetos/documentos-folha/02.webp" data-lightbox data-caption="Campanhas de assinatura. Cadastro em três passos, da campanha aos colaboradores, com resumo e indicadores de assinatura.">
+                                <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / documentos / campanhas</span></div>
+                                <img src="assets/projetos/documentos-folha/02-960.webp" srcset="assets/projetos/documentos-folha/02-960.webp 960w, assets/projetos/documentos-folha/02.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="607" loading="lazy" decoding="async" alt="Cadastro de uma campanha de assinatura em três passos, com o resumo da campanha em acompanhamento ao lado (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Campanhas de assinatura.</b> Cadastro em três passos, da campanha aos colaboradores, com resumo e indicadores de assinatura.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="assets/projetos/documentos-folha/03.webp" data-lightbox data-caption="Gestão de documentos. Filtros para o RH ver assinados e pendentes por empresa, mês, filial, cargo e funcionário.">
+                                <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / documentos</span></div>
+                                <img src="assets/projetos/documentos-folha/03-960.webp" srcset="assets/projetos/documentos-folha/03-960.webp 960w, assets/projetos/documentos-folha/03.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="506" loading="lazy" decoding="async" alt="Gestão de documentos, com filtros de empresa, termo, mês de referência, status, filial, centro de custo, cargo e funcionário"></div>
+                            </a>
+                            <figcaption><b>Gestão de documentos.</b> Filtros para o RH ver assinados e pendentes por empresa, mês, filial, cargo e funcionário.</figcaption>
                         </figure>
                     </div>
                 </section>
@@ -239,7 +253,7 @@
                 <section class="case-section" id="desafios">
                     <h2>Desafios técnicos</h2>
                     <div class="challenges">
-                        <div class="challenge"><h3>Texto dentro do PDF</h3><p>Leitor próprio encontra o CPF de cada colaborador no arquivo consolidado.</p></div>
+                        <div class="challenge"><h3>Texto dentro do PDF</h3><p>Leitor próprio encontra o CPF em cada página do arquivo consolidado.</p></div>
                         <div class="challenge"><h3>Ordem de assinatura</h3><p>A fila é validada no servidor, não só na tela.</p></div>
                         <div class="challenge"><h3>Prova da assinatura</h3><p>Hash SHA-256 em cada página e QR code de verificação.</p></div>
                         <div class="challenge"><h3>Exportação interrompida</h3><p>As partes ZIP são retomáveis: a interrupção não duplica nem perde arquivos.</p></div>
@@ -251,7 +265,7 @@
                     <p>Holerite, ponto, férias e vale-transporte circulam sem papel, do envio do RH ao arquivo assinado.</p>
                     <div class="results">
                         <div class="result"><h3>Sem papel</h3><p>Assinatura no portal ou no celular.</p></div>
-                        <div class="result"><h3>Evidência</h3><p>Data, IP, dispositivo e localização em cada assinatura.</p></div>
+                        <div class="result"><h3>Evidência</h3><p>Trilha com data, IP, dispositivo e localização.</p></div>
                         <div class="result"><h3>Um só envio</h3><p>O arquivo consolidado atende todos os colaboradores.</p></div>
                         <div class="result"><h3>Controle de acesso</h3><p>Exportação disponível só para quem gerou.</p></div>
                     </div>

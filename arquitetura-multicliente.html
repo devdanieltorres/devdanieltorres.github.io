@@ -2,19 +2,19 @@
 <html lang="pt-BR" data-theme="dark" data-page="projects">
 <head>
     <meta charset="utf-8">
-    <title>Arquitetura multicliente — Case | Daniel Torres</title>
-    <meta name="description" content="Arquitetura de um SaaS de RH multicliente: uma aplicação, um banco SQL Server por cliente, cerca de 240 permissões e escopo por empresa e filial.">
+    <title>Arquitetura multi-tenant — Case | Daniel Torres</title>
+    <meta name="description" content="Arquitetura de um SaaS de RH multi-tenant: uma aplicação, um banco SQL Server por cliente, cerca de 240 permissões e escopo por empresa e filial.">
     <link rel="canonical" href="https://devdanieltorres.github.io/arquitetura-multicliente.html">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Daniel Torres">
-    <meta property="og:title" content="Arquitetura multicliente — case de Daniel Torres">
-    <meta property="og:description" content="Arquitetura de um SaaS de RH multicliente: uma aplicação, um banco SQL Server por cliente, cerca de 240 permissões e escopo por empresa e filial.">
+    <meta property="og:title" content="Arquitetura multi-tenant — case de Daniel Torres">
+    <meta property="og:description" content="Arquitetura de um SaaS de RH multi-tenant: uma aplicação, um banco SQL Server por cliente, cerca de 240 permissões e escopo por empresa e filial.">
     <meta property="og:url" content="https://devdanieltorres.github.io/arquitetura-multicliente.html">
     <meta property="og:image" content="https://devdanieltorres.github.io/assets/img/og/arquitetura-multicliente.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Arquitetura multicliente: título do case ao lado da captura principal do módulo">
+    <meta property="og:image:alt" content="Arquitetura multi-tenant: título do case ao lado da captura principal do módulo">
     <meta name="twitter:card" content="summary_large_image">
     <!-- layout:head -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -37,7 +37,7 @@
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://devdanieltorres.github.io/" },
         { "@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://devdanieltorres.github.io/projects.html" },
-        { "@type": "ListItem", "position": 3, "name": "Arquitetura multicliente", "item": "https://devdanieltorres.github.io/arquitetura-multicliente.html" }
+        { "@type": "ListItem", "position": 3, "name": "Arquitetura multi-tenant", "item": "https://devdanieltorres.github.io/arquitetura-multicliente.html" }
       ]
     }
     </script>
@@ -133,13 +133,13 @@
 
     <main id="conteudo">
         <header class="case-hero container">
-            <nav class="breadcrumb" aria-label="Você está em"><ol><li><a href="index.html">Início</a></li><li><a href="projects.html">Projetos</a></li><li aria-current="page">Arquitetura multicliente</li></ol></nav>
+            <nav class="breadcrumb" aria-label="Você está em"><ol><li><a href="index.html">Início</a></li><li><a href="projects.html">Projetos</a></li><li aria-current="page">Arquitetura multi-tenant</li></ol></nav>
             <div class="case-hero__copy">
                 <span class="eyebrow">Plataforma e integrações · SaaS e permissões</span>
-                <h1>Arquitetura multicliente</h1>
-                <p class="case-hero__lead">Arquitetura multi-tenant: uma única aplicação atende vários clientes, cada um com o próprio banco SQL Server, escolhido pelo domínio de acesso. Sou o principal desenvolvedor e mantenedor do produto.</p>
+                <h1>Arquitetura multi-tenant</h1>
+                <p class="case-hero__lead">Uma única aplicação atende vários clientes, cada um com o próprio banco SQL Server, escolhido pelo domínio de acesso. Sou o principal desenvolvedor e mantenedor do produto.</p>
                 <dl class="facts">
-                    <div><dt>Contexto</dt><dd>SaaS de RH multicliente em produção. Atuo nele desde nov 2023</dd></div>
+                    <div><dt>Contexto</dt><dd>SaaS de RH multi-tenant em produção. Atuo nele desde nov 2023</dd></div>
                     <div><dt>Perfis</dt><dd>Todos os perfis</dd></div>
                     <div><dt>Meu papel</dt><dd>Principal desenvolvedor e mantenedor</dd></div>
                     <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span><span class="chip">CodeIgniter</span><span class="chip">SQL Server</span><span class="chip">JavaScript</span><span class="chip">jQuery</span></dd></div>
@@ -157,7 +157,7 @@
         <section class="container" aria-labelledby="destaques">
             <h2 id="destaques" class="visually-hidden">Destaques</h2>
             <div class="highlights">
-                <div class="card reveal"><h3>Um banco por cliente</h3><p>Isolamento de dados em SQL Server, escolhido pelo domínio.</p></div>
+                <div class="card reveal"><h3>Um banco por cliente</h3><p>Banco SQL Server próprio, escolhido pelo domínio de acesso.</p></div>
                 <div class="card reveal" style="--i:1"><h3>Cerca de 240 permissões</h3><p>Catálogo versionado, em 18 módulos.</p></div>
                 <div class="card reveal" style="--i:2"><h3>Escopo de dados</h3><p>Por perfil, empresa e filial.</p></div>
                 <div class="card reveal" style="--i:3"><h3>Fechado por padrão</h3><p>Sem configuração, não há acesso.</p></div>
@@ -180,7 +180,7 @@
             <div class="case-body">
                 <section class="case-section" id="contexto">
                     <h2>Contexto e problema</h2>
-                    <p>Vários clientes usam o mesmo produto, com empresas, filiais, regras e perfis diferentes. O código precisa ser um só, e os dados não podem se misturar.</p>
+                    <p>Vários clientes usam o mesmo produto, com empresas, filiais, regras e perfis diferentes. O código precisa ser um só, e os dados de um cliente nunca podem aparecer para outro.</p>
                     <ul class="list">
                         <li>Isolar os dados de cada cliente.</li>
                         <li>Dar a cada perfil só o que ele precisa ver.</li>
@@ -199,9 +199,10 @@
                         <li><strong>Escopo de dados</strong><span>Empresas e filiais que a pessoa enxerga.</span></li>
                     </ol>
                     <ul class="list">
-                        <li><strong>Catálogo de permissões:</strong> cerca de 240 itens em 18 módulos, versionado, e cada banco se atualiza sozinho.</li>
+                        <li><strong>Catálogo de permissões:</strong> cerca de 240 itens em 18 módulos, versionado. Cada banco se atualiza a partir dele.</li>
                         <li><strong>Perfis:</strong> módulos, módulo inicial, itens de menu e cartões ocultos na tela inicial.</li>
                         <li><strong>Empresas:</strong> o que cada perfil enxerga, com aviso para perfis sem acesso à própria empresa.</li>
+                        <li><strong>Regras de RH e Departamento Pessoal:</strong> férias, holerite, ponto, atestados, EPI, PLR, desligamento e NR-01.</li>
                         <li><strong>Sobre esta base:</strong> <a class="link" href="estoque-epi.html">estoque</a>, <a class="link" href="documentos-folha.html">assinatura de documentos</a>, <a class="link" href="canal-denuncias.html">canal de denúncias</a>, <a class="link" href="recrutamento-selecao.html">recrutamento</a> e LMS.</li>
                     </ul>
                 </section>
@@ -211,11 +212,11 @@
                     <p class="privacy-note"><svg aria-hidden="true"><use href="#i-shield"/></svg>Telas com dados de demonstração. Clique nas imagens para ampliar.</p>
                     <div class="gallery" data-gallery>
                         <figure class="is-wide">
-                            <a href="assets/projetos/arquitetura-multicliente/02.webp" data-lightbox data-caption="Menu por perfil. Os itens liberados no módulo e os cartões ocultos na tela inicial.">
+                            <a href="assets/projetos/arquitetura-multicliente/02.webp" data-lightbox data-caption="Menu por perfil. Os itens liberados no módulo e os cartões que podem ser ocultados na tela inicial.">
                                 <div class="browser browser--inteira"><div class="browser__bar"><i></i><i></i><i></i><span>admin / perfis / menu</span></div>
                                 <img src="assets/projetos/arquitetura-multicliente/02-960.webp" srcset="assets/projetos/arquitetura-multicliente/02-960.webp 960w, assets/projetos/arquitetura-multicliente/02.webp 1900w" sizes="(min-width: 1220px) 968px, 100vw" width="960" height="406" loading="lazy" decoding="async" alt="Itens de menu liberados para um perfil no módulo Admin e cartões que podem ser ocultados"></div>
                             </a>
-                            <figcaption><b>Menu por perfil.</b> Os itens liberados no módulo e os cartões ocultos na tela inicial.</figcaption>
+                            <figcaption><b>Menu por perfil.</b> Os itens liberados no módulo e os cartões que podem ser ocultados na tela inicial.</figcaption>
                         </figure>
                         <figure class="is-wide">
                             <a href="assets/projetos/arquitetura-multicliente/03.webp" data-lightbox data-caption="Configuração de acesso. Módulos do perfil e o que abre ao entrar.">

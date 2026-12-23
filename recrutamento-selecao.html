@@ -3,13 +3,13 @@
 <head>
     <meta charset="utf-8">
     <title>Recrutamento e seleção — Case | Daniel Torres</title>
-    <meta name="description" content="Recrutamento e seleção: portal de vagas, Kanban, leitura de currículos com Google Gemini, bot de WhatsApp e API REST. Mais de 200 candidaturas por dia.">
+    <meta name="description" content="Recrutamento e seleção: portal de vagas, Kanban, currículos lidos com Google Gemini, bot de WhatsApp e API REST, para uma operação com mais de 200 candidaturas por dia.">
     <link rel="canonical" href="https://devdanieltorres.github.io/recrutamento-selecao.html">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Daniel Torres">
     <meta property="og:title" content="Recrutamento e seleção — case de Daniel Torres">
-    <meta property="og:description" content="Recrutamento e seleção: portal de vagas, Kanban, leitura de currículos com Google Gemini, bot de WhatsApp e API REST. Mais de 200 candidaturas por dia.">
+    <meta property="og:description" content="Recrutamento e seleção: portal de vagas, Kanban, currículos lidos com Google Gemini, bot de WhatsApp e API REST, para uma operação com mais de 200 candidaturas por dia.">
     <meta property="og:url" content="https://devdanieltorres.github.io/recrutamento-selecao.html">
     <meta property="og:image" content="https://devdanieltorres.github.io/assets/img/og/recrutamento-selecao.jpg">
     <meta property="og:image:width" content="1200">
@@ -139,8 +139,8 @@
                 <h1>Recrutamento e seleção</h1>
                 <p class="case-hero__lead">Sistema de recrutamento que desenvolvi de ponta a ponta, do pedido da vaga à admissão digital: portal público, Kanban de seleção, leitura de currículos com IA, bot de WhatsApp e API REST.</p>
                 <dl class="facts">
-                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH multicliente, desde out 2026</dd></div>
-                    <div><dt>Perfis</dt><dd>RH&nbsp;· Candidato</dd></div>
+                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH multi-tenant, desde out 2026</dd></div>
+                    <div><dt>Perfis</dt><dd>Gestor&nbsp;· RH&nbsp;· Candidato</dd></div>
                     <div><dt>Meu papel</dt><dd>Desenvolvimento de ponta a ponta</dd></div>
                     <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span><span class="chip">CodeIgniter</span><span class="chip">SQL Server</span><span class="chip">Google Gemini</span><span class="chip">WhatsApp</span><span class="chip">OpenAPI</span></dd></div>
                 </dl>
@@ -160,7 +160,7 @@
                 <div class="card reveal"><h3>IA com confirmação humana</h3><p>O Google Gemini lê o currículo; uma pessoa confere antes de gravar.</p></div>
                 <div class="card reveal" style="--i:1"><h3>API REST pública</h3><p>OpenAPI 3.1, autenticação Bearer, idempotência e ETag.</p></div>
                 <div class="card reveal" style="--i:2"><h3>Bot de WhatsApp</h3><p>Máquina de estados, fila de envio e workers assíncronos.</p></div>
-                <div class="card reveal" style="--i:3"><h3>Mais de 200 por dia</h3><p>Volume atual de candidaturas recebidas pelo módulo.</p></div>
+                <div class="card reveal" style="--i:3"><h3>Mais de 200 por dia</h3><p>Candidaturas recebidas pela operação atendida.</p></div>
             </div>
         </section>
 
@@ -180,7 +180,7 @@
             <div class="case-body">
                 <section class="case-section" id="contexto">
                     <h2>Contexto e problema</h2>
-                    <p>As candidaturas chegam por caminhos diferentes: portal de vagas, bot de WhatsApp, API REST e banco de talentos. O módulo junta tudo em um processo só e acompanha cada pessoa até a admissão.</p>
+                    <p>As candidaturas chegam por caminhos diferentes: portal de vagas, bot de WhatsApp, API REST e banco de talentos. O módulo junta tudo em um processo só e acompanha cada pessoa até a admissão. A operação atendida recebe mais de 200 candidaturas por dia.</p>
                     <ul class="list">
                         <li>Candidatura simples pelo celular, sem cadastro nem senha.</li>
                         <li>IA para ler currículos sem decidir sozinha.</li>
@@ -192,6 +192,7 @@
                     <h2>Solução</h2>
                     <p>Modelei o caminho inteiro do candidato, com a IA e as integrações rodando fora da tela de quem recruta.</p>
                     <ol class="fluxo">
+                        <li><strong>Pedido da vaga</strong><span>O gestor abre o pedido e o RH publica a vaga aprovada.</span></li>
                         <li><strong>Canais de entrada</strong><span>Portal de vagas, bot de WhatsApp, API REST e banco de talentos.</span></li>
                         <li><strong>Leitura do currículo</strong><span>O Gemini extrai os dados e uma pessoa confirma.</span></li>
                         <li><strong>Kanban de seleção</strong><span>Triagem, agenda de entrevistas, testes e decisão.</span></li>
@@ -200,7 +201,7 @@
                     <ul class="list">
                         <li><strong>Portal público:</strong> vaga com salário, turno e benefícios, e candidatura em um minuto.</li>
                         <li><strong>Kanban:</strong> uma coluna por etapa, com conversão, abandono e tempo até a contratação.</li>
-                        <li><strong>Triagem rápida:</strong> o RH monta as perguntas e o candidato responde por link. Ninguém é reprovado pelas respostas.</li>
+                        <li><strong>Triagem rápida:</strong> o RH monta as perguntas e o candidato responde por link. As respostas ordenam e filtram a lista, sem reprovar ninguém.</li>
                         <li><strong>Entrevistas e testes:</strong> agenda com aviso ao candidato e testes on-line com correção automática.</li>
                         <li><strong>Relacionado:</strong> <a class="link" href="indicacao-vagas.html">Indicação para vagas</a>, em que colaboradores indicam pessoas.</li>
                     </ul>
@@ -273,7 +274,7 @@
                     <h2>Resultados</h2>
                     <p>O módulo cobre o caminho inteiro, do pedido da vaga à admissão digital.</p>
                     <div class="results">
-                        <div class="result"><h3>200+ por dia</h3><p>Candidaturas no volume atual.</p></div>
+                        <div class="result"><h3>200+ por dia</h3><p>Candidaturas na operação atendida.</p></div>
                         <div class="result"><h3>Decisão humana</h3><p>Nenhum dado lido pela IA é gravado sem confirmação.</p></div>
                         <div class="result"><h3>Integrável</h3><p>API pública documentada em OpenAPI 3.1.</p></div>
                         <div class="result"><h3>LGPD</h3><p>Consentimento versionado e dados sensíveis protegidos.</p></div>

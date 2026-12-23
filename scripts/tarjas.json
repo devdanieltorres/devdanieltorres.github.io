@@ -112,9 +112,9 @@
     ]
   },
 
-  "01_recrutamento_ia_api_whatsapp/01_kanban_processo_seletivo.png": { "rects": [[107,1018,142,44],[645,1018,142,44],[1183,1018,160,44],[107,1400,158,44],[1183,1400,193,44]], "crop": [0,590,2310,1185] },
+  "01_recrutamento_ia_api_whatsapp/01_kanban_processo_seletivo.png": { "rects": [[107,1018,142,44],[645,1018,142,44],[1183,1018,160,44],[107,1400,158,44],[1183,1400,193,44],[61,1144,335,50],[599,1144,272,50],[1137,1144,280,50],[61,1523,320,52],[1137,1523,255,52]], "crop": [0,590,2310,1185] },
   "01_recrutamento_ia_api_whatsapp/02_candidato_no_processo.png": { "rects": [[34,1118,214,50],[515,1118,206,50],[1000,1118,396,50]], "crop": [0,545,2310,1086] },
-  "01_recrutamento_ia_api_whatsapp/03_gestao_de_vagas.png": { "rects": [[466,1985,100,44],[1670,1985,184,44],[1670,2277,184,44]], "crop": [0,1540,2310,912] },
+  "01_recrutamento_ia_api_whatsapp/03_gestao_de_vagas.png": { "rects": [[466,1985,100,44],[1670,1985,184,44],[1670,2277,184,44],[65,1932,329,35]], "crop": [0,1540,2310,912] },
   "01_recrutamento_ia_api_whatsapp/04_pagina_publica_da_vaga.png": { "crop": [0,20,840,1780] },
   "01_recrutamento_ia_api_whatsapp/05_mensagem_whatsapp.png": { "rects": [[72,228,238,34],[162,292,121,34],[1153,326,169,38]], "crop": [18,2,1500,720] },
   "01_recrutamento_ia_api_whatsapp/06_triagem_de_candidatos.png": { "crop": [0,0,1520,1242] },
@@ -122,9 +122,13 @@
   "02_modelos_documentos_assinatura/01_editor_de_modelos.png": { "crop": [0,0,2400,1570] },
   "02_modelos_documentos_assinatura/02_bloco_condicional.png": { "crop": [20,20,1104,916] },
   "02_modelos_documentos_assinatura/03_acompanhamento_do_lote.png": { "rects": [[72,502,100,36],[424,502,322,36],[540,205,202,34]], "crop": [24,24,1984,676] },
+  "02_modelos_documentos_assinatura/04_assinatura_pela_empresa.png": { "rects": [[167,45,199,19],[870,162,215,19],[826,398,274,66],[36,108,708,34,"#3c3c3c"],[464,196,170,30,"#dddde3"],[378,230,340,418,"#dddde3"],[106,162,134,180,"#dddde3"],[156,342,34,24,"#28292a"],[662,682,54,26,"#dddde3"],[512,716,226,14,"#dddde3"]] },
+  "02_modelos_documentos_assinatura/05_documento_assinado.png": { "rects": [[314,100,256,69],[992,100,256,69],[862,187,518,41],[944,665,584,17],[944,684,584,17]] },
 
   "03_integracao_erp_aprovacoes/01_parametros_de_integracao.png": { "rects": [[1960,664,150,46]], "crop": [440,180,2420,1460] },
   "03_integracao_erp_aprovacoes/02_tipos_de_solicitacao_gestor.png": { "crop": [440,180,960,1280] },
+  "03_integracao_erp_aprovacoes/03_fila_de_aprovacoes_gestor.png": { "crop": [440,180,2420,1389] },
+  "03_integracao_erp_aprovacoes/04_efetivacao_rh.png": { "crop": [440,160,2420,1200] },
   "03_integracao_erp_aprovacoes/05_solicitacao_de_ferias_colaborador.png": { "crop": [440,180,2420,1270] },
 
   "04_arquitetura_multicliente_permissoes/01_perfis_de_acesso.png": { "crop": [0,0,2364,1590] },
@@ -135,10 +139,14 @@
   "05_seguranca_login_csrf_upload/01_login.png": { "rects": [[484,1568,734,44]], "crop": [140,60,2600,1612] },
 
   "06_documentos_folha_assinatura/01_fila_de_assinatura.png": { "crop": [1060,0,1800,1010] },
+  "06_documentos_folha_assinatura/02_campanhas_de_assinatura.png": { "rects": [[2174,592,212,32],[2238,716,212,32],[2036,879,208,32]], "crop": [440,160,2420,1530] },
+  "06_documentos_folha_assinatura/03_gestao_de_documentos.png": { "crop": [440,180,2420,1275] },
   "06_documentos_folha_assinatura/04_exportar_documentos_assinados.png": { "crop": [440,180,2420,1120] },
   "06_documentos_folha_assinatura/05_assinatura_no_celular.png": { "crop": [0,40,780,1500] },
 
-  "08_estoque_epi/01_remessas_lista.png": { "rects": [[286,205,105,18],[286,271,105,18],[286,330,105,18],[286,401,105,18],[560,216,76,15],[560,281,76,15],[560,348,76,15],[560,411,76,15]] },
+  "08_estoque_epi/01_remessas_lista.png": { "rects": [[286,205,105,18],[286,271,105,18],[286,330,105,18],[286,401,105,18],[560,216,76,15],[560,281,76,15],[560,348,76,15],[560,411,76,15],[14,281,146,16]] },
+  "08_estoque_epi/02_detalhe_da_remessa.png": { "rects": [[307,92,118,19],[39,169,94,19],[32,338,230,70],[28,533,130,17],[28,552,130,16],[28,622,130,17],[28,641,130,16],[28,685,130,17],[28,704,130,16],[204,532,136,17],[204,621,136,17],[204,684,136,17],[427,645,211,17]] },
+  "08_estoque_epi/03_painel_ssma.png": { "rects": [[74,131,96,17]], "crop": [0,4,1568,168] },
   "08_estoque_epi/04_detalhes_do_kit.png": { "crop": [8,0,1106,736] },
 
   "09_canal_denuncias/01_portal_publico.png": { "crop": [440,50,2000,960] },
@@ -148,6 +156,7 @@
   "09_canal_denuncias/05_painel_admin_lista.png": { "rects": [[466,1220,276,44]], "crop": [440,180,2420,1120] },
   "09_canal_denuncias/06_painel_admin_detalhe.png": { "rects": [[499,708,296,48]], "crop": [436,462,2434,1446] },
   "09_canal_denuncias/07_plano_de_acao.png": { "crop": [440,180,2420,1365] },
+  "09_canal_denuncias/08_indicadores_do_canal.png": { "rects": [[577,508,120,66],[982,508,120,66],[1387,508,120,66],[1791,508,120,66],[2193,508,120,66],[2601,508,120,66],[577,742,120,66]], "crop": [440,180,2420,872] },
 
   "10_modernizacao_plataforma/01_pwa_assinatura_no_celular.png": { "crop": [0,40,780,1500] },
   "10_modernizacao_plataforma/02_pwa_tela_offline.png": { "crop": [0,520,780,760] }

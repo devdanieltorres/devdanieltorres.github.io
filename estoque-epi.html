@@ -139,7 +139,7 @@
                 <h1>Estoque e EPI</h1>
                 <p class="case-hero__lead">Módulo de estoque e equipamentos de proteção individual (EPI): do pedido do colaborador à retirada assinada e à Ficha de EPI (NR-6) em PDF, com saldo calculado a partir das movimentações.</p>
                 <dl class="facts">
-                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH multicliente, desde 2026</dd></div>
+                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH multi-tenant, desde 2026</dd></div>
                     <div><dt>Perfis</dt><dd>Colaborador&nbsp;· Encarregado&nbsp;· SSMA</dd></div>
                     <div><dt>Meu papel</dt><dd>Projeto e desenvolvimento do módulo</dd></div>
                     <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span><span class="chip">SQL Server</span><span class="chip">JavaScript</span><span class="chip">jQuery</span><span class="chip">Dompdf</span></dd></div>
@@ -159,7 +159,7 @@
             <div class="highlights">
                 <div class="card reveal"><h3>Livro-razão</h3><p>O saldo é a soma das movimentações, sem tabela que possa divergir.</p></div>
                 <div class="card reveal" style="--i:1"><h3>Retiradas simultâneas</h3><p>Travas no SQL Server impedem saldo negativo.</p></div>
-                <div class="card reveal" style="--i:2"><h3>58 operações</h3><p>API interna em arquitetura em camadas.</p></div>
+                <div class="card reveal" style="--i:2"><h3>58 operações</h3><p>API interna, com arquitetura em camadas.</p></div>
                 <div class="card reveal" style="--i:3"><h3>Ficha de EPI</h3><p>Documento da NR-6 em PDF, com a retirada assinada.</p></div>
             </div>
         </section>
@@ -218,11 +218,25 @@
                             <figcaption><b>Remessas.</b> Prazo, progresso dos itens entregues e situação de cada envio ao encarregado.</figcaption>
                         </figure>
                         <figure class="is-wide">
+                            <a href="assets/projetos/estoque-epi/02.webp" data-lightbox data-caption="Detalhe da remessa. Recebimento assinado pelo encarregado e a situação do item de cada funcionário: entregue, com o encarregado ou com devolução pedida.">
+                                <div class="browser browser--inteira browser--estreita"><div class="browser__bar"><i></i><i></i><i></i><span>ssma / estoque / remessa</span></div>
+                                <img src="assets/projetos/estoque-epi/02-960.webp" width="900" height="743" loading="lazy" decoding="async" alt="Detalhe de uma remessa com prazo, recebimento confirmado e itens por funcionário, cada um com a sua situação (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Detalhe da remessa.</b> Recebimento assinado pelo encarregado e a situação do item de cada funcionário: entregue, com o encarregado ou com devolução pedida.</figcaption>
+                        </figure>
+                        <figure class="is-wide">
                             <a href="assets/projetos/estoque-epi/04.webp" data-lightbox data-caption="Kit. Público-alvo, quantidades da entrega inicial, da renovação e da reposição, e periodicidade de troca.">
                                 <div class="browser browser--inteira"><div class="browser__bar"><i></i><i></i><i></i><span>ssma / estoque / kits</span></div>
                                 <img src="assets/projetos/estoque-epi/04-960.webp" srcset="assets/projetos/estoque-epi/04-960.webp 960w, assets/projetos/estoque-epi/04.webp 1106w" sizes="(min-width: 1220px) 968px, 100vw" width="960" height="639" loading="lazy" decoding="async" alt="Detalhes de um kit com público-alvo, itens, quantidades e periodicidade de troca"></div>
                             </a>
                             <figcaption><b>Kit.</b> Público-alvo, quantidades da entrega inicial, da renovação e da reposição, e periodicidade de troca.</figcaption>
+                        </figure>
+                        <figure class="is-wide">
+                            <a href="assets/projetos/estoque-epi/03.webp" data-lightbox data-caption="Atalhos do módulo. Alertas, reposição, kits por cargo, aprovações, devoluções e remessas, alguns com contador.">
+                                <div class="browser browser--inteira"><div class="browser__bar"><i></i><i></i><i></i><span>ssma / estoque</span></div>
+                                <img src="assets/projetos/estoque-epi/03-960.webp" srcset="assets/projetos/estoque-epi/03-960.webp 960w, assets/projetos/estoque-epi/03.webp 1568w" sizes="(min-width: 1220px) 968px, 100vw" width="960" height="103" loading="lazy" decoding="async" alt="Atalhos do módulo de estoque, como alertas, kits por cargo, aprovações, devoluções e remessas, alguns com contador (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Atalhos do módulo.</b> Alertas, reposição, kits por cargo, aprovações, devoluções e remessas, alguns com contador.</figcaption>
                         </figure>
                     </div>
                 </section>

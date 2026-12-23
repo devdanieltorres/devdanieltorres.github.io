@@ -66,12 +66,7 @@ $mapa = [ordered]@{
 # imagens que não vão para o site (em branco ou sem valor depois das tarjas)
 $ignorar = @(
     'Avaliação de atendimento\7.png', 'banco de horas\1.png',
-    '02_modelos_documentos_assinatura\04_assinatura_pela_empresa.png', '02_modelos_documentos_assinatura\05_documento_assinado.png',
-    '03_integracao_erp_aprovacoes\03_fila_de_aprovacoes_gestor.png', '03_integracao_erp_aprovacoes\04_efetivacao_rh.png',
     '05_seguranca_login_csrf_upload\02_recuperacao_de_senha.png', '05_seguranca_login_csrf_upload\03_primeiro_acesso.png',
-    '06_documentos_folha_assinatura\02_campanhas_de_assinatura.png', '06_documentos_folha_assinatura\03_gestao_de_documentos.png',
-    '08_estoque_epi\02_detalhe_da_remessa.png', '08_estoque_epi\03_painel_ssma.png',
-    '09_canal_denuncias\08_indicadores_do_canal.png',
     '10_modernizacao_plataforma\01_pwa_assinatura_no_celular.png', '10_modernizacao_plataforma\02_pwa_tela_offline.png'
 )
 

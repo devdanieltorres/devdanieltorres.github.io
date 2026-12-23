@@ -3,13 +3,13 @@
 <head>
     <meta charset="utf-8">
     <title>Segurança de aplicação — Case | Daniel Torres</title>
-    <meta name="description" content="Segurança de aplicação em sistema PHP legado: limite adaptativo de login, MFA, CSRF e CSP em pontos centrais e upload seguro.">
+    <meta name="description" content="Segurança de aplicação em SaaS multi-tenant: MFA, controle de acesso, limite de tentativas de login e upload seguro, com controles centrais.">
     <link rel="canonical" href="https://devdanieltorres.github.io/seguranca-aplicacao.html">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Daniel Torres">
     <meta property="og:title" content="Segurança de aplicação — case de Daniel Torres">
-    <meta property="og:description" content="Segurança de aplicação em sistema PHP legado: limite adaptativo de login, MFA, CSRF e CSP em pontos centrais e upload seguro.">
+    <meta property="og:description" content="Segurança de aplicação em SaaS multi-tenant: MFA, controle de acesso, limite de tentativas de login e upload seguro, com controles centrais.">
     <meta property="og:url" content="https://devdanieltorres.github.io/seguranca-aplicacao.html">
     <meta property="og:image" content="https://devdanieltorres.github.io/assets/img/og/seguranca-aplicacao.jpg">
     <meta property="og:image:width" content="1200">
@@ -139,14 +139,14 @@
                 <h1>Segurança de aplicação</h1>
                 <p class="case-hero__lead">Reforço de segurança que conduzi em um sistema PHP com centenas de telas, com controles centrais em vez de correções tela a tela.</p>
                 <dl class="facts">
-                    <div><dt>Contexto</dt><dd>SaaS de RH multicliente em produção. Trabalho iniciado em 2026</dd></div>
+                    <div><dt>Contexto</dt><dd>SaaS de RH multi-tenant em produção. Trabalho iniciado em 2026</dd></div>
                     <div><dt>Perfis</dt><dd>Todos os perfis</dd></div>
                     <div><dt>Meu papel</dt><dd>Condução e desenvolvimento do reforço de segurança</dd></div>
                     <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span><span class="chip">JavaScript</span><span class="chip">SQL Server</span><span class="chip">CSP</span><span class="chip">reCAPTCHA</span></dd></div>
                 </dl>
             </div>
             <figure class="case-hero__cover" data-gallery>
-                <a href="assets/projetos/seguranca-aplicacao/01.webp" data-lightbox data-caption="Login do portal, protegido por limite adaptativo de tentativas.">
+                <a href="assets/projetos/seguranca-aplicacao/01.webp" data-lightbox data-caption="Login do portal, protegido por limite de tentativas.">
                     <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>portal / login</span></div>
                         <img src="assets/projetos/seguranca-aplicacao/01.webp" srcset="assets/projetos/seguranca-aplicacao/01-960.webp 960w, assets/projetos/seguranca-aplicacao/01.webp 1900w" sizes="(min-width: 1220px) 1180px, 100vw" width="1900" height="1178" fetchpriority="high" alt="Tela de login do portal, com e-mail, senha, primeiro acesso e canal de denúncias (dados ocultados)" style="view-transition-name: capa-seguranca-aplicacao">
                     </div>
@@ -157,8 +157,8 @@
         <section class="container" aria-labelledby="destaques">
             <h2 id="destaques" class="visually-hidden">Destaques</h2>
             <div class="highlights">
-                <div class="card reveal"><h3>Login adaptativo</h3><p>Contadores por conta, IP e dispositivo, com captcha progressivo.</p></div>
-                <div class="card reveal" style="--i:1"><h3>Segundo fator</h3><p>Autenticação multifator (MFA), definida por perfil.</p></div>
+                <div class="card reveal"><h3>Limite de tentativas</h3><p>Proteção contra tentativas repetidas de login.</p></div>
+                <div class="card reveal" style="--i:1"><h3>Segundo fator</h3><p>Autenticação multifator (MFA) depois da senha.</p></div>
                 <div class="card reveal" style="--i:2"><h3>Proteção central</h3><p>CSRF em chamadas AJAX e formulários, sem mexer em cada tela.</p></div>
                 <div class="card reveal" style="--i:3"><h3>Upload seguro</h3><p>Um ponto único valida o tipo real e limpa o arquivo.</p></div>
             </div>
@@ -181,7 +181,7 @@
                     <h2>Contexto e problema</h2>
                     <p>Corrigir centenas de telas uma a uma seria lento e deixaria falhas pelo caminho. A escolha foi concentrar a proteção em poucos pontos por onde tudo passa.</p>
                     <ul class="list">
-                        <li>Tentativas repetidas de login precisavam custar caro para quem ataca e pouco para quem errou a senha.</li>
+                        <li>Tentativas repetidas de login precisavam de um limite.</li>
                         <li>Formulários e chamadas AJAX antigos deveriam ganhar proteção sem serem reescritos.</li>
                         <li>Nenhuma tela existente poderia parar de funcionar.</li>
                     </ul>
@@ -191,12 +191,13 @@
                     <h2>Solução</h2>
                     <p>Implementei controles centrais em três frentes: acesso, navegação e arquivos.</p>
                     <ol class="fluxo">
-                        <li><strong>Tentativa de login</strong><span>Conta, IP e dispositivo têm contadores próprios.</span></li>
-                        <li><strong>Resposta proporcional</strong><span>Captcha progressivo e atraso crescente.</span></li>
-                        <li><strong>Segundo fator</strong><span>MFA depois da senha, por perfil.</span></li>
+                        <li><strong>Tentativa de login</strong><span>O sistema limita tentativas repetidas.</span></li>
+                        <li><strong>Segundo fator</strong><span>MFA depois da senha.</span></li>
                         <li><strong>Navegação protegida</strong><span>CSRF central e política de conteúdo (CSP).</span></li>
+                        <li><strong>Arquivos</strong><span>Um ponto único confere o tipo real.</span></li>
                     </ol>
                     <ul class="list">
+                        <li><strong>Acesso:</strong> segundo fator (MFA) e controle de acesso por perfil.</li>
                         <li><strong>Primeiro acesso:</strong> convite com token de uso único, guardado só como hash.</li>
                         <li><strong>CSRF e CSP:</strong> controles definidos em pontos únicos, para não alterar tela por tela.</li>
                         <li><strong>Upload:</strong> confere o tipo real do arquivo, varre código embutido e remove metadados de localização das imagens.</li>
@@ -218,9 +219,9 @@
                 <section class="case-section" id="desafios">
                     <h2>Desafios técnicos</h2>
                     <div class="challenges">
-                        <div class="challenge"><h3>Sistema legado grande</h3><p>Controles em pontos únicos, em vez de mudanças em centenas de telas.</p></div>
+                        <div class="challenge"><h3>Sistema com centenas de telas</h3><p>Controles em pontos únicos, em vez de mudanças tela a tela.</p></div>
                         <div class="challenge"><h3>Não quebrar o que funciona</h3><p>Controles centrais, sem reescrever as telas existentes.</p></div>
-                        <div class="challenge"><h3>Ataque distribuído</h3><p>Limite por conta, por IP e por dispositivo ao mesmo tempo.</p></div>
+                        <div class="challenge"><h3>Primeiro acesso</h3><p>Token de uso único, guardado só como hash.</p></div>
                         <div class="challenge"><h3>Arquivo disfarçado</h3><p>O conteúdo é verificado, não só a extensão.</p></div>
                     </div>
                 </section>
@@ -229,9 +230,9 @@
                     <h2>Resultados</h2>
                     <p>A proteção fica em poucos pontos centrais, e não espalhada em correções tela a tela.</p>
                     <div class="results">
-                        <div class="result"><h3>Alcance</h3><p>Controles pensados para centenas de telas, sem alterar uma a uma.</p></div>
+                        <div class="result"><h3>Alcance</h3><p>Controles em pontos únicos, sem alterar centenas de telas uma a uma.</p></div>
                         <div class="result"><h3>Continuidade</h3><p>Telas existentes mantidas, sem reescrita.</p></div>
-                        <div class="result"><h3>Acesso</h3><p>Limite adaptativo, MFA e convite de uso único.</p></div>
+                        <div class="result"><h3>Acesso</h3><p>Limite de tentativas, MFA e convite de uso único.</p></div>
                         <div class="result"><h3>Arquivos</h3><p>Um único ponto de entrada para uploads.</p></div>
                     </div>
                 </section>
