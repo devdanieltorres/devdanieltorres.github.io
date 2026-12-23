@@ -198,7 +198,7 @@
                     </ol>
                     <ul class="list">
                         <li><strong>Primeiro acesso:</strong> convite com token de uso único, guardado só como hash.</li>
-                        <li><strong>CSRF e CSP:</strong> projetadas para entrar em etapas: observar, ajustar e só então bloquear, para não quebrar telas existentes.</li>
+                        <li><strong>CSRF e CSP:</strong> controles definidos em pontos únicos, para não alterar tela por tela.</li>
                         <li><strong>Upload:</strong> confere o tipo real do arquivo, varre código embutido e remove metadados de localização das imagens.</li>
                     </ul>
                 </section>
@@ -219,7 +219,7 @@
                     <h2>Desafios técnicos</h2>
                     <div class="challenges">
                         <div class="challenge"><h3>Sistema legado grande</h3><p>Controles em pontos únicos, em vez de mudanças em centenas de telas.</p></div>
-                        <div class="challenge"><h3>Não quebrar o que funciona</h3><p>Entrada em etapas, com observação antes do bloqueio.</p></div>
+                        <div class="challenge"><h3>Não quebrar o que funciona</h3><p>Controles centrais, sem reescrever as telas existentes.</p></div>
                         <div class="challenge"><h3>Ataque distribuído</h3><p>Limite por conta, por IP e por dispositivo ao mesmo tempo.</p></div>
                         <div class="challenge"><h3>Arquivo disfarçado</h3><p>O conteúdo é verificado, não só a extensão.</p></div>
                     </div>
@@ -230,7 +230,7 @@
                     <p>A proteção fica em poucos pontos centrais, e não espalhada em correções tela a tela.</p>
                     <div class="results">
                         <div class="result"><h3>Alcance</h3><p>Controles pensados para centenas de telas, sem alterar uma a uma.</p></div>
-                        <div class="result"><h3>Continuidade</h3><p>Mudança gradual, para não quebrar telas existentes.</p></div>
+                        <div class="result"><h3>Continuidade</h3><p>Telas existentes mantidas, sem reescrita.</p></div>
                         <div class="result"><h3>Acesso</h3><p>Limite adaptativo, MFA e convite de uso único.</p></div>
                         <div class="result"><h3>Arquivos</h3><p>Um único ponto de entrada para uploads.</p></div>
                     </div>
