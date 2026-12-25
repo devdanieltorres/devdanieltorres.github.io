@@ -1,0 +1,64 @@
+{
+  "capas": {
+    "recrutamento-selecao": ["01", 0, 232, 1188],
+    "integracao-erp": ["01", 0, 46, 979],
+    "canal-denuncias": ["01", 76, 0, 1459],
+    "estoque-epi": ["05", 0, 0, 1000],
+    "modelos-documentos": ["01", 20, 378, 1330],
+    "documentos-folha": ["04", 0, 292, 938],
+    "seguranca-aplicacao": ["01", 60, 50, 1000],
+    "modernizacao-php": ["03", 175, 46, 1550],
+    "arquitetura-multicliente": ["01", 0, 0, 880],
+    "psicosocial": ["05", 250, 340, 891],
+    "central-atendimentos": ["05", 1064, 0, 796],
+    "gestao-atestados": ["07", 764, 467, 700],
+    "controle-quadro": ["02", 250, 545, 576],
+    "escala-folgas": ["01", 863, 405, 760],
+    "tela-inicial-rh": ["05", 254, 116, 976],
+    "gestao-projetos": ["02", 250, 95, 985],
+    "indicacao-vagas": ["04", 539, 40, 823],
+    "anotacoes-colaborador": ["03", 255, 108, 860],
+    "documentos-assinados": ["02", 244, 114, 986],
+    "avaliacao-atendimento": ["06", 255, 140, 1085],
+    "assinatura-documentos": ["03", 685, 125, 776],
+    "banco-horas": ["02", 20, 64, 860],
+    "batidas-ponto": ["01", 1100, 431, 760],
+    "cadastro-assinatura": ["02", 250, 392, 760],
+    "documentos-assinar": ["01", 665, 125, 900],
+    "tela-inicial-colab": ["02", 250, 364, 868],
+    "modulo-social": ["01", 700, 175, 756],
+    "batidas-atrasadas": ["01", 1100, 400, 760]
+  },
+  "cenas": {
+    "vaga": { "de": "01_recrutamento_ia_api_whatsapp/04_pagina_publica_da_vaga.png", "x": 0, "y": 46, "l": 840, "a": 1734, "larg": 720 },
+    "kanban": { "de": "01_recrutamento_ia_api_whatsapp/01_kanban_processo_seletivo.png", "x": 0, "y": 279, "l": 2148, "a": 906, "larg": 1900 },
+    "contrato": { "de": "02_modelos_documentos_assinatura/01_editor_de_modelos.png", "x": 229, "y": 599, "l": 1271, "a": 950, "larg": 1271, "q": 0.62 },
+    "identificacao": { "de": "09_canal_denuncias/02_formulario_de_relato.png", "x": 48, "y": 26, "l": 760, "a": 208, "larg": 760 }
+  },
+  "parede": {
+    "larg": 620,
+    "vao": 26,
+    "colunas": [
+      { "y": 60, "itens": [
+        ["banco-horas/02", [20, 640, 960, 262], [3]],
+        ["recrutamento-selecao/03", [960, 170, 940, 560], [1, 2]],
+        ["documentos-folha/02", [1104, 156, 788, 590], [2]]
+      ] },
+      { "y": 0, "itens": [
+        ["recrutamento-selecao/05", [30, 190, 1180, 330], [1]],
+        ["recrutamento-selecao/01", [30, 255, 860, 710], [0, 1, 3]],
+        ["estoque-epi/02", [10, 480, 880, 263], [3, 5, 7]]
+      ] },
+      { "y": 40, "itens": [
+        ["documentos-assinar/01", [262, 120, 900, 330], [3]],
+        ["indicacao-vagas/04", [536, 30, 836, 560], [1]],
+        ["avaliacao-atendimento/01", [530, 30, 850, 600], [0]]
+      ] },
+      { "y": -30, "itens": [
+        ["escala-folgas/01", [250, 690, 900, 215], [5]],
+        ["documentos-assinados/03", [280, 330, 900, 560], [1]],
+        ["estoque-epi/01", [0, 160, 900, 270], [0, 1, 2, 3]]
+      ] }
+    ]
+  }
+}

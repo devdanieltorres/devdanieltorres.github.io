@@ -1,29 +1,27 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="light">
 <head>
     <meta charset="utf-8">
     <title>Página não encontrada | Daniel Torres</title>
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-FmGTueso0RD8oXcim5Ght7CpHp7/Y0XFT2GzGsWixdM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-    <meta name="theme-color" content="#0f0d0a">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6GHUnYQ/IS7u2gEQjhFIfERMiw2rgxNocNvVe7xl10M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="theme-color" content="#0b0b0c">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="/assets/fontes/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fontes/geist.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fontes/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/main.css">
-    <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}addEventListener('load',function(){if(!d.hasAttribute('data-pronto'))d.classList.remove('js')})})();</script>
+    <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}addEventListener('pagereveal',function(e){var v=e.viewTransition,s,c,r;d.removeAttribute('data-troca');if(!v)return;try{s=sessionStorage.getItem('capa')}catch(x){}document.querySelectorAll('[data-viaja]').forEach(function(a){a.removeAttribute('data-viaja')});c=s&&document.querySelector('[style$="capa-'+s+'"]');r=c&&c.getBoundingClientRect();if(r&&r.bottom>0&&r.top<innerHeight){c.setAttribute('data-viaja','');d.style.setProperty('--chegada','url("'+new URL('assets/capas/'+s+(innerWidth<700?'-celular':'')+'.webp',location)+'")')}d.setAttribute('data-chegou','');d.setAttribute('data-troca','');var f=function(){d.removeAttribute('data-troca')};v.finished.then(f,f)});addEventListener('load',function(){if(!d.hasAttribute('data-pronto'))d.classList.remove('js')})})();</script>
 </head>
 <body>
-    <main id="conteudo" class="container" style="padding-top:0">
-        <section class="not-found">
-            <strong>404</strong>
-            <h1>Esta página <em class="serif accent">não existe</em>.</h1>
-            <p class="muted">O endereço pode ter mudado. Que tal voltar ao início ou ver os projetos?</p>
-            <p class="hero__actions" style="justify-content:center">
-                <a class="btn btn--primary btn--lg" href="/">Ir para o início</a>
-                <a class="btn btn--lg" href="/projects.html">Ver projetos</a>
-            </p>
-        </section>
+    <main id="conteudo" class="container not-found">
+        <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span></a>
+        <h1><span class="not-found__tarja" aria-hidden="true"></span>Ficha não encontrada.</h1>
+        <p>Este endereço não existe ou mudou. Dá para voltar ao início ou ver os projetos.</p>
+        <p class="acoes">
+            <a class="btn btn--primary btn--lg" href="/">Ir para o início</a>
+            <a class="btn btn--lg" href="/projects.html">Ver projetos</a>
+        </p>
     </main>
 </body>
 </html>

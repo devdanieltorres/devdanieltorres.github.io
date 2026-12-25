@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark" data-page="projects">
+<html lang="pt-BR" data-theme="light" data-page="projects">
 <head>
     <meta charset="utf-8">
     <title>Canal de denúncias — Case | Daniel Torres</title>
@@ -9,27 +9,29 @@
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Daniel Torres">
     <meta property="og:title" content="Canal de denúncias — case de Daniel Torres">
-    <meta property="og:description" content="Canal de denúncias com portal público e anonimato: protocolo e senha sem conta, auditoria sem IP, imagens sem EXIF e gestão do caso com prazos.">
+    <meta property="og:description" content="Relato anônimo com protocolo e senha. Nem o tempo de resposta do portal revela se um protocolo existe, e a auditoria não guarda IP.">
     <meta property="og:url" content="https://devdanieltorres.github.io/canal-denuncias.html">
     <meta property="og:image" content="https://devdanieltorres.github.io/assets/img/og/canal-denuncias.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Canal de denúncias: título do case ao lado da captura principal do módulo">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="assets/css/simulacoes.css">
     <!-- layout:head -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-FmGTueso0RD8oXcim5Ght7CpHp7/Y0XFT2GzGsWixdM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-    <meta name="theme-color" content="#0f0d0a">
-    <meta name="color-scheme" content="dark light">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6GHUnYQ/IS7u2gEQjhFIfERMiw2rgxNocNvVe7xl10M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta name="color-scheme" content="light dark">
     <meta name="author" content="Daniel Torres">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-    <link rel="preload" href="assets/fontes/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fontes/geist.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fontes/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/main.css">
-    <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}addEventListener('load',function(){if(!d.hasAttribute('data-pronto'))d.classList.remove('js')})})();</script>
+    <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}addEventListener('pagereveal',function(e){var v=e.viewTransition,s,c,r;d.removeAttribute('data-troca');if(!v)return;try{s=sessionStorage.getItem('capa')}catch(x){}document.querySelectorAll('[data-viaja]').forEach(function(a){a.removeAttribute('data-viaja')});c=s&&document.querySelector('[style$="capa-'+s+'"]');r=c&&c.getBoundingClientRect();if(r&&r.bottom>0&&r.top<innerHeight){c.setAttribute('data-viaja','');d.style.setProperty('--chegada','url("'+new URL('assets/capas/'+s+(innerWidth<700?'-celular':'')+'.webp',location)+'")')}d.setAttribute('data-chegou','');d.setAttribute('data-troca','');var f=function(){d.removeAttribute('data-troca')};v.finished.then(f,f)});addEventListener('load',function(){if(!d.hasAttribute('data-pronto'))d.classList.remove('js')})})();</script>
     <script src="assets/js/main.js" defer></script>
     <!-- /layout:head -->
+    <script src="assets/js/ficha.js" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -49,50 +51,30 @@
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
         <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
-        <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-        <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></symbol>
         <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
         <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 21h14"/></symbol>
         <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
         <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5A8.4 8.4 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/></symbol>
-        <symbol id="i-github" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
-        <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
         <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
         <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
         <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></symbol>
         <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
         <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-        <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
         <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-        <symbol id="i-contact" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
         <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
         <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
-        <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></symbol>
-        <symbol id="i-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
-        <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></symbol>
-        <symbol id="i-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="8" r="3"/><path d="M6 9v6M18 11a6 6 0 0 1-6 6H9"/></symbol>
-        <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M9 12h.01M15 12h.01M9 16h6"/></symbol>
-        <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
-        <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
-        <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-        <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
-        <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
       </defs>
     </svg>
 
     <header class="site-header">
       <div class="container site-header__inner">
-        <a class="brand" href="index.html">
-          <span class="brand__mark" aria-hidden="true">DT</span>
-          <span class="brand__text">Daniel Torres <small>dev full-stack</small></span><span class="visually-hidden">: página inicial</span>
-        </a>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span> <span class="brand__funcao"><span class="so-largo">Desenvolvedor </span><span class="inteiro">full-stack</span> PHP</span><span class="visually-hidden">: página inicial</span></a>
         <nav class="nav" aria-label="Principal">
           <ul role="list">
+            <li><a href="projects.html" data-nav="projects">Projetos</a></li>
             <li><a href="index.html#sobre">Sobre</a></li>
             <li><a href="index.html#experiencia">Experiência</a></li>
             <li><a href="index.html#stack">Stack</a></li>
-            <li><a href="projects.html" data-nav="projects">Projetos</a></li>
-            <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
             <li><a href="index.html#contato">Contato</a></li>
           </ul>
         </nav>
@@ -101,7 +83,7 @@
             <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
             <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
           </button>
-          <a class="btn btn--primary btn--sm" href="index.html#contato">Fale comigo</a>
+          <a class="btn btn--sm" href="curriculo.html" data-nav="curriculo">Currículo</a>
           <button class="icon-button menu-button" type="button" data-menu-open aria-controls="mobile-nav" aria-expanded="false" aria-label="Abrir menu">
             <svg aria-hidden="true"><use href="#i-menu"/></svg>
           </button>
@@ -112,77 +94,85 @@
     <dialog class="mobile-nav" id="mobile-nav" aria-label="Menu">
       <div class="container">
         <div class="mobile-nav__top">
-          <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span></a>
+          <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span><span class="visually-hidden">: página inicial</span></a>
           <button class="icon-button" type="button" data-menu-close aria-label="Fechar menu"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
         </div>
         <ul role="list">
+          <li><a href="projects.html" data-nav="projects">Projetos</a></li>
           <li><a href="index.html#sobre">Sobre</a></li>
           <li><a href="index.html#experiencia">Experiência</a></li>
           <li><a href="index.html#stack">Stack</a></li>
-          <li><a href="projects.html" data-nav="projects">Projetos</a></li>
-          <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
           <li><a href="index.html#contato">Contato</a></li>
+          <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
         </ul>
+        <p class="mobile-nav__contatos">
+          <a href="https://www.linkedin.com/in/danieltorres-dev" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/devdanieltorres" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:danieltorres2706@hotmail.com">E-mail</a>
+        </p>
         <div class="mobile-nav__cta">
-          <a class="btn btn--primary btn--lg" href="index.html#contato">Fale comigo</a>
-          <a class="btn btn--lg" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg>Baixar currículo</a>
+          <a class="btn btn--primary" href="https://wa.me/5561991848154" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+          <a class="btn" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg>PDF<span class="visually-hidden"> do currículo</span></a>
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema">
+            <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          </button>
         </div>
       </div>
     </dialog>
     <!-- /layout:header -->
 
     <main id="conteudo">
-        <header class="case-hero container">
-            <nav class="breadcrumb" aria-label="Você está em"><ol><li><a href="index.html">Início</a></li><li><a href="projects.html">Projetos</a></li><li aria-current="page">Canal de denúncias</li></ol></nav>
+        <header class="case-hero">
+            <nav class="breadcrumb" aria-label="Você está em"><ol><li><a href="index.html">Início</a></li><li><a href="projects.html">Projetos<span class="so-celular"> de um SaaS de RH</span></a></li><li aria-current="page">Canal de denúncias</li></ol></nav>
             <div class="case-hero__copy">
                 <span class="eyebrow">Atendimento · Anonimato</span>
-                <h1>Canal de denúncias</h1>
-                <p class="case-hero__lead">Canal com portal público por cliente, projetado para preservar o anonimato em cada detalhe: relato com ou sem identificação, acompanhamento por protocolo e senha e gestão do caso pela equipe interna.</p>
+                <h1>Canal de&nbsp;denúncias</h1>
+                <p class="case-hero__lead">Portal público: a pessoa relata com ou sem identificação, acompanha o caso com protocolo e senha, e conversa com a equipe mesmo sem dizer quem é. Nem o tempo de resposta do portal revela se um protocolo existe.</p>
+                <a class="case-hero__atalho" href="#desafios">Ver a denúncia com e sem nome<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 <dl class="facts">
-                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH multi-tenant, desde 2026</dd></div>
-                    <div><dt>Perfis</dt><dd>Denunciante&nbsp;· SSMA</dd></div>
+                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH <span class="inteiro">multi-tenant</span> em CodeIgniter. Trabalho iniciado em 2026</dd></div>
+                    <div><dt>Perfis</dt><dd>Denunciante&nbsp;· SSMA (saúde, segurança e meio ambiente)</dd></div>
                     <div><dt>Meu papel</dt><dd>Desenvolvimento do portal público e da gestão interna</dd></div>
-                    <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span><span class="chip">SQL Server</span><span class="chip">GD</span></dd></div>
+                    <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span>, <span class="chip">SQL Server</span>, <span class="chip">GD</span></dd></div>
                 </dl>
             </div>
             <figure class="case-hero__cover" data-gallery>
                 <a href="assets/projetos/canal-denuncias/01.webp" data-lightbox data-caption="Portal público: registrar uma denúncia ou consultar uma existente por protocolo e senha.">
-                    <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>portal / denuncias</span></div>
-                        <img src="assets/projetos/canal-denuncias/01.webp" srcset="assets/projetos/canal-denuncias/01-960.webp 960w, assets/projetos/canal-denuncias/01.webp 1900w" sizes="(min-width: 1220px) 1180px, 100vw" width="1900" height="912" fetchpriority="high" alt="Portal público do canal de denúncias, com as opções de registrar ou consultar uma denúncia" style="view-transition-name: capa-canal-denuncias">
-                    </div>
+                    <div class="browser" style="--x: .0265; --y: .045; --w: .345; --r: 1.43; --X: 0; --Y: .03; --W: 1; --R: 2.15; view-transition-name: capa-canal-denuncias"><img src="assets/projetos/canal-denuncias/01.webp" srcset="assets/projetos/canal-denuncias/01-960.webp 960w, assets/projetos/canal-denuncias/01.webp 1900w" sizes="(min-width: 1024px) 78vw, (min-width: 700px) 100vw, 278vw" width="1900" height="912" fetchpriority="high" alt="Portal público do canal de denúncias, com as opções de registrar ou consultar uma denúncia"></div>
                 </a>
+                <figcaption>Portal público: registrar uma denúncia ou consultar uma existente por protocolo e senha.</figcaption>
             </figure>
         </header>
 
         <section class="container" aria-labelledby="destaques">
             <h2 id="destaques" class="visually-hidden">Destaques</h2>
             <div class="highlights">
-                <div class="card reveal"><h3>Sem conta</h3><p>Quem denuncia acompanha o caso só com protocolo e senha.</p></div>
-                <div class="card reveal" style="--i:1"><h3>Senha só como hash</h3><p>Exibida uma única vez e nunca guardada em texto.</p></div>
-                <div class="card reveal" style="--i:2"><h3>Auditoria sem IP</h3><p>As ações do portal são registradas sem endereço de rede.</p></div>
-                <div class="card reveal" style="--i:3"><h3>Imagens sem rastro</h3><p>Metadados de câmera e localização são removidos das imagens anexadas.</p></div>
+                <div class="card"><h3>Sem conta</h3><p>Quem denuncia acompanha o caso só com protocolo e senha.</p></div>
+                <div class="card"><h3>Senha só como hash</h3><p>Exibida uma única vez e nunca guardada em texto.</p></div>
+                <div class="card"><h3>Auditoria sem IP</h3><p>As ações do portal são registradas sem endereço de rede.</p></div>
+                <div class="card"><h3>Imagens sem rastro</h3><p>Metadados de câmera e localização são removidos das imagens anexadas.</p></div>
             </div>
         </section>
 
         <div class="section container case-layout">
             <aside class="toc" aria-label="Nesta página">
                 <p>Nesta página</p>
-                <ol>
+                <ol role="list">
                     <li><a href="#contexto">Contexto e problema</a></li>
                     <li><a href="#solucao">Solução</a></li>
-                    <li><a href="#telas">Telas</a></li>
-                    <li><a href="#tecnologias">Tecnologias</a></li>
                     <li><a href="#desafios">Desafios</a></li>
+                    <li><a href="#telas">Telas</a></li>
                     <li><a href="#resultados">Resultados</a></li>
+                    <li><a href="#tecnologias">Tecnologias</a></li>
                 </ol>
             </aside>
 
             <div class="case-body">
                 <section class="case-section" id="contexto">
                     <h2>Contexto e problema</h2>
-                    <p>Quem denuncia precisa confiar que não será identificado sem querer. E a equipe que apura precisa de contexto, prazo e um meio de conversar com essa pessoa.</p>
-                    <ul class="list">
-                        <li>Relato com ou sem identificação, à escolha de quem escreve.</li>
+                    <p>Quem denuncia precisa confiar que só será identificado se quiser. E a equipe que apura precisa de contexto e de um meio de conversar com essa pessoa.</p>
+                    <ul class="list" role="list">
                         <li>Acompanhamento sem criar conta de usuário.</li>
                         <li>Apuração com prazo, histórico e resposta.</li>
                     </ul>
@@ -190,133 +180,153 @@
 
                 <section class="case-section" id="solucao">
                     <h2>Solução</h2>
-                    <p>Tratei o anonimato como requisito de cada etapa, do envio do relato à resposta.</p>
-                    <ol class="fluxo">
-                        <li><strong>Relato</strong><span>Portal público do cliente, com ou sem identificação.</span></li>
-                        <li><strong>Protocolo e senha</strong><span>Gerados de forma aleatória; a senha aparece uma única vez.</span></li>
-                        <li><strong>Investigação</strong><span>Classificação, notas e mensagens com o denunciante.</span></li>
-                        <li><strong>Plano de ação</strong><span>Responsável, prazo e registro do andamento.</span></li>
-                        <li><strong>Resposta</strong><span>O denunciante consulta o resultado no portal.</span></li>
+                    <p><span>Tratei o&nbsp;anonimato como requisito de&nbsp;cada&nbsp;etapa.</span></p>
+                    <ol class="fluxo" role="list">
+                        <li><strong>Relato</strong> <span>Portal público do cliente, com ou sem identificação.</span></li>
+                        <li><strong>Protocolo e senha</strong> <span>Gerados de forma aleatória; a senha aparece uma única vez.</span></li>
+                        <li><strong>Investigação</strong> <span>Classificação, notas e mensagens com o denunciante.</span></li>
+                        <li><strong>Plano de ação</strong> <span>Responsável, prazo e registro do andamento.</span></li>
+                        <li><strong>Resposta</strong> <span>O denunciante consulta o resultado no portal.</span></li>
                     </ol>
-                    <ul class="list">
+                    <ul class="list" role="list">
                         <li><strong>Para quem relata:</strong> anexos opcionais, situação do caso, nota pública e troca de mensagens com a equipe.</li>
                         <li><strong>Para a equipe:</strong> filtros por status, categoria, empresa, prazo e período, com exportação para Excel e PDF.</li>
                         <li><strong>Prazos em dias úteis</strong> para resposta e conclusão.</li>
-                        <li><strong>Histórico do caso</strong> que não pode ser alterado.</li>
-                        <li><strong>Notas separadas:</strong> a pública aparece para o denunciante; a interna fica com a equipe.</li>
-                    </ul>
-                </section>
-
-                <section class="case-section" id="telas">
-                    <h2>Telas</h2>
-                    <p class="privacy-note"><svg aria-hidden="true"><use href="#i-shield"/></svg>Registro fictício de demonstração. Protocolo, senha e totais do canal foram ocultados. Clique nas imagens para ampliar.</p>
-                    <div class="gallery" data-gallery>
-                        <figure>
-                            <a href="assets/projetos/canal-denuncias/02.webp" data-lightbox data-caption="Relato. A escolha de se identificar ou não e os dados do ocorrido.">
-                                <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>portal / denuncias / nova</span></div>
-                                <img src="assets/projetos/canal-denuncias/02-960.webp" srcset="assets/projetos/canal-denuncias/02-960.webp 960w, assets/projetos/canal-denuncias/02.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="737" loading="lazy" decoding="async" alt="Formulário de relato com a escolha de se identificar ou não e os dados do ocorrido"></div>
-                            </a>
-                            <figcaption><b>Relato.</b> A escolha de se identificar ou não e os dados do ocorrido.</figcaption>
-                        </figure>
-                        <figure>
-                            <a href="assets/projetos/canal-denuncias/03.webp" data-lightbox data-caption="Comprovante. Protocolo e senha de acesso. A senha não aparece de novo.">
-                                <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>portal / denuncias / comprovante</span></div>
-                                <img src="assets/projetos/canal-denuncias/03-960.webp" srcset="assets/projetos/canal-denuncias/03-960.webp 960w, assets/projetos/canal-denuncias/03.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="468" loading="lazy" decoding="async" alt="Comprovante de envio com protocolo e senha de acesso (dados ocultados)"></div>
-                            </a>
-                            <figcaption><b>Comprovante.</b> Protocolo e senha de acesso. A senha não aparece de novo.</figcaption>
-                        </figure>
-                        <figure>
-                            <a href="assets/projetos/canal-denuncias/04.webp" data-lightbox data-caption="Acompanhamento. Situação do caso, nota pública e conversa com a equipe.">
-                                <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>portal / denuncias / consulta</span></div>
-                                <img src="assets/projetos/canal-denuncias/04-960.webp" srcset="assets/projetos/canal-denuncias/04-960.webp 960w, assets/projetos/canal-denuncias/04.webp 1880w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="539" loading="lazy" decoding="async" alt="Consulta do denunciante com situação do caso, nota pública e conversa com a equipe (dados ocultados)"></div>
-                            </a>
-                            <figcaption><b>Acompanhamento.</b> Situação do caso, nota pública e conversa com a equipe.</figcaption>
-                        </figure>
-                        <figure>
-                            <a href="assets/projetos/canal-denuncias/05.webp" data-lightbox data-caption="Lista interna. Filtros, situação do prazo e exportação para Excel e PDF.">
-                                <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>ssma / denuncias</span></div>
-                                <img src="assets/projetos/canal-denuncias/05-960.webp" srcset="assets/projetos/canal-denuncias/05-960.webp 960w, assets/projetos/canal-denuncias/05.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="444" loading="lazy" decoding="async" alt="Lista de denúncias com filtros por status, categoria, empresa, prazo e período (dados ocultados)"></div>
-                            </a>
-                            <figcaption><b>Lista interna.</b> Filtros, situação do prazo e exportação para Excel e PDF.</figcaption>
-                        </figure>
-                        <figure>
-                            <a href="assets/projetos/canal-denuncias/06.webp" data-lightbox data-caption="Caso. Dados do relato, prazos de resposta e conclusão, notas pública e interna.">
-                                <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>ssma / denuncias / caso</span></div>
-                                <img src="assets/projetos/canal-denuncias/06-960.webp" srcset="assets/projetos/canal-denuncias/06-960.webp 960w, assets/projetos/canal-denuncias/06.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="570" loading="lazy" decoding="async" alt="Detalhe de um caso com dados do relato, prazos e análise (dados ocultados)"></div>
-                            </a>
-                            <figcaption><b>Caso.</b> Dados do relato, prazos de resposta e conclusão, notas pública e interna.</figcaption>
-                        </figure>
-                        <figure>
-                            <a href="assets/projetos/canal-denuncias/07.webp" data-lightbox data-caption="Plano de ação. Medida, responsável, prazo e registro do andamento.">
-                                <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>ssma / denuncias / plano</span></div>
-                                <img src="assets/projetos/canal-denuncias/07-960.webp" srcset="assets/projetos/canal-denuncias/07-960.webp 960w, assets/projetos/canal-denuncias/07.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="541" loading="lazy" decoding="async" alt="Plano de ação ligado ao caso, com responsável, prazo e andamento"></div>
-                            </a>
-                            <figcaption><b>Plano de ação.</b> Medida, responsável, prazo e registro do andamento.</figcaption>
-                        </figure>
-                        <figure class="is-wide">
-                            <a href="assets/projetos/canal-denuncias/08.webp" data-lightbox data-caption="Painel. Totais por situação, com os casos atrasados e os escalonados.">
-                                <div class="browser browser--inteira"><div class="browser__bar"><i></i><i></i><i></i><span>ssma / denuncias / painel</span></div>
-                                <img src="assets/projetos/canal-denuncias/08-960.webp" srcset="assets/projetos/canal-denuncias/08-960.webp 960w, assets/projetos/canal-denuncias/08.webp 1900w" sizes="(min-width: 1220px) 968px, 100vw" width="960" height="346" loading="lazy" decoding="async" alt="Painel do canal com totais por situação, incluindo atrasadas e escalonadas (dados ocultados)"></div>
-                            </a>
-                            <figcaption><b>Painel.</b> Totais por situação, com os casos atrasados e os escalonados.</figcaption>
-                        </figure>
-                    </div>
-                </section>
-
-                <section class="case-section" id="tecnologias">
-                    <h2>Tecnologias</h2>
-                    <ul class="list">
-                        <li><strong>Back-end:</strong> PHP 8 em camadas.</li>
-                        <li><strong>Banco de dados:</strong> SQL Server.</li>
-                        <li><strong>Senhas:</strong> password_hash.</li>
-                        <li><strong>Imagens:</strong> GD para remover metadados EXIF e GPS.</li>
                     </ul>
                 </section>
 
                 <section class="case-section" id="desafios">
                     <h2>Desafios técnicos</h2>
+                    <div class="simulacao palco">
+                        <fieldset class="identidade" data-escolhida>
+                            <legend class="visually-hidden">Deseja se identificar? Com “Não”, o nome <b data-nome>Você</b> não entra no relato; com “Sim”, entra.</legend>
+                            <img src="assets/cenas/identificacao.webp" width="760" height="208" loading="lazy" decoding="async" alt="Trecho do formulário do canal de denúncias: “Identificação. Deseja se identificar?”">
+                            <div class="identidade__opcoes">
+                                <label><input type="radio" name="identificar" value="nao" autocomplete="off" checked> Não</label>
+                                <label><input type="radio" name="identificar" value="sim" autocomplete="off"> Sim</label>
+                            </div>
+                            <span class="tarja identidade__nome" aria-hidden="true"><b data-nome>Você</b></span>
+                        </fieldset>
+                        <div class="simulacao__pe"><p>Simulação sobre uma tela real. Com “Não”, o nome não entra no relato; marque “Sim” para ele entrar.</p></div>
+                    </div>
                     <div class="challenges">
-                        <div class="challenge"><h3>Descoberta de protocolos</h3><p>Verificação em tempo constante: a demora da resposta não revela se um protocolo existe.</p></div>
-                        <div class="challenge"><h3>Auditar sem identificar</h3><p>Registro das ações do portal sem endereço IP.</p></div>
-                        <div class="challenge"><h3>Foto que entrega o autor</h3><p>Remoção dos metadados de câmera e localização das imagens.</p></div>
-                        <div class="challenge"><h3>Abuso do canal</h3><p>Limite de tentativas no portal público.</p></div>
+                        <div class="challenge"><h3>Descoberta de protocolos</h3><p>O portal é público, e alguém pode tentar descobrir quais protocolos existem. Eles são aleatórios, e a verificação é em tempo constante: a resposta demora o mesmo, exista o protocolo ou não. Contra abuso, há limite de tentativas.</p></div>
+                        <div class="challenge"><h3>Auditar sem identificar</h3><p>É preciso saber o que aconteceu no canal sem descobrir quem denunciou. A auditoria deixa o endereço IP de fora, e o histórico do caso não aceita alteração.</p></div>
+                        <div class="challenge"><h3>Foto que entrega o autor</h3><p>Uma foto anexada pode guardar a câmera usada e o lugar onde foi tirada. O módulo usa GD para apagar os metadados EXIF e GPS das imagens.</p></div>
+                        <div class="challenge"><h3>Conversa com quem é anônimo</h3><p>Quem apura precisa falar com o denunciante, mesmo sem saber quem ele é. A conversa acontece no próprio canal, e há duas notas no caso: uma que ele lê e outra só da equipe.</p></div>
+                    </div>
+                </section>
+
+                <section class="case-section palco" id="telas">
+                    <h2>Telas</h2>
+                    <p class="privacy-note"><svg aria-hidden="true"><use href="#i-shield"/></svg>Registro fictício de demonstração, com dados do canal ocultados.</p>
+                    <div class="gallery gallery--pares" data-gallery>
+                        <figure class="sangra">
+                            <a href="assets/projetos/canal-denuncias/02.webp" data-lightbox data-caption="Relato. A escolha de se identificar ou não e os dados do ocorrido.">
+                                <div class="browser" style="--x: .018; --y: .115; --w: .285; --r: 1.1; --X: 0; --Y: 0; --W: 1; --R: 1.75;"><img src="assets/projetos/canal-denuncias/02-960.webp" srcset="assets/projetos/canal-denuncias/02-960.webp 960w, assets/projetos/canal-denuncias/02.webp 1900w" sizes="(min-width: 1024px) 98vw, (min-width: 700px) 94vw, 323vw" width="960" height="737" loading="lazy" decoding="async" alt="Formulário de relato com a escolha de se identificar ou não e os dados do ocorrido"></div>
+                            </a>
+                            <figcaption><b>Relato.</b> A escolha de se identificar ou não e os dados do ocorrido.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="assets/projetos/canal-denuncias/03.webp" data-lightbox data-caption="Comprovante. Protocolo e senha de acesso. A senha não aparece de novo.">
+                                <div class="browser" style="--x: .0425; --y: .145; --w: .325; --r: 1.168; --X: .028; --Y: .11; --W: .47; --R: 1.35;"><img src="assets/projetos/canal-denuncias/03-960.webp" srcset="assets/projetos/canal-denuncias/03-960.webp 960w, assets/projetos/canal-denuncias/03.webp 1900w" sizes="(min-width: 1024px) 102vw, (min-width: 700px) 200vw, 283vw" width="960" height="468" loading="lazy" decoding="async" alt="Comprovante de envio com protocolo e senha de acesso (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Comprovante.</b> Protocolo e senha de acesso. A senha não aparece de novo.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="assets/projetos/canal-denuncias/04.webp" data-lightbox data-caption="Acompanhamento. Nota pública do analista e conversa com a equipe.">
+                                <div class="browser" style="--x: .003; --y: .3135; --w: .35; --r: .91; --X: .003; --Y: .315; --W: .477; --R: 1.25;"><img src="assets/projetos/canal-denuncias/04-960.webp" srcset="assets/projetos/canal-denuncias/04-960.webp 960w, assets/projetos/canal-denuncias/04.webp 1880w" sizes="(min-width: 1024px) 101vw, (min-width: 700px) 197vw, 263vw" width="960" height="539" loading="lazy" decoding="async" alt="Consulta do denunciante com situação do caso, nota pública e conversa com a equipe (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Acompanhamento.</b> Nota pública do analista e conversa com a equipe.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="assets/projetos/canal-denuncias/05.webp" data-lightbox data-caption="Lista interna. Filtros por status, categoria, empresa, prazo e período.">
+                                <div class="browser" style="--x: 0; --y: .2675; --w: .3625; --r: 1.09; --X: 0; --Y: .248; --W: .5695; --R: 1.649;"><img src="assets/projetos/canal-denuncias/05-960.webp" srcset="assets/projetos/canal-denuncias/05-960.webp 960w, assets/projetos/canal-denuncias/05.webp 1900w" sizes="(min-width: 1024px) 84vw, (min-width: 700px) 165vw, 254vw" width="960" height="444" loading="lazy" decoding="async" alt="Lista de denúncias com filtros por status, categoria, empresa, prazo e período (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Lista interna.</b> Filtros por status, categoria, empresa, prazo e período.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="assets/projetos/canal-denuncias/06.webp" data-lightbox data-caption="Caso. Status, nota pública para o denunciante e nota interna da equipe.">
+                                <div class="browser" style="--x: .51; --y: .118; --w: .31; --r: 1.2; --X: .505; --Y: 0; --W: .47; --R: 1.4;"><img src="assets/projetos/canal-denuncias/06-960.webp" srcset="assets/projetos/canal-denuncias/06-960.webp 960w, assets/projetos/canal-denuncias/06.webp 1900w" sizes="(min-width: 1024px) 102vw, (min-width: 700px) 200vw, 297vw" width="960" height="570" loading="lazy" decoding="async" alt="Detalhe de um caso com dados do relato, prazos e análise (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Caso.</b> Status, nota pública para o denunciante e nota interna da equipe.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="assets/projetos/canal-denuncias/07.webp" data-lightbox data-caption="Plano de ação. Medida, status e responsável, com prazo e observações.">
+                                <div class="browser" style="--x: .009; --y: .147; --w: .27; --r: 1.12; --X: 0; --Y: .125; --W: .6; --R: 1.35;"><img src="assets/projetos/canal-denuncias/07-960.webp" srcset="assets/projetos/canal-denuncias/07-960.webp 960w, assets/projetos/canal-denuncias/07.webp 1900w" sizes="(min-width: 1024px) 80vw, (min-width: 700px) 157vw, 341vw" width="960" height="541" loading="lazy" decoding="async" alt="Plano de ação ligado ao caso, com responsável, prazo e andamento"></div>
+                            </a>
+                            <figcaption><b>Plano de ação.</b> Medida, status e responsável<span class="so-largo">, com prazo e observações</span>.</figcaption>
+                        </figure>
+                        <figure class="is-wide">
+                            <a href="assets/projetos/canal-denuncias/08.webp" data-lightbox data-caption="Painel. Totais por situação, dos casos em aberto aos escalonados.">
+                                <div class="browser" style="--x: 0; --y: .025; --w: .31; --r: 1.1; --X: 0; --Y: 0; --W: 1; --R: 3.35;"><img src="assets/projetos/canal-denuncias/08-960.webp" srcset="assets/projetos/canal-denuncias/08-960.webp 960w, assets/projetos/canal-denuncias/08.webp 1900w" sizes="(min-width: 1024px) 72vw, (min-width: 700px) 94vw, 297vw" width="960" height="346" loading="lazy" decoding="async" alt="Painel do canal com totais por situação, incluindo atrasadas e escalonadas (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Painel.</b> Totais por situação, dos casos em aberto aos escalonados.</figcaption>
+                        </figure>
                     </div>
                 </section>
 
                 <section class="case-section" id="resultados">
                     <h2>Resultados</h2>
-                    <p>O denunciante acompanha o caso sem se expor, e a equipe conduz a apuração com prazo e histórico.</p>
+                    <p><span>A&nbsp;equipe apura e&nbsp;responde sem&nbsp;precisar do&nbsp;nome de&nbsp;quem denunciou.</span></p>
                     <div class="results">
-                        <div class="result"><h3>Anonimato</h3><p>Protegido no relato, na consulta, na auditoria e nas imagens anexadas.</p></div>
-                        <div class="result"><h3>Prazo</h3><p>Resposta e conclusão contadas em dias úteis.</p></div>
-                        <div class="result"><h3>Histórico</h3><p>Ações do caso em um registro imutável.</p></div>
-                        <div class="result"><h3>Diálogo</h3><p>Mensagens entre denunciante e equipe pelo próprio canal.</p></div>
+                        <div class="result"><h3>Atrasos à vista</h3><p>O&nbsp;painel mostra quantos casos estão atrasados.</p></div>
                     </div>
                 </section>
 
-                <nav class="pager" aria-label="Outros projetos">
-                    <a href="integracao-erp.html"><small>← Anterior</small><strong>Integração com ERP Senior</strong></a>
-                    <a class="next" href="estoque-epi.html"><small>Próximo →</small><strong>Estoque e EPI</strong></a>
-                </nav>
+                <section class="case-section" id="tecnologias">
+                    <h2>Tecnologias</h2>
+                    <ul class="list" role="list">
+                        <li><strong><span class="inteiro">Back-end</span>:</strong> PHP 8 em camadas.</li>
+                        <li><strong>Banco de dados:</strong> SQL Server.</li>
+                        <li><strong>Senhas:</strong> <code>password_hash</code>.</li>
+                        <li><strong>Imagens:</strong> GD para remover metadados EXIF e GPS.</li>
+                    </ul>
+                </section>
             </div>
         </div>
+
+        <section class="section container cta cta--case" aria-labelledby="conversa">
+            <div class="cta__retrato"><img src="assets/img/retrato/escuro-640.webp" width="640" height="649" loading="lazy" decoding="async" alt=""><img src="assets/img/retrato/luz-640.webp" srcset="assets/img/retrato/luz-640.webp 640w, assets/img/retrato/luz.webp 1100w" sizes="(min-width: 1024px) 38vw, 94vw" width="640" height="649" loading="lazy" decoding="async" alt="Daniel Torres, com uma faixa de luz sobre os olhos"></div>
+            <h2 id="conversa"><span>Caiu a ficha? Vamos conversar.</span></h2>
+            <p class="cta__lead">Sou Daniel Torres, desenvolvedor <span class="inteiro">full-stack</span> PHP em Brasília e principal desenvolvedor deste SaaS de RH, onde atuo desde nov&nbsp;2023. Posso apresentar este projeto em uma conversa técnica: arquitetura, decisões e trade-offs.</p>
+            <p class="acoes">
+                <a class="btn btn--primary btn--lg" href="https://wa.me/5561991848154" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+                <a class="btn btn--lg" href="mailto:danieltorres2706@hotmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Enviar e-mail</a>
+            </p>
+        </section>
+
+        <nav class="pager palco" aria-label="Outros projetos">
+            <a class="pager__anterior" href="integracao-erp.html"><small>Anterior:</small> <strong>Integração com ERP Senior</strong></a>
+            <a class="pager__tema" href="projects.html#cat=atendimento"><small>Mais em</small> <strong>Atendimento</strong></a>
+            <a class="next" href="estoque-epi.html">
+                <picture><source media="(max-width: 699px)" srcset="assets/capas/estoque-epi-celular.webp" width="720" height="450"><img src="assets/capas/estoque-epi.webp" width="1000" height="625" loading="lazy" decoding="async" alt="" style="view-transition-name: capa-estoque-epi"></picture>
+                <span><small>Próximo projeto</small> <strong><span>Estoque e&nbsp;EPI</span></strong></span>
+            </a>
+            <p class="pager__frase">O saldo é a soma das movimentações, e a mesma unidade não sai duas vezes. Retirada assinada e Ficha de EPI em PDF.</p>
+        </nav>
     </main>
 
     <!-- layout:footer -->
     <footer class="site-footer">
+      <div class="barra" data-barra>
+        <a class="btn" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf">Currículo em PDF</a>
+        <a class="btn btn--primary" href="https://wa.me/5561991848154" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
       <div class="container site-footer__inner">
-        <p>© <span data-year>2026</span> Daniel Torres · Desenvolvedor full-stack em Brasília, DF</p>
+        <p class="site-footer__nome">Daniel Torres <small>Desenvolvedor full-stack em Brasília, DF</small></p>
         <nav aria-label="Rodapé">
           <ul role="list">
             <li><a href="index.html">Início</a></li>
             <li><a href="projects.html">Projetos</a></li>
+            <li><a href="curriculo.html">Currículo</a></li>
             <li><a href="https://github.com/devdanieltorres" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/danieltorres-dev" target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href="mailto:danieltorres2706@hotmail.com">E-mail</a></li>
           </ul>
         </nav>
-        <a class="to-top" href="#conteudo"><svg width="14" height="14" aria-hidden="true"><use href="#i-arrow-up"/></svg>Voltar ao topo</a>
-        <p class="site-footer__note"><span>Feito à mão — HTML, CSS e JS puros, sem build.</span> <span>Tipografia: Instrument Serif, Geist e Geist Mono.</span></p>
+        <p class="site-footer__note"><span>© <span data-year>2026</span></span> <span>HTML, CSS e JS puros, sem framework nem build.</span> <span>Tipografia: Special Gothic.</span></p>
+        <a class="to-top" href="#conteudo"><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-up"/></svg>Voltar ao topo</a>
       </div>
     </footer>
     <!-- /layout:footer -->

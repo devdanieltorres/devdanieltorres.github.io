@@ -1,6 +1,6 @@
 # Tecnologias e ferramentas
 
-O que foi adotado, o que foi descartado e com base em quê. Pesquisa feita em 21/12/2026.
+O que foi adotado, o que foi descartado e com base em quê. Pesquisa feita em 21/12/2026 e revista em 23/12/2026 para o visual novo.
 
 ## No site
 
@@ -8,9 +8,12 @@ O que foi adotado, o que foi descartado e com base em quê. Pesquisa feita em 21
 |---|---|---|
 | HTML, CSS e JavaScript puros | tudo | nenhuma dependência chega ao visitante |
 | Camadas (`@layer`) e propriedades CSS | temas e componentes | já existiam |
-| [Transições entre páginas](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@view-transition) | a capa do card vira a capa do case | já existiam; sem suporte, a navegação é a comum |
-| [Animações ligadas à rolagem](https://web.dev/blog/web-platform-10-2026) | letreiro e linha de leitura | chegaram ao último dos grandes navegadores em outubro de 2026, por isso seguem dentro de `@supports` |
-| Fontes WOFF2 locais com `preload` | Geist, Geist Mono, Instrument Serif | [boas práticas de fontes](https://web.dev/articles/font-best-practices) |
+| Unidades de contêiner (`cqi`) | abertura da home: retrato, parede de telas e campo do nome escalam juntos | uma medida só governa a composição |
+| [Transições entre páginas](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@view-transition) | a capa do card vira a capa do case e a página nova abre em faixas | sem suporte, a navegação é a comum |
+| [Animações ligadas à rolagem](https://web.dev/blog/web-platform-10-2026) | títulos, fluxo dos cases, lista de projetos e, no celular, as tarjas da home | chegaram ao último dos grandes navegadores em outubro de 2026, por isso seguem dentro de `@supports` |
+| WebGL2 puro, em worker com `OffscreenCanvas` | luz do retrato | 11 KB, sem biblioteca; sem ele ficam as duas fotos prontas |
+| `crypto.subtle` | SHA-256 da assinatura de demonstração | calculado no navegador, nada é enviado |
+| Fonte WOFF2 local com `preload` | [Special Gothic](https://github.com/google/fonts/tree/main/ofl/specialgothic) variável, licença OFL | um arquivo de 72 KB para todos os pesos e larguras; [boas práticas de fontes](https://web.dev/articles/font-best-practices) |
 | JSON-LD | `ProfilePage` na home, `BreadcrumbList` nas demais | [documentação do Google](https://developers.google.com/search/docs/appearance/structured-data/profile-page) |
 
 ## Na verificação
@@ -23,6 +26,15 @@ O que foi adotado, o que foi descartado e com base em quê. Pesquisa feita em 21
 | GitHub Actions | repete tudo a cada push, com permissão só de leitura |
 
 Lighthouse foi usado para medir, sem virar dependência: a nota oscila entre máquinas e reprovaria por ruído.
+
+## Na preparação das imagens
+
+Usadas por `scripts/gerar-retrato.mjs` e `scripts/gerar-recortes.mjs`. O modelo e o seu executor somam 64 MB, ficam fora do repositório e só são precisos para uma foto nova. Nada disso chega ao visitante.
+
+| Ferramenta | Uso |
+|---|---|
+| [Depth Anything V2 Small](https://huggingface.co/onnx-community/depth-anything-v2-small) (Apache-2.0) com [onnxruntime-web](https://www.npmjs.com/package/onnxruntime-web) (MIT) | relevo do rosto, para a luz se curvar sobre ele |
+| Canvas do próprio Edge | recorte do retrato, recortes das telas e cartões de compartilhamento |
 
 ## No trabalho com agentes
 

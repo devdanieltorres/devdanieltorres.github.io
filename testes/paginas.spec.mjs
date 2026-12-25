@@ -15,7 +15,7 @@ for (const pag of paginas) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
 
     await page.goto(`/${pag}`);
-    for (const tema of ['dark', 'light']) {
+    for (const tema of ['light', 'dark']) {
       // espera a troca de cor terminar: medir contraste no meio da transição dá falso positivo
       await page.evaluate(async (t) => {
         document.documentElement.setAttribute('data-theme', t);
@@ -35,10 +35,11 @@ for (const pag of paginas) {
       await page.setViewportSize({ width, height: 800 });
       const sobra = await page.evaluate(() => {
         const limite = document.documentElement.clientWidth + 1;
-        const rola = '.filters, .marquee, .project-card__media, [data-rola]';
-        return [...document.querySelectorAll('body *')]
-          .filter((e) => e.getBoundingClientRect().width && e.getBoundingClientRect().right > limite && !e.closest(rola))
-          .map((e) => `${e.tagName}.${e.className}`).slice(0, 3);
+        const passa = (e) => e.getBoundingClientRect().width && e.getBoundingClientRect().right > limite;
+        // a parede, o Kanban e a folha saem de propósito, cortados por uma caixa que cabe na tela
+        const cortado = (e) => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).overflowX !== 'visible' && !passa(p)) return true; return false; };
+        const fora = [...document.querySelectorAll('body *')].filter((e) => passa(e) && !cortado(e)).map((e) => `${e.tagName}.${e.className}`).slice(0, 3);
+        return document.documentElement.scrollWidth > limite ? [`página com ${document.documentElement.scrollWidth}px`, ...fora] : fora;
       });
       expect(sobra, `${width}px`).toEqual([]);
     }

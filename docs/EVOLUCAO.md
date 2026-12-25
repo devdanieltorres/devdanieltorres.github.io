@@ -8,6 +8,8 @@ Visão geral, diagnóstico e roadmap. O andamento de cada fase fica em [PROGRESS
 
 A base é recente e sólida: HTML estático, CSS em camadas com tokens, JavaScript sem dependências, tema claro/escuro, transições entre páginas e identidade editorial própria. Uma reescrita em framework custaria a conversão de 22 páginas e a prévia direto do disco, sem resolver nenhum dos problemas encontrados. O trabalho é corrigir, completar e proteger o que existe.
 
+A Fase 8 trocou toda a aparência, mas manteve essa decisão: mesma estrutura, mesmas URLs, mesmo verificador, sem build.
+
 ## Diagnóstico (21/12/2026)
 
 Medido em servidor local com gzip, Lighthouse 13.9 (mobile) e axe-core 4.14 nas 22 páginas, nos dois temas.
@@ -116,22 +118,36 @@ A ordem segue dependência e impacto: primeiro a rede de proteção, depois o qu
 
 ### Fase 7: conteúdo do LinkedIn e projetos novos
 
-- **Objetivo:** pôr o site em dia com o perfil do autor, que tinha ficado à frente dele.
+- **Objetivo:** pôr o site em dia com o perfil do LinkedIn, que tinha ficado à frente dele.
 - **Melhorias:** nove cases, textos da home e do currículo, stack, dados estruturados e endereço do LinkedIn.
 - **Depende de:** Fases 1 a 5 (verificador, tarjas e roteiro de case).
-- **Riscos:** capturas novas com dados reais e afirmação sem fonte; por isso, tudo passa por tarja, revisão de privacidade e conferência com o texto do autor.
+- **Riscos:** capturas novas com dados reais e afirmação sem fonte; por isso, tudo passa por tarja, revisão de privacidade e conferência com o texto original.
 - **Pronto quando:** 28 cases no verificador, testes sem falha e site publicado.
+
+### Fase 8: visual novo, "Ficha"
+
+- **Objetivo:** dar ao site uma ideia que só serve para este trabalho. O visitante escreve o nome e ele percorre as telas do sistema de RH, no lugar das tarjas que cobrem os dados reais.
+- **Melhorias:** home com cenas ligadas à rolagem e retrato iluminado; palco escuro e papel claro; uma fonte só; capas recortadas e telas legíveis no celular; topo dos cases, lista de projetos, currículo, cartões e ícones na mesma linguagem.
+- **Mantido:** URLs, fatos, downloads, dados estruturados e a regra de não ter dependência nem build.
+- **Tecnologias:** animações ligadas à rolagem, transições entre páginas e WebGL2 puro, todos como melhoria.
+- **Arquivos:** `main.css`, `home.css`, `ficha.js`, `retrato.js`, `partials/`, todas as páginas, `scripts/gerar-recortes.mjs`, `scripts/og.html`, `testes/`.
+- **Depende de:** todas as anteriores.
+- **Riscos:** movimento e peso prejudicarem leitura, acesso ou velocidade. Por isso a página é completa sem animação, sem WebGL e sem JavaScript, com teste para cada caso.
+- **Pronto quando:** testes sem falha, Lighthouse no nível da versão anterior e duas rodadas seguidas de crítica sem achado importante.
 
 ## Avaliado e deixado de fora
 
 | Ideia | Motivo |
 |---|---|
 | Migrar para Astro, Next.js ou similar | Exige build e reescrita sem ganho para o visitante; `sync-layout.ps1` já resolve a repetição |
-| Bibliotecas de animação (GSAP, Motion) | O CSS nativo cobre o que o site usa |
+| Bibliotecas de animação e 3D (GSAP, Motion, three.js) | O CSS nativo e 11 KB de WebGL2 cobrem o que o site usa |
+| Rolagem suavizada por script | Tira do visitante o controle da página e atrapalha teclado e leitor de tela |
+| Som, cursor próprio e tela de carregamento | Chamam atenção para si, não para o trabalho |
 | Assistente de IA na página | Precisa de servidor e chave, custa por uso e pode inventar fatos profissionais |
 | Formulário de contato | Depende de serviço externo; e-mail e WhatsApp já funcionam |
 | Análise de visitas | Decisão do dono do site: envolve terceiros e LGPD |
-| Versão em inglês | Boa ideia, mas é conteúdo profissional que precisa de aprovação do autor |
+| Versão em inglês | Boa ideia, mas é conteúdo profissional, que precisa de revisão antes de ir ao ar |
 | Capas azuis usadas no LinkedIn | Destoam da identidade do site; o fluxo que elas mostram virou o componente `.fluxo` |
-| Case de avaliação de desempenho e PDI | Escolha do autor |
-| Imagem ou esquema no hero | Já testado e removido em 16/10/2026, por escolha de uma composição tipográfica |
+| Case de avaliação de desempenho e PDI | Decisão de conteúdo |
+| Esquema técnico na abertura | Já testado e removido em 16/10/2026. A Fase 8 usa o retrato, não um esquema |
+| Relógio ou registro de ponto como tema visual | Lugar-comum em sistema de RH, e soa a vigilância |

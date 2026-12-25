@@ -4,9 +4,10 @@
 
 .DESCRIPTION
   Imprime a página com o Microsoft Edge headless, usando o CSS de impressão.
-  No fim do arquivo grava um comentário com o hash do trecho entre
-  <!-- cv:inicio --> e <!-- cv:fim -->; testes/verificar.mjs compara esse hash
-  e acusa quando a página mudou e o PDF não foi gerado de novo.
+  No fim do arquivo grava um comentário com o hash do que o define: o trecho
+  entre <!-- cv:inicio --> e <!-- cv:fim -->, o CSS entre os marcadores
+  folha:inicio e folha:fim de main.css e a fonte. testes/verificar.mjs refaz a
+  conta e acusa quando algo mudou e o PDF não foi gerado de novo.
   O nome do arquivo é mantido porque o link já circula.
 
 .EXAMPLE
@@ -33,8 +34,13 @@ if (-not (Test-Path $novo)) { throw 'O Edge não gerou o PDF.' }
 $html = [IO.File]::ReadAllText($pagina, [Text.Encoding]::UTF8).Replace("`r`n", "`n")
 $trecho = [regex]::Match($html, '<!-- cv:inicio[\s\S]*?<!-- cv:fim -->').Value
 if (-not $trecho) { throw 'Marcadores cv:inicio / cv:fim não encontrados em curriculo.html.' }
+$css = [IO.File]::ReadAllText((Join-Path $raiz 'assets\css\main.css'), [Text.Encoding]::UTF8).Replace("`r`n", "`n")
+$folha = [regex]::Matches($css, '/\* folha:inicio \*/[\s\S]*?/\* folha:fim \*/')
+if ($folha.Count -ne 2) { throw 'Marcadores folha:inicio / folha:fim não encontrados em main.css (currículo e impressão).' }
+$texto = $trecho + (-join ($folha | ForEach-Object { $_.Value }))
+[byte[]]$bytes = [Text.Encoding]::UTF8.GetBytes($texto) + [IO.File]::ReadAllBytes((Join-Path $raiz 'assets\fontes\special-gothic.woff2'))
 $sha = [Security.Cryptography.SHA256]::Create()
-$hash = -join ($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($trecho)) | ForEach-Object { $_.ToString('x2') })
+$hash = -join ($sha.ComputeHash($bytes) | ForEach-Object { $_.ToString('x2') })
 [IO.File]::AppendAllText($novo, "`n%origem:$hash`n", [Text.Encoding]::ASCII)
 
 Copy-Item -Force $novo $pdf

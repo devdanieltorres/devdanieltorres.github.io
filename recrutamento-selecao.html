@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark" data-page="projects">
+<html lang="pt-BR" data-theme="light" data-page="projects">
 <head>
     <meta charset="utf-8">
     <title>Recrutamento e seleção — Case | Daniel Torres</title>
@@ -9,27 +9,29 @@
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Daniel Torres">
     <meta property="og:title" content="Recrutamento e seleção — case de Daniel Torres">
-    <meta property="og:description" content="Recrutamento e seleção: portal de vagas, Kanban, currículos lidos com Google Gemini, bot de WhatsApp e API REST, para uma operação com mais de 200 candidaturas por dia.">
+    <meta property="og:description" content="Portal, WhatsApp e API REST em um processo só. A IA lê o currículo, e uma pessoa confere antes de gravar.">
     <meta property="og:url" content="https://devdanieltorres.github.io/recrutamento-selecao.html">
     <meta property="og:image" content="https://devdanieltorres.github.io/assets/img/og/recrutamento-selecao.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Recrutamento e seleção: título do case ao lado da captura principal do módulo">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="assets/css/simulacoes.css">
     <!-- layout:head -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-FmGTueso0RD8oXcim5Ght7CpHp7/Y0XFT2GzGsWixdM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-    <meta name="theme-color" content="#0f0d0a">
-    <meta name="color-scheme" content="dark light">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6GHUnYQ/IS7u2gEQjhFIfERMiw2rgxNocNvVe7xl10M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta name="color-scheme" content="light dark">
     <meta name="author" content="Daniel Torres">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-    <link rel="preload" href="assets/fontes/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fontes/geist.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fontes/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/main.css">
-    <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}addEventListener('load',function(){if(!d.hasAttribute('data-pronto'))d.classList.remove('js')})})();</script>
+    <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}addEventListener('pagereveal',function(e){var v=e.viewTransition,s,c,r;d.removeAttribute('data-troca');if(!v)return;try{s=sessionStorage.getItem('capa')}catch(x){}document.querySelectorAll('[data-viaja]').forEach(function(a){a.removeAttribute('data-viaja')});c=s&&document.querySelector('[style$="capa-'+s+'"]');r=c&&c.getBoundingClientRect();if(r&&r.bottom>0&&r.top<innerHeight){c.setAttribute('data-viaja','');d.style.setProperty('--chegada','url("'+new URL('assets/capas/'+s+(innerWidth<700?'-celular':'')+'.webp',location)+'")')}d.setAttribute('data-chegou','');d.setAttribute('data-troca','');var f=function(){d.removeAttribute('data-troca')};v.finished.then(f,f)});addEventListener('load',function(){if(!d.hasAttribute('data-pronto'))d.classList.remove('js')})})();</script>
     <script src="assets/js/main.js" defer></script>
     <!-- /layout:head -->
+    <script src="assets/js/ficha.js" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -49,50 +51,30 @@
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
         <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
-        <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-        <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></symbol>
         <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
         <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 21h14"/></symbol>
         <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
         <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5A8.4 8.4 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/></symbol>
-        <symbol id="i-github" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
-        <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
         <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
         <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
         <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></symbol>
         <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
         <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-        <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
         <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-        <symbol id="i-contact" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
         <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
         <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
-        <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></symbol>
-        <symbol id="i-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
-        <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></symbol>
-        <symbol id="i-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="8" r="3"/><path d="M6 9v6M18 11a6 6 0 0 1-6 6H9"/></symbol>
-        <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M9 12h.01M15 12h.01M9 16h6"/></symbol>
-        <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
-        <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
-        <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-        <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
-        <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
       </defs>
     </svg>
 
     <header class="site-header">
       <div class="container site-header__inner">
-        <a class="brand" href="index.html">
-          <span class="brand__mark" aria-hidden="true">DT</span>
-          <span class="brand__text">Daniel Torres <small>dev full-stack</small></span><span class="visually-hidden">: página inicial</span>
-        </a>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span> <span class="brand__funcao"><span class="so-largo">Desenvolvedor </span><span class="inteiro">full-stack</span> PHP</span><span class="visually-hidden">: página inicial</span></a>
         <nav class="nav" aria-label="Principal">
           <ul role="list">
+            <li><a href="projects.html" data-nav="projects">Projetos</a></li>
             <li><a href="index.html#sobre">Sobre</a></li>
             <li><a href="index.html#experiencia">Experiência</a></li>
             <li><a href="index.html#stack">Stack</a></li>
-            <li><a href="projects.html" data-nav="projects">Projetos</a></li>
-            <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
             <li><a href="index.html#contato">Contato</a></li>
           </ul>
         </nav>
@@ -101,7 +83,7 @@
             <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
             <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
           </button>
-          <a class="btn btn--primary btn--sm" href="index.html#contato">Fale comigo</a>
+          <a class="btn btn--sm" href="curriculo.html" data-nav="curriculo">Currículo</a>
           <button class="icon-button menu-button" type="button" data-menu-open aria-controls="mobile-nav" aria-expanded="false" aria-label="Abrir menu">
             <svg aria-hidden="true"><use href="#i-menu"/></svg>
           </button>
@@ -112,198 +94,215 @@
     <dialog class="mobile-nav" id="mobile-nav" aria-label="Menu">
       <div class="container">
         <div class="mobile-nav__top">
-          <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span></a>
+          <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span><span class="visually-hidden">: página inicial</span></a>
           <button class="icon-button" type="button" data-menu-close aria-label="Fechar menu"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
         </div>
         <ul role="list">
+          <li><a href="projects.html" data-nav="projects">Projetos</a></li>
           <li><a href="index.html#sobre">Sobre</a></li>
           <li><a href="index.html#experiencia">Experiência</a></li>
           <li><a href="index.html#stack">Stack</a></li>
-          <li><a href="projects.html" data-nav="projects">Projetos</a></li>
-          <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
           <li><a href="index.html#contato">Contato</a></li>
+          <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
         </ul>
+        <p class="mobile-nav__contatos">
+          <a href="https://www.linkedin.com/in/danieltorres-dev" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/devdanieltorres" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:danieltorres2706@hotmail.com">E-mail</a>
+        </p>
         <div class="mobile-nav__cta">
-          <a class="btn btn--primary btn--lg" href="index.html#contato">Fale comigo</a>
-          <a class="btn btn--lg" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg>Baixar currículo</a>
+          <a class="btn btn--primary" href="https://wa.me/5561991848154" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+          <a class="btn" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg>PDF<span class="visually-hidden"> do currículo</span></a>
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema">
+            <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          </button>
         </div>
       </div>
     </dialog>
     <!-- /layout:header -->
 
     <main id="conteudo">
-        <header class="case-hero container">
-            <nav class="breadcrumb" aria-label="Você está em"><ol><li><a href="index.html">Início</a></li><li><a href="projects.html">Projetos</a></li><li aria-current="page">Recrutamento e seleção</li></ol></nav>
+        <header class="case-hero">
+            <nav class="breadcrumb" aria-label="Você está em"><ol><li><a href="index.html">Início</a></li><li><a href="projects.html">Projetos<span class="so-celular"> de um SaaS de RH</span></a></li><li aria-current="page">Recrutamento e seleção</li></ol></nav>
             <div class="case-hero__copy">
                 <span class="eyebrow">Gestão de pessoas · IA e APIs</span>
-                <h1>Recrutamento e seleção</h1>
-                <p class="case-hero__lead">Sistema de recrutamento que desenvolvi de ponta a ponta, do pedido da vaga à admissão digital: portal público, Kanban de seleção, leitura de currículos com IA, bot de WhatsApp e API REST.</p>
+                <h1>Recrutamento e&nbsp;seleção</h1>
+                <p class="case-hero__lead">Sistema de recrutamento que desenvolvi do pedido da vaga à admissão digital: portal público, Kanban de seleção, leitura de currículos com IA, bot de WhatsApp e API REST.</p>
+                <a class="case-hero__atalho" href="#desafios">Ir para os desafios técnicos<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 <dl class="facts">
-                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH multi-tenant, desde out 2026</dd></div>
-                    <div><dt>Perfis</dt><dd>Gestor&nbsp;· RH&nbsp;· Candidato</dd></div>
+                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH <span class="inteiro">multi-tenant</span>, desde out 2026</dd></div>
+                    <div><dt>Perfis</dt><dd>Gestão&nbsp;· RH&nbsp;· Candidato</dd></div>
                     <div><dt>Meu papel</dt><dd>Desenvolvimento de ponta a ponta</dd></div>
-                    <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span><span class="chip">CodeIgniter</span><span class="chip">SQL Server</span><span class="chip">Google Gemini</span><span class="chip">WhatsApp</span><span class="chip">OpenAPI</span></dd></div>
+                    <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span>, <span class="chip">CodeIgniter</span>, <span class="chip">SQL Server</span>, <span class="chip">Google Gemini</span>, <span class="chip">WhatsApp</span>, <span class="chip">OpenAPI</span></dd></div>
                 </dl>
             </div>
             <figure class="case-hero__cover" data-gallery>
-                <a href="assets/projetos/recrutamento-selecao/01.webp" data-lightbox data-caption="Kanban do processo seletivo em um ambiente de demonstração: uma coluna por etapa e os indicadores no topo.">
-                    <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / recrutamento</span></div>
-                        <img src="assets/projetos/recrutamento-selecao/01.webp" srcset="assets/projetos/recrutamento-selecao/01-960.webp 960w, assets/projetos/recrutamento-selecao/01.webp 1900w" sizes="(min-width: 1220px) 1180px, 100vw" width="1900" height="975" fetchpriority="high" alt="Kanban do processo seletivo com indicadores de conversão, abandono por etapa e tempo até a contratação (dados ocultados)" style="view-transition-name: capa-recrutamento-selecao">
-                    </div>
+                <a href="assets/projetos/recrutamento-selecao/01.webp" data-lightbox data-caption="Kanban do processo seletivo em um ambiente de demonstração: uma coluna por etapa e, no alto, os indicadores.">
+                    <div class="browser" style="--x: 0; --y: .236; --w: .4045; --r: 1.205; --X: 0; --Y: .236; --W: 1; --R: 2.55; view-transition-name: capa-recrutamento-selecao"><img src="assets/projetos/recrutamento-selecao/01.webp" srcset="assets/projetos/recrutamento-selecao/01-960.webp 960w, assets/projetos/recrutamento-selecao/01.webp 1900w" sizes="(min-width: 1024px) 78vw, (min-width: 700px) 100vw, 237vw" width="1900" height="975" fetchpriority="high" alt="Kanban do processo seletivo, com os candidatos em Inscritos, Triagem, Agendamento e Entrevista (dados ocultados)"><span class="tarja capa-nome" aria-hidden="true"><b data-nome>Você</b></span><span class="capa-conta" aria-hidden="true">1</span></div>
                 </a>
+                <figcaption>Kanban do processo seletivo em um ambiente de demonstração: uma coluna por etapa.<span class="capa-aviso"> O cartão com o seu nome é simulação.</span></figcaption>
             </figure>
         </header>
 
         <section class="container" aria-labelledby="destaques">
             <h2 id="destaques" class="visually-hidden">Destaques</h2>
             <div class="highlights">
-                <div class="card reveal"><h3>IA com confirmação humana</h3><p>O Google Gemini lê o currículo; uma pessoa confere antes de gravar.</p></div>
-                <div class="card reveal" style="--i:1"><h3>API REST pública</h3><p>OpenAPI 3.1, autenticação Bearer, idempotência e ETag.</p></div>
-                <div class="card reveal" style="--i:2"><h3>Bot de WhatsApp</h3><p>Máquina de estados, fila de envio e workers assíncronos.</p></div>
-                <div class="card reveal" style="--i:3"><h3>Mais de 200 por dia</h3><p>Candidaturas recebidas pela operação atendida.</p></div>
+                <div class="card"><h3>IA com aval humano</h3><p>O Google Gemini lê o currículo; uma pessoa confere antes de gravar.</p></div>
+                <div class="card"><h3>API REST pública</h3><p>Recebe candidaturas de outros sistemas. OpenAPI 3.1, Bearer, idempotência e ETag.</p></div>
+                <div class="card"><h3>Bot de WhatsApp</h3><p>Conversa com o candidato, etapa por etapa. Máquina de estados, fila de envio e workers assíncronos.</p></div>
+                <div class="card"><h3>Mais de 200 por dia</h3><p>Candidaturas recebidas pela operação atendida.</p></div>
             </div>
         </section>
 
         <div class="section container case-layout">
             <aside class="toc" aria-label="Nesta página">
                 <p>Nesta página</p>
-                <ol>
+                <ol role="list">
                     <li><a href="#contexto">Contexto e problema</a></li>
                     <li><a href="#solucao">Solução</a></li>
-                    <li><a href="#telas">Telas</a></li>
-                    <li><a href="#tecnologias">Tecnologias</a></li>
                     <li><a href="#desafios">Desafios</a></li>
+                    <li><a href="#telas">Telas</a></li>
                     <li><a href="#resultados">Resultados</a></li>
+                    <li><a href="#tecnologias">Tecnologias</a></li>
                 </ol>
             </aside>
 
             <div class="case-body">
                 <section class="case-section" id="contexto">
                     <h2>Contexto e problema</h2>
-                    <p>As candidaturas chegam por caminhos diferentes: portal de vagas, bot de WhatsApp, API REST e banco de talentos. O módulo junta tudo em um processo só e acompanha cada pessoa até a admissão. A operação atendida recebe mais de 200 candidaturas por dia.</p>
-                    <ul class="list">
+                    <p>As candidaturas chegam por caminhos diferentes e precisam entrar em um processo só, que acompanhe cada pessoa até a admissão.</p>
+                    <ul class="list" role="list">
                         <li>Candidatura simples pelo celular, sem cadastro nem senha.</li>
                         <li>IA para ler currículos sem decidir sozinha.</li>
-                        <li>Consentimento versionado e proteção de dados sensíveis, conforme a LGPD.</li>
                     </ul>
                 </section>
 
                 <section class="case-section" id="solucao">
                     <h2>Solução</h2>
-                    <p>Modelei o caminho inteiro do candidato, com a IA e as integrações rodando fora da tela de quem recruta.</p>
-                    <ol class="fluxo">
-                        <li><strong>Pedido da vaga</strong><span>O gestor abre o pedido e o RH publica a vaga aprovada.</span></li>
-                        <li><strong>Canais de entrada</strong><span>Portal de vagas, bot de WhatsApp, API REST e banco de talentos.</span></li>
-                        <li><strong>Leitura do currículo</strong><span>O Gemini extrai os dados e uma pessoa confirma.</span></li>
-                        <li><strong>Kanban de seleção</strong><span>Triagem, agenda de entrevistas, testes e decisão.</span></li>
-                        <li><strong>Admissão digital</strong><span>Documentos e assinatura do contratado.</span></li>
+                    <p><span>Modelei o&nbsp;caminho inteiro do&nbsp;candidato, com&nbsp;a&nbsp;IA e&nbsp;o&nbsp;bot de&nbsp;WhatsApp rodando em&nbsp;segundo plano.</span></p>
+                    <ol class="fluxo" role="list">
+                        <li><strong>Pedido da vaga</strong> <span>O gestor abre o pedido e o RH publica a vaga aprovada.</span></li>
+                        <li><strong>Canais de entrada</strong> <span>Portal de vagas, bot de WhatsApp, API&nbsp;REST e banco de talentos.</span></li>
+                        <li><strong>Leitura do currículo</strong> <span>O Gemini extrai os dados e uma pessoa confirma.</span></li>
+                        <li><strong>Kanban de seleção</strong> <span>Triagem, agenda de entrevistas, testes e decisão.</span></li>
+                        <li><strong>Admissão digital</strong> <span>Documentos e assinatura do contratado.</span></li>
                     </ol>
-                    <ul class="list">
+                    <ul class="list" role="list">
                         <li><strong>Portal público:</strong> vaga com salário, turno e benefícios, e candidatura em um minuto.</li>
-                        <li><strong>Kanban:</strong> uma coluna por etapa, com conversão, abandono e tempo até a contratação.</li>
                         <li><strong>Triagem rápida:</strong> o RH monta as perguntas e o candidato responde por link. As respostas ordenam e filtram a lista, sem reprovar ninguém.</li>
-                        <li><strong>Entrevistas e testes:</strong> agenda com aviso ao candidato e testes on-line com correção automática.</li>
+                        <li><strong>Entrevistas e testes:</strong> agenda com aviso ao candidato e testes <span class="inteiro">on-line</span> com correção automática.</li>
+                        <li><strong>LGPD:</strong> consentimento versionado e dados sensíveis protegidos.</li>
                         <li><strong>Relacionado:</strong> <a class="link" href="indicacao-vagas.html">Indicação para vagas</a>, em que colaboradores indicam pessoas.</li>
-                    </ul>
-                </section>
-
-                <section class="case-section" id="telas">
-                    <h2>Telas</h2>
-                    <p class="privacy-note"><svg aria-hidden="true"><use href="#i-shield"/></svg>Telas de um ambiente de demonstração, com dados pessoais ocultados. Clique nas imagens para ampliar.</p>
-                    <div class="gallery" data-gallery>
-                        <figure>
-                            <a href="assets/projetos/recrutamento-selecao/02.webp" data-lightbox data-caption="Candidato. Etapas do processo, resumo do currículo, triagem e painel de decisão.">
-                                <div class="browser browser--inteira"><div class="browser__bar"><i></i><i></i><i></i><span>rh / recrutamento / candidato</span></div>
-                                <img src="assets/projetos/recrutamento-selecao/02-960.webp" srcset="assets/projetos/recrutamento-selecao/02-960.webp 960w, assets/projetos/recrutamento-selecao/02.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="451" loading="lazy" decoding="async" alt="Página do candidato com etapas do processo, resumo do currículo, triagem rápida e painel de decisão (dados ocultados)"></div>
-                            </a>
-                            <figcaption><b>Candidato.</b> Etapas do processo, resumo do currículo, triagem e painel de decisão.</figcaption>
-                        </figure>
-                        <figure>
-                            <a href="assets/projetos/recrutamento-selecao/03.webp" data-lightbox data-caption="Vagas. Candidatos por etapa, vagas preenchidas, QR Code e controle para pausar ou encerrar.">
-                                <div class="browser browser--inteira"><div class="browser__bar"><i></i><i></i><i></i><span>rh / recrutamento / vagas</span></div>
-                                <img src="assets/projetos/recrutamento-selecao/03-960.webp" srcset="assets/projetos/recrutamento-selecao/03-960.webp 960w, assets/projetos/recrutamento-selecao/03.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="379" loading="lazy" decoding="async" alt="Lista de vagas em recrutamento com candidatos por etapa e botões de Kanban e QR Code (dados ocultados)"></div>
-                            </a>
-                            <figcaption><b>Vagas.</b> Candidatos por etapa, vagas preenchidas, QR Code e controle para pausar ou encerrar.</figcaption>
-                        </figure>
-                        <figure>
-                            <a href="assets/projetos/recrutamento-selecao/04.webp" data-lightbox data-caption="Página pública. A vaga no celular, com candidatura sem cadastro e sem senha.">
-                                <div class="browser browser--celular"><div class="browser__bar"><i></i><i></i><i></i><span>vagas / repositor</span></div>
-                                <img src="assets/projetos/recrutamento-selecao/04-960.webp" width="840" height="1780" loading="lazy" decoding="async" alt="Página pública da vaga no celular, com salário, turno, benefícios e formulário de candidatura"></div>
-                            </a>
-                            <figcaption><b>Página pública.</b> A vaga no celular, com candidatura sem cadastro e sem senha.</figcaption>
-                        </figure>
-                        <figure>
-                            <a href="assets/projetos/recrutamento-selecao/06.webp" data-lightbox data-caption="Triagem rápida. O RH monta as perguntas e marca as respostas desejadas, que ordenam e filtram a lista, sem reprovar ninguém.">
-                                <div class="browser browser--inteira"><div class="browser__bar"><i></i><i></i><i></i><span>rh / recrutamento / triagem</span></div>
-                                <img src="assets/projetos/recrutamento-selecao/06-960.webp" srcset="assets/projetos/recrutamento-selecao/06-960.webp 960w, assets/projetos/recrutamento-selecao/06.webp 1520w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="784" loading="lazy" decoding="async" alt="Configuração da triagem rápida, com pergunta de múltipla escolha e opções de resposta"></div>
-                            </a>
-                            <figcaption><b>Triagem rápida.</b> O RH monta as perguntas e marca as respostas desejadas, que ordenam e filtram a lista, sem reprovar ninguém.</figcaption>
-                        </figure>
-                        <figure class="is-wide">
-                            <a href="assets/projetos/recrutamento-selecao/05.webp" data-lightbox data-caption="Aviso da entrevista. Mensagem pronta para enviar por WhatsApp ou e-mail, ou deixar na fila. O envio fica no histórico.">
-                                <div class="browser browser--inteira"><div class="browser__bar"><i></i><i></i><i></i><span>rh / recrutamento / aviso</span></div>
-                                <img src="assets/projetos/recrutamento-selecao/05-960.webp" srcset="assets/projetos/recrutamento-selecao/05-960.webp 960w, assets/projetos/recrutamento-selecao/05.webp 1500w" sizes="(min-width: 1220px) 968px, 100vw" width="960" height="461" loading="lazy" decoding="async" alt="Janela de aviso da entrevista com mensagem pronta e botões de WhatsApp, e-mail e fila (dados ocultados)"></div>
-                            </a>
-                            <figcaption><b>Aviso da entrevista.</b> Mensagem pronta para enviar por WhatsApp ou e-mail, ou deixar na fila. O envio fica no histórico.</figcaption>
-                        </figure>
-                    </div>
-                </section>
-
-                <section class="case-section" id="tecnologias">
-                    <h2>Tecnologias</h2>
-                    <ul class="list">
-                        <li><strong>Back-end:</strong> PHP 8 e CodeIgniter, com filas e workers assíncronos.</li>
-                        <li><strong>Banco de dados:</strong> SQL Server.</li>
-                        <li><strong>Front-end:</strong> JavaScript e jQuery.</li>
-                        <li><strong>IA:</strong> Google Gemini, com saída estruturada por JSON Schema.</li>
-                        <li><strong>Integrações:</strong> API REST descrita em OpenAPI 3.1 e WhatsApp Business API.</li>
                     </ul>
                 </section>
 
                 <section class="case-section" id="desafios">
                     <h2>Desafios técnicos</h2>
                     <div class="challenges">
-                        <div class="challenge"><h3>Currículo é texto de terceiros</h3><p>Proteção contra injeção de prompt e saída presa a um JSON Schema.</p></div>
-                        <div class="challenge"><h3>IA fora do ar</h3><p>Leitura em fila assíncrona, com circuit breaker para falhas do serviço.</p></div>
-                        <div class="challenge"><h3>Requisições repetidas</h3><p>Idempotência, controle de concorrência por ETag e erros no padrão RFC 9457.</p></div>
-                        <div class="challenge"><h3>Conversa em etapas</h3><p>Uma máquina de estados conduz o bot de WhatsApp, com fila de envio.</p></div>
+                        <div class="challenge"><h3>Currículo é texto de terceiros</h3><p>Um currículo pode trazer uma ordem escondida para a IA. Há proteção contra essa injeção de prompt, e a saída do Gemini fica presa a um JSON Schema. Nenhum dado lido pela IA é gravado sem confirmação.</p></div>
+                        <div class="challenge"><h3>IA fora do ar</h3><p>A leitura de currículos depende do Google Gemini, que pode sair do ar. Ela roda em uma fila assíncrona e, depois de falhas seguidas, o <span class="inteiro">circuit breaker</span> para de chamar o serviço por um tempo.</p></div>
+                        <div class="challenge"><h3>Requisições repetidas</h3><p>A API REST pode receber a mesma requisição mais de uma vez. Com a idempotência, a repetida não conta de novo. Com o ETag, a gravação por cima de uma versão que já mudou é recusada. Os erros seguem o padrão RFC 9457.</p></div>
+                        <div class="challenge"><h3>Conversa em etapas</h3><p>Quem se candidata pelo WhatsApp conversa com um bot. Uma máquina de estados conduz a conversa, e as mensagens saem por uma fila de envio.</p></div>
+                    </div>
+                </section>
+
+                <section class="case-section palco" id="telas">
+                    <h2>Telas</h2>
+                    <p class="privacy-note"><svg aria-hidden="true"><use href="#i-shield"/></svg>Telas de um ambiente de demonstração, com dados pessoais ocultados.</p>
+                    <div class="gallery" data-gallery>
+                        <figure class="sangra">
+                            <a href="assets/projetos/recrutamento-selecao/03.webp" data-lightbox data-caption="Vagas. Uma linha por vaga: situação, divulgação e candidatos por etapa, de Inscritos (Ins) a Decisão (Dec), com vagas preenchidas, QR Code e controle para pausar ou encerrar.">
+                                <div class="browser" style="--x: 0; --y: .16; --w: .42; --r: 1.292;"><img src="assets/projetos/recrutamento-selecao/03-960.webp" srcset="assets/projetos/recrutamento-selecao/03-960.webp 960w, assets/projetos/recrutamento-selecao/03.webp 1900w" sizes="(min-width: 1024px) 98vw, (min-width: 700px) 94vw, 219vw" width="960" height="379" loading="lazy" decoding="async" alt="Lista de vagas em recrutamento com candidatos por etapa e botões de Kanban e QR Code (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Vagas.</b> Uma linha por vaga: situação, divulgação e candidatos por etapa<span class="so-largo">, de Inscritos (Ins) a Decisão (Dec), com vagas preenchidas, QR Code e controle para pausar ou encerrar</span>.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="assets/projetos/recrutamento-selecao/04.webp" data-lightbox data-caption="Página pública. A vaga no celular, com candidatura sem cadastro e sem senha.">
+                                <div class="browser browser--celular" style="--razao: .668; --topo: 14px"><img src="assets/projetos/recrutamento-selecao/04-960.webp" width="840" height="1780" loading="lazy" decoding="async" alt="Página pública da vaga no celular, com salário, turno, benefícios e formulário de candidatura"></div>
+                            </a>
+                            <figcaption><b>Página pública.</b> A vaga no celular, com candidatura sem cadastro e sem senha.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="assets/projetos/recrutamento-selecao/06.webp" data-lightbox data-caption="Triagem rápida. O RH monta as perguntas e marca as respostas desejadas, que ordenam e filtram a lista, sem reprovar ninguém.">
+                                <div class="browser" style="--x: .0205; --y: .2485; --w: .478; --r: 1.1; --X: .025; --Y: .1415; --W: .95; --R: 1.378;"><img src="assets/projetos/recrutamento-selecao/06-960.webp" srcset="assets/projetos/recrutamento-selecao/06-960.webp 960w, assets/projetos/recrutamento-selecao/06.webp 1520w" sizes="(min-width: 1024px) 51vw, (min-width: 700px) 99vw, 192vw" width="960" height="784" loading="lazy" decoding="async" alt="Configuração da triagem rápida, com pergunta de múltipla escolha e opções de resposta"></div>
+                            </a>
+                            <figcaption><b>Triagem rápida.</b> O RH monta as perguntas<span class="so-largo"> e marca as respostas desejadas, que ordenam e filtram a lista, sem reprovar ninguém</span>.</figcaption>
+                        </figure>
+                        <figure class="is-wide">
+                            <a href="assets/projetos/recrutamento-selecao/05.webp" data-lightbox data-caption="Aviso da entrevista. Mensagem pronta para enviar por WhatsApp ou e-mail, ou deixar na fila. O envio fica no histórico.">
+                                <div class="browser" style="--x: .0035; --y: 0; --w: .52; --r: 1.3;"><img src="assets/projetos/recrutamento-selecao/05-960.webp" srcset="assets/projetos/recrutamento-selecao/05-960.webp 960w, assets/projetos/recrutamento-selecao/05.webp 1500w" sizes="(min-width: 1024px) 72vw, (min-width: 700px) 94vw, 177vw" width="960" height="461" loading="lazy" decoding="async" alt="Janela de aviso da entrevista com mensagem pronta e botões de WhatsApp, e-mail e fila (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Aviso da entrevista.</b> Mensagem pronta para enviar por WhatsApp ou <span class="inteiro">e-mail</span><span class="so-largo">, ou deixar na fila. O envio fica no histórico</span>.</figcaption>
+                        </figure>
+                        <figure class="is-wide">
+                            <a href="assets/projetos/recrutamento-selecao/02.webp" data-lightbox data-caption="Candidato. Quem recruta aprova, reprova ou registra a desistência, com as etapas do processo, o resumo do currículo e a triagem na mesma tela.">
+                                <div class="browser" style="--x: .659; --y: .43; --w: .331; --r: 1.24;"><img src="assets/projetos/recrutamento-selecao/02-960.webp" srcset="assets/projetos/recrutamento-selecao/02-960.webp 960w, assets/projetos/recrutamento-selecao/02.webp 1900w" sizes="(min-width: 1024px) 72vw, (min-width: 700px) 94vw, 278vw" width="960" height="451" loading="lazy" decoding="async" alt="Página do candidato com etapas do processo, resumo do currículo, triagem rápida e painel de decisão (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Candidato.</b> Quem recruta aprova, reprova ou registra a desistência<span class="so-largo">, com as etapas do processo, o resumo do currículo e a triagem na mesma tela</span>.</figcaption>
+                        </figure>
                     </div>
                 </section>
 
                 <section class="case-section" id="resultados">
                     <h2>Resultados</h2>
-                    <p>O módulo cobre o caminho inteiro, do pedido da vaga à admissão digital.</p>
-                    <div class="results">
-                        <div class="result"><h3>200+ por dia</h3><p>Candidaturas na operação atendida.</p></div>
-                        <div class="result"><h3>Decisão humana</h3><p>Nenhum dado lido pela IA é gravado sem confirmação.</p></div>
-                        <div class="result"><h3>Integrável</h3><p>API pública documentada em OpenAPI 3.1.</p></div>
-                        <div class="result"><h3>LGPD</h3><p>Consentimento versionado e dados sensíveis protegidos.</p></div>
-                    </div>
+                    <p><span>O&nbsp;RH vê, no&nbsp;Kanban, em&nbsp;que&nbsp;etapa os&nbsp;candidatos desistem e&nbsp;quanto tempo leva a&nbsp;contratação.</span></p>
                 </section>
 
-                <nav class="pager" aria-label="Outros projetos">
-                    <a href="batidas-atrasadas.html"><small>← Anterior</small><strong>Batidas atrasadas</strong></a>
-                    <a class="next" href="integracao-erp.html"><small>Próximo →</small><strong>Integração com ERP Senior</strong></a>
-                </nav>
+                <section class="case-section" id="tecnologias">
+                    <h2>Tecnologias</h2>
+                    <ul class="list" role="list">
+                        <li><strong><span class="inteiro">Back-end</span>:</strong> PHP 8 e CodeIgniter, com filas e workers assíncronos.</li>
+                        <li><strong>Banco de dados:</strong> SQL Server.</li>
+                        <li><strong><span class="inteiro">Front-end</span>:</strong> JavaScript e jQuery.</li>
+                        <li><strong>IA:</strong> Google Gemini, com saída estruturada por JSON Schema.</li>
+                        <li><strong>Integrações:</strong> API REST descrita em OpenAPI 3.1 e WhatsApp Business API.</li>
+                    </ul>
+                </section>
             </div>
         </div>
+
+        <section class="section container cta cta--case" aria-labelledby="conversa">
+            <div class="cta__retrato"><img src="assets/img/retrato/escuro-640.webp" width="640" height="649" loading="lazy" decoding="async" alt=""><img src="assets/img/retrato/luz-640.webp" srcset="assets/img/retrato/luz-640.webp 640w, assets/img/retrato/luz.webp 1100w" sizes="(min-width: 1024px) 38vw, 94vw" width="640" height="649" loading="lazy" decoding="async" alt="Daniel Torres, com uma faixa de luz sobre os olhos"></div>
+            <h2 id="conversa"><span>Caiu a ficha? Vamos conversar.</span></h2>
+            <p class="cta__lead">Sou Daniel Torres, desenvolvedor <span class="inteiro">full-stack</span> PHP em Brasília e principal desenvolvedor deste SaaS de RH, onde atuo desde nov&nbsp;2023. Posso apresentar este projeto em uma conversa técnica: arquitetura, decisões e trade-offs.</p>
+            <p class="acoes">
+                <a class="btn btn--primary btn--lg" href="https://wa.me/5561991848154" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+                <a class="btn btn--lg" href="mailto:danieltorres2706@hotmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Enviar e-mail</a>
+            </p>
+        </section>
+
+        <nav class="pager palco" aria-label="Outros projetos">
+            <a class="pager__anterior" href="batidas-atrasadas.html"><small>Anterior:</small> <strong>Batidas atrasadas</strong></a>
+            <a class="pager__tema" href="projects.html#cat=pessoas"><small>Mais em</small> <strong>Gestão de pessoas</strong></a>
+            <a class="next" href="integracao-erp.html">
+                <picture><source media="(max-width: 699px)" srcset="assets/capas/integracao-erp-celular.webp" width="720" height="450"><img src="assets/capas/integracao-erp.webp" width="1120" height="700" loading="lazy" decoding="async" alt="" style="view-transition-name: capa-integracao-erp"></picture>
+                <span><small>Próximo projeto</small> <strong><span>Integração com&nbsp;ERP Senior</span></strong></span>
+            </a>
+            <p class="pager__frase">Leitura e escrita por SOAP. Se a gravação falha no meio, o sistema confere no ERP o que chegou, em vez de reenviar às cegas.</p>
+        </nav>
     </main>
 
     <!-- layout:footer -->
     <footer class="site-footer">
+      <div class="barra" data-barra>
+        <a class="btn" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf">Currículo em PDF</a>
+        <a class="btn btn--primary" href="https://wa.me/5561991848154" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
       <div class="container site-footer__inner">
-        <p>© <span data-year>2026</span> Daniel Torres · Desenvolvedor full-stack em Brasília, DF</p>
+        <p class="site-footer__nome">Daniel Torres <small>Desenvolvedor full-stack em Brasília, DF</small></p>
         <nav aria-label="Rodapé">
           <ul role="list">
             <li><a href="index.html">Início</a></li>
             <li><a href="projects.html">Projetos</a></li>
+            <li><a href="curriculo.html">Currículo</a></li>
             <li><a href="https://github.com/devdanieltorres" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/danieltorres-dev" target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href="mailto:danieltorres2706@hotmail.com">E-mail</a></li>
           </ul>
         </nav>
-        <a class="to-top" href="#conteudo"><svg width="14" height="14" aria-hidden="true"><use href="#i-arrow-up"/></svg>Voltar ao topo</a>
-        <p class="site-footer__note"><span>Feito à mão — HTML, CSS e JS puros, sem build.</span> <span>Tipografia: Instrument Serif, Geist e Geist Mono.</span></p>
+        <p class="site-footer__note"><span>© <span data-year>2026</span></span> <span>HTML, CSS e JS puros, sem framework nem build.</span> <span>Tipografia: Special Gothic.</span></p>
+        <a class="to-top" href="#conteudo"><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-up"/></svg>Voltar ao topo</a>
       </div>
     </footer>
     <!-- /layout:footer -->

@@ -1,17 +1,18 @@
 ﻿<#
 .SYNOPSIS
-  Gera as imagens de compartilhamento (og:image, 1200x630 JPG) e o apple-touch-icon.
+  Gera as imagens de compartilhamento (og:image, 1200x630 JPG), o apple-touch-icon e o favicon.ico.
 
 .DESCRIPTION
-  Monta um cartão em HTML para a home, para o currículo e para cada case (título + capa
-  em moldura), fotografa com o Microsoft Edge headless e salva em assets/img/og/<slug>.jpg.
-  Não usa a rede: as fontes vêm de assets/fontes.
-  Rode de novo sempre que adicionar um case ou trocar uma capa. O fim de cada imagem de
-  case guarda o hash do título, da categoria e da capa; testes/verificar.mjs compara e
-  acusa cartão desatualizado (importante quando uma capa recebe tarja nova).
+  Preenche scripts\og.html com os dados de cada case (e monta os cartões da home, da lista e
+  do currículo), fotografa com o Microsoft Edge headless e salva em assets\img\og\<slug>.jpg.
+  Não usa a rede. Rode de novo sempre que adicionar um case, trocar uma capa ou mudar o
+  modelo. O fim de cada imagem guarda o hash dos textos, da foto e do modelo;
+  testes/verificar.mjs refaz a conta e acusa cartão desatualizado (importante quando uma
+  capa recebe tarja nova).
 
 .PARAMETER Somente
-  Gera só os cartões informados (slug, "home", "curriculo" ou "icone"), separados por vírgula.
+  Gera só os cartões informados (slug, "home", "projects", "curriculo" ou "icone"), separados por vírgula.
+  Dá para rodar partes ao mesmo tempo: cada processo usa a própria pasta temporária.
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File scripts\gerar-og.ps1
@@ -25,99 +26,99 @@ Add-Type -AssemblyName System.Drawing
 $raiz = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $saida = Join-Path $raiz 'assets\img\og'
 New-Item -ItemType Directory -Force $saida | Out-Null
-# pasta por processo: dá para rodar partes (-Somente) ao mesmo tempo
 $tmp = Join-Path $env:TEMP "portfolio-og-$PID"
 New-Item -ItemType Directory -Force $tmp | Out-Null
 $edge = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
-$url = { param($p) 'file:///' + ($p -replace '\\', '/') }
+if (-not $edge) { throw 'Microsoft Edge não encontrado.' }
+$utf8 = New-Object Text.UTF8Encoding($false)
+$raizUrl = 'file:///' + ($raiz -replace '\\', '/')
+# sem CR: o hash precisa ser igual em qualquer clone do repositório
+$modelo = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'og.html'), $utf8).Replace("`r`n", "`n")
 $pedidos = @($Somente -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 $feitos = New-Object System.Collections.ArrayList
-$quer = { param($nome) (-not $pedidos.Count) -or ($pedidos -contains $nome) }
 
-$css = @'
-<style>
-@font-face{font-family:Geist;font-weight:100 900;font-display:block;src:url("{fontes}/geist.woff2")}
-@font-face{font-family:"Geist Mono";font-weight:100 900;font-display:block;src:url("{fontes}/geist-mono.woff2")}
-@font-face{font-family:"Instrument Serif";font-display:block;src:url("{fontes}/instrument-serif.woff2")}
-@font-face{font-family:"Instrument Serif";font-style:italic;font-display:block;src:url("{fontes}/instrument-serif-italico.woff2")}
-*{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;overflow:hidden;background:#0f0d0a;color:#ece7dc;font-family:Geist,system-ui,sans-serif;position:relative}
-.wrap{position:relative;z-index:1;height:100%;padding:60px 72px 56px;display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:14px;font-size:24px;font-weight:500;padding-bottom:28px;border-bottom:1px solid rgba(236,231,220,.16)}
-.mark{width:46px;height:46px;border-radius:3px;display:grid;place-items:center;font-family:"Instrument Serif",Georgia,serif;font-size:22px;color:#1a0e06;background:#ff5c28}
-.eyebrow{font-family:"Geist Mono",monospace;color:#ff5c28;font-size:19px;letter-spacing:.14em;text-transform:uppercase;margin-top:auto}
-h1{font-family:"Instrument Serif",Georgia,serif;font-size:88px;line-height:.98;letter-spacing:-.01em;font-weight:400;margin-top:18px;max-width:760px}
-h1 em{font-style:italic;color:#ff5c28;white-space:nowrap}
-.sub{margin-top:20px;font-family:"Geist Mono",monospace;font-size:20px;letter-spacing:.04em;color:#a49d8f}
-.shot{position:absolute;right:-70px;bottom:-50px;width:560px;border-radius:4px;border:1px solid rgba(236,231,220,.25);overflow:hidden;background:#171411;box-shadow:0 40px 90px rgba(0,0,0,.7)}
-.bar{height:26px;display:flex;gap:7px;align-items:center;padding:0 14px;border-bottom:1px solid rgba(236,231,220,.12)}
-.bar i{display:block;height:1px;background:rgba(236,231,220,.35)}
-.bar i:nth-child(1){width:9px}.bar i:nth-child(2){width:14px}.bar i:nth-child(3){width:6px;background:#ff5c28}
-.shot img{display:block;width:100%}
-</style>
-'@
-$css = $css -replace '\{fontes\}', (& $url (Join-Path $raiz 'assets\fontes'))
+function Quer([string]$nome) {
+    if ($pedidos.Count -and $pedidos -notcontains $nome) { return $false }
+    [void]$feitos.Add($nome)
+    $true
+}
 
-function Origem([string]$titulo, [string]$categoria, [string]$capa) {
+function Fotografar([string]$html, [int]$largura, [int]$altura, [string]$fundo = 'ffffffff') {
+    $pagina = Join-Path $tmp 'cartao.html'
+    $png = Join-Path $tmp 'cartao.png'
+    [IO.File]::WriteAllText($pagina, $html, $utf8)
+    if (Test-Path $png) { Remove-Item $png }
+    $eap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'   # o Edge escreve logs no stderr
+    & $edge --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --default-background-color=$fundo --user-data-dir="$tmp\perfil" `
+        --window-size="$largura,$altura" --virtual-time-budget=2000 --screenshot="$png" ('file:///' + ($pagina -replace '\\', '/')) 2>$null | Out-Null
+    $ErrorActionPreference = $eap
+    $png
+}
+
+# mesma conta de testes/verificar.mjs: os textos, as imagens e o modelo
+function Origem([string[]]$textos, [string[]]$fotos) {
     $sha = [Security.Cryptography.SHA256]::Create()
-    $bytes = [Text.Encoding]::UTF8.GetBytes("$titulo|$categoria|") + [IO.File]::ReadAllBytes($capa)
+    $bytes = $utf8.GetBytes(($textos -join '|') + '|')
+    foreach ($foto in $fotos) { $bytes += [IO.File]::ReadAllBytes((Join-Path $raiz ($foto -replace '/', '\'))) }
+    $bytes += $utf8.GetBytes($modelo)
     -join ($sha.ComputeHash([byte[]]$bytes) | ForEach-Object { $_.ToString('x2') })
 }
 
-function Shot([string]$slug, [string]$html, [string]$origem = '') {
-    if (-not (& $quer $slug)) { return }
-    [void]$feitos.Add($slug)
-    $pagina = Join-Path $tmp "$slug.html"
-    [IO.File]::WriteAllText($pagina, $html, (New-Object Text.UTF8Encoding($false)))
-    $png = Join-Path $tmp "$slug.png"
-    if (Test-Path $png) { Remove-Item $png }
-    $eap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-    & $edge --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --user-data-dir="$tmp\perfil" `
-        --window-size=1200,630 --virtual-time-budget=2000 --screenshot="$png" (& $url $pagina) 2>$null | Out-Null
-    $ErrorActionPreference = $eap
-    $img = [System.Drawing.Image]::FromFile($png)
-    $enc = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'
-    $par = New-Object System.Drawing.Imaging.EncoderParameters 1
-    $par.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), 86L
-    $jpg = Join-Path $saida "$slug.jpg"
+function Cartao([string]$nome, [string]$tipo, [string]$titulo, [string]$categoria, [string]$situacao, [string]$imagem) {
+    if (-not (Quer $nome)) { return }
+    $html = $modelo.Replace('{{raiz}}', $raizUrl).Replace('{{cartao}}', $tipo).Replace('{{imagem}}', $imagem).Replace('{{titulo}}', $titulo).Replace('{{categoria}}', $categoria).Replace('{{situacao}}', $situacao)
+    $img = [Drawing.Image]::FromFile((Fotografar $html 1200 630))
+    $enc = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'
+    $par = New-Object Drawing.Imaging.EncoderParameters 1
+    $par.Param[0] = New-Object Drawing.Imaging.EncoderParameter ([Drawing.Imaging.Encoder]::Quality), 88L
+    $jpg = Join-Path $saida "$nome.jpg"
     $img.Save($jpg, $enc, $par); $img.Dispose()
-    if ($origem) { [IO.File]::AppendAllText($jpg, "%origem:$origem", [Text.Encoding]::ASCII) }
-    "og: $slug.jpg"
+    $fotos = @($imagem) + @(if ($tipo -eq 'pessoa') { 'assets/cenas/parede.webp' })
+    $origem = Origem @($titulo.Replace('&nbsp;', ' '), $categoria, $situacao) $fotos
+    [IO.File]::AppendAllText($jpg, "%origem:$origem", [Text.Encoding]::ASCII)
+    "og: $nome.jpg"
 }
 
-$marca = '<div class="brand"><span class="mark">DT</span>Daniel Torres</div>'
+$retrato = 'assets/img/retrato/luz.webp'
+Cartao 'home' 'pessoa' 'Desenvolvedor full-stack PHP' '' '28 projetos reais de um SaaS de RH: integrações com ERP, APIs REST e IA' $retrato
+Cartao 'curriculo' 'pessoa' 'Currículo' '' 'Desenvolvedor full-stack em Brasília, DF' $retrato
+Cartao 'projects' 'pessoa' '28 projetos reais' '' 'Recrutamento com IA, integração com ERP, ponto e assinatura eletrônica' $retrato
 
-# home
-$foto = & $url (Join-Path $raiz 'assets\img\daniel-torres-480.webp')
-Shot 'home' "<!doctype html><meta charset=utf-8>$css<div class=wrap>$marca<p class=eyebrow>Desenvolvedor full-stack · Brasília</p><h1>Software que resolve, do banco de dados à <em>interface</em>.</h1><p class=sub>SaaS de RH · Integrações · IA — 28 projetos reais</p></div><div class=shot style=`"width:330px;right:70px;bottom:120px;transform:rotate(3deg)`"><img src=`"$foto`"></div>"
-
-Shot 'curriculo' "<!doctype html><meta charset=utf-8>$css<div class=wrap>$marca<p class=eyebrow>Currículo</p><h1 style=`"max-width:700px`">Desenvolvedor <em>full-stack</em> em Brasília</h1><p class=sub>Experiência · Projetos · Competências · PDF</p></div><div class=shot style=`"width:330px;right:70px;bottom:120px;transform:rotate(3deg)`"><img src=`"$foto`"></div>"
-
-# cases: lê título, categoria e capa de cada página
+# cases: título e categoria vêm da página; a imagem é a capa do celular, recortada no assunto
 foreach ($arq in Get-ChildItem $raiz -Filter *.html) {
-    $h = [IO.File]::ReadAllText($arq.FullName, [Text.Encoding]::UTF8)
+    $h = [IO.File]::ReadAllText($arq.FullName, $utf8)
     if ($h -notmatch 'class="case-hero__cover"') { continue }
-    $slug = $arq.BaseName
-    $titulo = [regex]::Match($h, '<h1>(.*?)</h1>').Groups[1].Value
-    $cat = [regex]::Match($h, '<span class="eyebrow">(.*?)</span>').Groups[1].Value
-    $capa = [regex]::Match($h, 'case-hero__cover[\s\S]*?<img src="([^"]+)"').Groups[1].Value
-    $arquivoCapa = Join-Path $raiz ($capa -replace '/', '\')
-    $capaUrl = & $url $arquivoCapa
-    # módulo ainda não liberado (dito no campo Contexto do case) não pode sair como "em produção"
-    $situacao = if ($h -match '<dt>Contexto</dt><dd>[^<]*em liberação') { 'Case · módulo em liberação' } else { 'Case · projeto em produção' }
-    Shot $slug "<!doctype html><meta charset=utf-8>$css<div class=wrap>$marca<p class=eyebrow style=`"max-width:600px;line-height:1.4`">$cat</p><h1 style=`"max-width:620px;font-size:68px;text-wrap:balance`">$titulo</h1><p class=sub>$situacao</p></div><div class=shot><div class=bar><i></i><i></i><i></i></div><img src=`"$capaUrl`"></div>" (Origem $titulo $cat $arquivoCapa)
+    $titulo = [regex]::Match($h, '<h1>(.*?)</h1>').Groups[1].Value   # com o &nbsp;: "com" e "do" não ficam no fim da linha
+    $categoria = [regex]::Match($h, '<span class="eyebrow">(.*?)</span>').Groups[1].Value
+    Cartao $arq.BaseName 'case' $titulo $categoria 'Case de um SaaS de RH em produção' "assets/capas/$($arq.BaseName)-celular.webp"
 }
 
-# apple-touch-icon (180x180)
-if (& $quer 'icone') {
-[void]$feitos.Add('icone')
-$icone = Join-Path $tmp 'icon.html'
-$fonteIcone = & $url (Join-Path $raiz 'assets\fontes\instrument-serif.woff2')
-[IO.File]::WriteAllText($icone, '<!doctype html><meta charset=utf-8><style>@font-face{font-family:"Instrument Serif";font-display:block;src:url("' + $fonteIcone + '")}*{margin:0}body{width:180px;height:180px;display:grid;place-items:center;background:#ff5c28;font:400 84px "Instrument Serif",Georgia,serif;color:#1a0e06;letter-spacing:-3px}</style>DT', (New-Object Text.UTF8Encoding($false)))
-$eap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-& $edge --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --user-data-dir="$tmp\perfil" --window-size=180,180 --virtual-time-budget=2000 --screenshot="$(Join-Path $raiz 'assets\img\apple-touch-icon.png')" (& $url $icone) 2>$null | Out-Null
-$ErrorActionPreference = $eap
-'apple-touch-icon.png'
+# apple-touch-icon (180x180): a tarja do cabeçalho; o iOS arredonda os cantos
+if (Quer 'icone') {
+    $icone = '<!doctype html><meta charset="utf-8"><base href="' + $raizUrl + '/"><style>@font-face{font-family:"Special Gothic";src:url("assets/fontes/special-gothic.woff2");font-weight:400 700;font-stretch:75% 125%;font-display:block}*{margin:0}body{width:180px;height:180px;display:grid;place-items:center;background:#0b0b0c}b{display:grid;place-items:center;width:136px;height:84px;border-radius:14px;background:#ffe45c;color:#0b0b0c;font:600 62px/1 "Special Gothic";letter-spacing:-.02em}</style><b>DT</b>'
+    Copy-Item -Force (Fotografar $icone 180 180) (Join-Path $raiz 'assets\img\apple-touch-icon.png')
+    'apple-touch-icon.png'
+
+    # favicon.ico (32 e 16 px): o Safari anterior ao 26 não lê o ícone em SVG
+    $folhas = foreach ($lado in 32, 16) {
+        $folha = '<!doctype html><base href="' + $raizUrl + '/"><style>*{margin:0}img{display:block}</style><img src="assets/img/favicon.svg" width="' + $lado + '" height="' + $lado + '">'
+        $inteira = [Drawing.Image]::FromFile((Fotografar $folha 200 200 '00000000'))
+        $corte = $inteira.Clone((New-Object Drawing.Rectangle 0, 0, $lado, $lado), [Drawing.Imaging.PixelFormat]::Format32bppArgb)
+        $memoria = New-Object IO.MemoryStream
+        $corte.Save($memoria, [Drawing.Imaging.ImageFormat]::Png); $corte.Dispose(); $inteira.Dispose()
+        , $memoria.ToArray()
+    }
+    $ico = New-Object IO.MemoryStream; $grava = New-Object IO.BinaryWriter $ico
+    $grava.Write([uint16]0); $grava.Write([uint16]1); $grava.Write([uint16]$folhas.Count)
+    $inicio = 6 + 16 * $folhas.Count; $i = 0
+    foreach ($lado in 32, 16) {
+        $grava.Write([byte]$lado); $grava.Write([byte]$lado); $grava.Write([uint16]0); $grava.Write([uint16]1); $grava.Write([uint16]32)
+        $grava.Write([uint32]$folhas[$i].Length); $grava.Write([uint32]$inicio)
+        $inicio += $folhas[$i].Length; $i++
+    }
+    foreach ($folha in $folhas) { $grava.Write([byte[]]$folha) }
+    [IO.File]::WriteAllBytes((Join-Path $raiz 'favicon.ico'), $ico.ToArray())
+    'favicon.ico'
 }
 
 # o Edge pode demorar um instante para soltar o perfil temporário

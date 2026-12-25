@@ -93,7 +93,6 @@ Os quatro testes novos foram rodados também contra uma cópia com os defeitos a
 
 **Dependem do autor**
 
-- Decidir sobre a limpeza do histórico do git, descrita no `README.md`. É irreversível.
 - Responder às dúvidas de conteúdo dos cases antigos, levantadas na revisão.
 
 **Não verificado**

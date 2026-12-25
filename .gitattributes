@@ -3,5 +3,8 @@
 *.webp binary
 *.jpg binary
 *.png binary
+*.ico binary
 *.pdf binary
 *.woff2 binary
+# o cartão de visita pede CRLF: fica como está
+*.vcf -text

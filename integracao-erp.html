@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark" data-page="projects">
+<html lang="pt-BR" data-theme="light" data-page="projects">
 <head>
     <meta charset="utf-8">
     <title>Integração com ERP Senior — Case | Daniel Torres</title>
@@ -9,27 +9,29 @@
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Daniel Torres">
     <meta property="og:title" content="Integração com ERP Senior — case de Daniel Torres">
-    <meta property="og:description" content="Integração SOAP de leitura e escrita com o ERP Senior HCM: ponto, holerites, férias, salário e cargo, com circuit breaker, cache e aprovação em níveis.">
+    <meta property="og:description" content="Leitura e escrita por SOAP. Se a gravação falha no meio, o sistema confere no ERP o que chegou, em vez de reenviar às cegas.">
     <meta property="og:url" content="https://devdanieltorres.github.io/integracao-erp.html">
     <meta property="og:image" content="https://devdanieltorres.github.io/assets/img/og/integracao-erp.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Integração com ERP Senior: título do case ao lado da captura principal do módulo">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="assets/css/simulacoes.css">
     <!-- layout:head -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-FmGTueso0RD8oXcim5Ght7CpHp7/Y0XFT2GzGsWixdM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-    <meta name="theme-color" content="#0f0d0a">
-    <meta name="color-scheme" content="dark light">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6GHUnYQ/IS7u2gEQjhFIfERMiw2rgxNocNvVe7xl10M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta name="color-scheme" content="light dark">
     <meta name="author" content="Daniel Torres">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-    <link rel="preload" href="assets/fontes/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fontes/geist.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fontes/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/main.css">
-    <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}addEventListener('load',function(){if(!d.hasAttribute('data-pronto'))d.classList.remove('js')})})();</script>
+    <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}addEventListener('pagereveal',function(e){var v=e.viewTransition,s,c,r;d.removeAttribute('data-troca');if(!v)return;try{s=sessionStorage.getItem('capa')}catch(x){}document.querySelectorAll('[data-viaja]').forEach(function(a){a.removeAttribute('data-viaja')});c=s&&document.querySelector('[style$="capa-'+s+'"]');r=c&&c.getBoundingClientRect();if(r&&r.bottom>0&&r.top<innerHeight){c.setAttribute('data-viaja','');d.style.setProperty('--chegada','url("'+new URL('assets/capas/'+s+(innerWidth<700?'-celular':'')+'.webp',location)+'")')}d.setAttribute('data-chegou','');d.setAttribute('data-troca','');var f=function(){d.removeAttribute('data-troca')};v.finished.then(f,f)});addEventListener('load',function(){if(!d.hasAttribute('data-pronto'))d.classList.remove('js')})})();</script>
     <script src="assets/js/main.js" defer></script>
     <!-- /layout:head -->
+    <script src="assets/js/ficha.js" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -49,50 +51,30 @@
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
         <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
-        <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-        <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></symbol>
         <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
         <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 21h14"/></symbol>
         <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
         <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5A8.4 8.4 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/></symbol>
-        <symbol id="i-github" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
-        <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
         <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
         <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
         <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></symbol>
         <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
         <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-        <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
         <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-        <symbol id="i-contact" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
         <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
         <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
-        <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></symbol>
-        <symbol id="i-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
-        <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></symbol>
-        <symbol id="i-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="8" r="3"/><path d="M6 9v6M18 11a6 6 0 0 1-6 6H9"/></symbol>
-        <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M9 12h.01M15 12h.01M9 16h6"/></symbol>
-        <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
-        <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
-        <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-        <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
-        <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
       </defs>
     </svg>
 
     <header class="site-header">
       <div class="container site-header__inner">
-        <a class="brand" href="index.html">
-          <span class="brand__mark" aria-hidden="true">DT</span>
-          <span class="brand__text">Daniel Torres <small>dev full-stack</small></span><span class="visually-hidden">: página inicial</span>
-        </a>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span> <span class="brand__funcao"><span class="so-largo">Desenvolvedor </span><span class="inteiro">full-stack</span> PHP</span><span class="visually-hidden">: página inicial</span></a>
         <nav class="nav" aria-label="Principal">
           <ul role="list">
+            <li><a href="projects.html" data-nav="projects">Projetos</a></li>
             <li><a href="index.html#sobre">Sobre</a></li>
             <li><a href="index.html#experiencia">Experiência</a></li>
             <li><a href="index.html#stack">Stack</a></li>
-            <li><a href="projects.html" data-nav="projects">Projetos</a></li>
-            <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
             <li><a href="index.html#contato">Contato</a></li>
           </ul>
         </nav>
@@ -101,7 +83,7 @@
             <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
             <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
           </button>
-          <a class="btn btn--primary btn--sm" href="index.html#contato">Fale comigo</a>
+          <a class="btn btn--sm" href="curriculo.html" data-nav="curriculo">Currículo</a>
           <button class="icon-button menu-button" type="button" data-menu-open aria-controls="mobile-nav" aria-expanded="false" aria-label="Abrir menu">
             <svg aria-hidden="true"><use href="#i-menu"/></svg>
           </button>
@@ -112,188 +94,208 @@
     <dialog class="mobile-nav" id="mobile-nav" aria-label="Menu">
       <div class="container">
         <div class="mobile-nav__top">
-          <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span></a>
+          <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span><span class="visually-hidden">: página inicial</span></a>
           <button class="icon-button" type="button" data-menu-close aria-label="Fechar menu"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
         </div>
         <ul role="list">
+          <li><a href="projects.html" data-nav="projects">Projetos</a></li>
           <li><a href="index.html#sobre">Sobre</a></li>
           <li><a href="index.html#experiencia">Experiência</a></li>
           <li><a href="index.html#stack">Stack</a></li>
-          <li><a href="projects.html" data-nav="projects">Projetos</a></li>
-          <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
           <li><a href="index.html#contato">Contato</a></li>
+          <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
         </ul>
+        <p class="mobile-nav__contatos">
+          <a href="https://www.linkedin.com/in/danieltorres-dev" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/devdanieltorres" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:danieltorres2706@hotmail.com">E-mail</a>
+        </p>
         <div class="mobile-nav__cta">
-          <a class="btn btn--primary btn--lg" href="index.html#contato">Fale comigo</a>
-          <a class="btn btn--lg" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg>Baixar currículo</a>
+          <a class="btn btn--primary" href="https://wa.me/5561991848154" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+          <a class="btn" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg>PDF<span class="visually-hidden"> do currículo</span></a>
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema">
+            <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          </button>
         </div>
       </div>
     </dialog>
     <!-- /layout:header -->
 
     <main id="conteudo">
-        <header class="case-hero container">
-            <nav class="breadcrumb" aria-label="Você está em"><ol><li><a href="index.html">Início</a></li><li><a href="projects.html">Projetos</a></li><li aria-current="page">Integração com ERP Senior</li></ol></nav>
+        <header class="case-hero">
+            <nav class="breadcrumb" aria-label="Você está em"><ol><li><a href="index.html">Início</a></li><li><a href="projects.html">Projetos<span class="so-celular"> de um SaaS de RH</span></a></li><li aria-current="page">Integração com ERP Senior</li></ol></nav>
             <div class="case-hero__copy">
                 <span class="eyebrow">Plataforma e integrações · SOAP</span>
-                <h1>Integração com ERP Senior</h1>
-                <p class="case-hero__lead">Integração de leitura e escrita entre um SaaS de RH e o ERP Senior HCM G5, por Web Services SOAP. O colaborador solicita, o gestor aprova e o RH efetiva, tudo pelo portal.</p>
+                <h1>Integração com&nbsp;ERP Senior</h1>
+                <p class="case-hero__lead">Leitura e escrita por SOAP entre um SaaS de RH e o ERP Senior HCM G5. Se o ERP cai, o portal não trava junto; se a gravação falha no meio, o sistema confere o que chegou.</p>
+                <a class="case-hero__atalho" href="#desafios">Ver a gravação falhar no meio<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 <dl class="facts">
-                    <div><dt>Contexto</dt><dd>Integração de um SaaS de RH multi-tenant, desde 2024</dd></div>
-                    <div><dt>Perfis</dt><dd>Colaborador&nbsp;· Gestor&nbsp;· RH</dd></div>
+                    <div><dt>Contexto</dt><dd>Integração de um SaaS de RH <span class="inteiro">multi-tenant</span> em CodeIgniter. Trabalho iniciado em 2024</dd></div>
+                    <div><dt>Perfis</dt><dd>Colaborador&nbsp;· Gestão&nbsp;· RH</dd></div>
                     <div><dt>Meu papel</dt><dd>Desenvolvimento da integração e do portal de solicitações</dd></div>
-                    <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span><span class="chip">SOAP</span><span class="chip">SQL Server</span><span class="chip">JavaScript</span><span class="chip">jQuery</span></dd></div>
+                    <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span>, <span class="chip">SOAP</span>, <span class="chip">SQL Server</span>, <span class="chip">JavaScript</span>, <span class="chip">jQuery</span></dd></div>
                 </dl>
             </div>
             <figure class="case-hero__cover" data-gallery>
-                <a href="assets/projetos/integracao-erp/01.webp" data-lightbox data-caption="Parâmetros por empresa: o administrador liga e desliga integrações e comportamentos do portal, como permitir que o colaborador solicite férias.">
-                    <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>admin / parametros</span></div>
-                        <img src="assets/projetos/integracao-erp/01.webp" srcset="assets/projetos/integracao-erp/01-960.webp 960w, assets/projetos/integracao-erp/01.webp 1900w" sizes="(min-width: 1220px) 1180px, 100vw" width="1900" height="1146" fetchpriority="high" alt="Tela de parâmetros por empresa, com opções para ligar e desligar comportamentos do portal (dados ocultados)" style="view-transition-name: capa-integracao-erp">
-                    </div>
+                <a href="assets/projetos/integracao-erp/01.webp" data-lightbox data-caption="Parâmetros por empresa: cada alteração é salva na hora, e um deles permite que o colaborador solicite férias. Dados ocultados (LGPD).">
+                    <div class="browser" style="--x: 0; --y: .056; --w: .302; --r: 1.1; view-transition-name: capa-integracao-erp"><img src="assets/projetos/integracao-erp/01.webp" srcset="assets/projetos/integracao-erp/01-960.webp 960w, assets/projetos/integracao-erp/01.webp 1900w" sizes="(min-width: 1024px) 78vw, (min-width: 700px) 100vw, 318vw" width="1900" height="1146" fetchpriority="high" alt="Tela de parâmetros por empresa, com opções para ligar e desligar comportamentos do portal (dados ocultados)"></div>
                 </a>
+                <figcaption>Parâmetros por empresa: cada alteração é salva na hora<span class="so-largo">, e um deles permite que o colaborador solicite férias. Dados ocultados (LGPD)</span>.</figcaption>
             </figure>
         </header>
 
         <section class="container" aria-labelledby="destaques">
             <h2 id="destaques" class="visually-hidden">Destaques</h2>
             <div class="highlights">
-                <div class="card reveal"><h3>Leitura e escrita</h3><p>Lê ponto, holerites e hierarquia; grava ponto, admissão, férias, salário e cargo.</p></div>
-                <div class="card reveal" style="--i:1"><h3>Resiliência</h3><p>Limites de tempo, circuit breaker e cache entre o portal e o ERP.</p></div>
-                <div class="card reveal" style="--i:2"><h3>Aprovação em níveis</h3><p>O pedido passa pelos aprovadores antes de o RH efetivar.</p></div>
-                <div class="card reveal" style="--i:3"><h3>Parâmetros por empresa</h3><p>O administrador liga e desliga integrações e comportamentos em cada empresa.</p></div>
+                <div class="card"><h3>Leitura e escrita</h3><p>Lê espelho de ponto, holerites e hierarquia; grava ponto, admissão, férias, salário e cargo.</p></div>
+                <div class="card"><h3><span class="inteiro">Circuit breaker</span></h3><p>Depois de falhas seguidas, o portal para de chamar o ERP por um tempo.</p></div>
+                <div class="card"><h3>Aprovação em níveis</h3><p>O pedido passa pelos aprovadores antes de o RH efetivar.</p></div>
+                <div class="card"><h3>Regras por empresa</h3><p>O administrador liga e desliga integrações e comportamentos em cada empresa.</p></div>
             </div>
         </section>
 
         <div class="section container case-layout">
             <aside class="toc" aria-label="Nesta página">
                 <p>Nesta página</p>
-                <ol>
+                <ol role="list">
                     <li><a href="#contexto">Contexto e problema</a></li>
                     <li><a href="#solucao">Solução</a></li>
-                    <li><a href="#telas">Telas</a></li>
-                    <li><a href="#tecnologias">Tecnologias</a></li>
                     <li><a href="#desafios">Desafios</a></li>
+                    <li><a href="#telas">Telas</a></li>
                     <li><a href="#resultados">Resultados</a></li>
+                    <li><a href="#tecnologias">Tecnologias</a></li>
                 </ol>
             </aside>
 
             <div class="case-body">
                 <section class="case-section" id="contexto">
                     <h2>Contexto e problema</h2>
-                    <p>O portal de RH e o ERP trabalham com os mesmos dados: ponto, holerites, férias, salário e cargo. A integração troca esses dados entre os dois sistemas e reduz lançamentos manuais.</p>
-                    <ul class="list">
-                        <li>Levar para o portal o espelho de ponto, os holerites e a hierarquia.</li>
-                        <li>Gravar no ERP ponto, admissão, férias, salário e cargo.</li>
-                        <li>Manter empresas, cargos e colaboradores sincronizados.</li>
-                    </ul>
+                    <p>O portal de RH e o ERP trabalham com os mesmos dados: ponto, holerites, férias, salário e cargo. Era preciso trocar esses dados entre os dois sistemas e manter empresas, cargos e colaboradores sincronizados.</p>
                 </section>
 
                 <section class="case-section" id="solucao">
                     <h2>Solução</h2>
-                    <p>Separei o pedido, a aprovação e a gravação no ERP em etapas, com uma camada de resiliência entre os dois sistemas.</p>
-                    <ol class="fluxo">
-                        <li><strong>Solicitação</strong><span>Colaborador ou gestor abre o pedido no portal.</span></li>
-                        <li><strong>Aprovação</strong><span>Gestores decidem, em vários níveis.</span></li>
-                        <li><strong>Efetivação</strong><span>O RH confere e efetiva o que foi aprovado.</span></li>
-                        <li><strong>ERP Senior</strong><span>O dado é gravado por SOAP e conferido depois de uma falha.</span></li>
+                    <p><span>Separei o&nbsp;pedido, a&nbsp;aprovação e&nbsp;a&nbsp;gravação no&nbsp;ERP, e&nbsp;tratei as&nbsp;falhas em&nbsp;uma&nbsp;camada entre os&nbsp;dois sistemas.</span></p>
+                    <ol class="fluxo" role="list">
+                        <li><strong>Solicitação</strong> <span>Colaborador ou gestor abre o pedido no portal.</span></li>
+                        <li><strong>Aprovação</strong> <span>Gestores decidem, em vários níveis.</span></li>
+                        <li><strong>Efetivação</strong> <span>O RH confere e efetiva o que foi aprovado.</span></li>
+                        <li><strong>ERP Senior</strong> <span>O dado é gravado por SOAP.</span></li>
                     </ol>
-                    <ul class="list">
-                        <li><strong>Solicitações:</strong> férias, alteração salarial, mudança de cargo, transferência, troca de horário e desligamento.</li>
-                        <li><strong>Leitura:</strong> espelho de ponto, holerites e hierarquia.</li>
-                        <li><strong>Escrita:</strong> ponto, admissão, férias, salário e cargo.</li>
-                        <li><strong>Parâmetros:</strong> cada alteração é salva na hora e vale para a empresa escolhida.</li>
-                    </ul>
+                    <p>Pelo portal passam pedidos de férias, alteração salarial, mudança de cargo, transferência, troca de horário e desligamento.</p>
                 </section>
 
-                <section class="case-section" id="telas">
+                <section class="case-section" id="desafios">
+                    <h2>Desafios técnicos</h2>
+                    <div class="simulacao palco">
+                        <ol class="etapas" role="list" data-erp="no-ar" data-erp-confere>
+                            <li><span class="etapas__nome">Solicitação</span></li>
+                            <li><span class="etapas__nome">Aprovação</span></li>
+                            <li><span class="etapas__nome">Efetivação</span><span class="tarja" aria-hidden="true"><b data-nome>Você</b></span></li>
+                            <li><span class="etapas__nome">ERP <small class="etapas__estado" aria-hidden="true"><span>no ar</span><span>fora do ar</span></small></span><span class="tarja" aria-hidden="true"><b data-nome>Você</b></span><button class="btn btn--sm" type="button" data-erp-botao>Efetivar o pedido</button></li>
+                        </ol>
+                        <div class="simulacao__pe"><p aria-live="polite" data-erp-aviso>Simulação: o pedido de férias espera em Efetivação.<span class="so-js"> Efetive: a gravação vai falhar no meio.</span></p></div>
+                    </div>
+                    <div class="challenges">
+                        <div class="challenge"><h3>ERP lento ou indisponível</h3><p>O ERP pode demorar ou sair do ar, e essa espera não pode se espalhar pelo portal. As chamadas têm limite de tempo e, depois de falhas seguidas, o <span class="inteiro">circuit breaker</span> para de chamar o ERP por um tempo, em vez de cada tela esperar. As consultas repetidas saem do cache. A <a class="link" href="index.html#cena-ferias">simulação do ERP caindo</a> está na página inicial deste site.</p></div>
+                        <div class="challenge"><h3>Falha no meio da gravação</h3><p>A gravação por SOAP pode falhar no meio, e reenviar às cegas poderia gravar o mesmo dado duas vezes. Depois de uma falha, o sistema confere no próprio ERP o que chegou a ser gravado.</p></div>
+                        <div class="challenge"><h3>Regras de cada empresa</h3><p>Uma empresa pode deixar o colaborador pedir férias pelo portal, e outra não. Em vez de código específico, a regra é um parâmetro: o administrador escolhe a empresa e liga ou desliga a opção. A mudança fica salva na hora.</p></div>
+                    </div>
+                </section>
+
+                <section class="case-section palco" id="telas">
                     <h2>Telas</h2>
-                    <p class="privacy-note"><svg aria-hidden="true"><use href="#i-shield"/></svg>Telas sem dados pessoais nem de clientes. Clique nas imagens para ampliar.</p>
+                    <p class="privacy-note"><svg aria-hidden="true"><use href="#i-shield"/></svg>As telas abaixo não têm dados pessoais nem de clientes.</p>
                     <div class="gallery" data-gallery>
-                        <figure>
-                            <a href="assets/projetos/integracao-erp/02.webp" data-lightbox data-caption="Solicitações do gestor. Os tipos de pedido que o gestor pode abrir para a equipe.">
-                                <div class="browser browser--celular"><div class="browser__bar"><i></i><i></i><i></i><span>gestor / solicitacoes</span></div>
-                                <img src="assets/projetos/integracao-erp/02-960.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Tipos de solicitação do gestor, como desligamento, alteração salarial, mudança de cargo e troca de horário"></div>
+                        <figure class="sangra">
+                            <a href="assets/projetos/integracao-erp/05.webp" data-lightbox data-caption="Pedido de férias. O colaborador escolhe o período, o início, os dias e o abono, e acompanha a situação.">
+                                <div class="browser" style="--x: 0; --y: .1414; --w: .31; --r: 1;"><img src="assets/projetos/integracao-erp/05-960.webp" srcset="assets/projetos/integracao-erp/05-960.webp 960w, assets/projetos/integracao-erp/05.webp 1900w" sizes="(min-width: 1024px) 98vw, (min-width: 700px) 94vw, 297vw" width="960" height="504" loading="lazy" decoding="async" alt="Solicitação de férias com período, data de início, dias e abono, e a lista de pedidos do colaborador"></div>
                             </a>
-                            <figcaption><b>Solicitações do gestor.</b> Os tipos de pedido que o gestor pode abrir para a equipe.</figcaption>
+                            <figcaption><b>Pedido de férias.</b> O colaborador escolhe o período<span class="so-largo">, o início, os dias e o abono,</span> e acompanha a situação.</figcaption>
                         </figure>
                         <figure>
-                            <a href="assets/projetos/integracao-erp/05.webp" data-lightbox data-caption="Pedido de férias. O colaborador escolhe período, início, dias e abono e acompanha a situação.">
-                                <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>colaborador / ferias</span></div>
-                                <img src="assets/projetos/integracao-erp/05-960.webp" srcset="assets/projetos/integracao-erp/05-960.webp 960w, assets/projetos/integracao-erp/05.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="504" loading="lazy" decoding="async" alt="Solicitação de férias com período, data de início, dias e abono, e a lista de pedidos do colaborador"></div>
+                            <a href="assets/projetos/integracao-erp/02.webp" data-lightbox data-caption="Solicitações do gestor. Tipos de pedido que o gestor pode abrir para a equipe.">
+                                <div class="browser" style="--x: .005; --y: .145; --w: .63; --r: .92; --X: 0; --Y: .138; --W: .8; --R: 1.16;"><img src="assets/projetos/integracao-erp/02-960.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Tipos de solicitação do gestor, como desligamento, alteração salarial, mudança de cargo e troca de horário"></div>
                             </a>
-                            <figcaption><b>Pedido de férias.</b> O colaborador escolhe período, início, dias e abono e acompanha a situação.</figcaption>
+                            <figcaption><b>Solicitações do gestor.</b> Tipos de pedido que o gestor pode abrir para a equipe.</figcaption>
                         </figure>
                         <figure>
-                            <a href="assets/projetos/integracao-erp/03.webp" data-lightbox data-caption="Aprovações do gestor. Onde o gestor decide solicitações e férias, com filtro por coluna e exportação para Excel.">
-                                <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>gestor / aprovacoes</span></div>
-                                <img src="assets/projetos/integracao-erp/03-960.webp" srcset="assets/projetos/integracao-erp/03-960.webp 960w, assets/projetos/integracao-erp/03.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="551" loading="lazy" decoding="async" alt="Tela de aprovações do gestor, com os quadros de solicitações e de férias, filtro por coluna e exportação para Excel, sem pedidos pendentes"></div>
+                            <a href="assets/projetos/integracao-erp/03.webp" data-lightbox data-caption="Aprovações do gestor. Onde o gestor decide solicitações e férias, com filtro em cada coluna.">
+                                <div class="browser" style="--x: 0; --y: .149; --w: .31; --r: 1.06; --X: 0; --Y: .125; --W: .467; --R: 1.516;"><img src="assets/projetos/integracao-erp/03-960.webp" srcset="assets/projetos/integracao-erp/03-960.webp 960w, assets/projetos/integracao-erp/03.webp 1900w" sizes="(min-width: 1024px) 103vw, (min-width: 700px) 201vw, 297vw" width="960" height="551" loading="lazy" decoding="async" alt="Tela de aprovações do gestor, com os quadros de solicitações e de férias, filtro por coluna e exportação para Excel, sem pedidos pendentes"></div>
                             </a>
-                            <figcaption><b>Aprovações do gestor.</b> Onde o gestor decide solicitações e férias, com filtro por coluna e exportação para Excel.</figcaption>
+                            <figcaption><b>Aprovações do gestor.</b> Onde o gestor decide solicitações e férias, com filtro em cada coluna.</figcaption>
                         </figure>
                         <figure>
                             <a href="assets/projetos/integracao-erp/04.webp" data-lightbox data-caption="Efetivação pelo RH. O RH filtra por tipo as solicitações aprovadas e efetiva ou retira a pendência.">
-                                <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / efetivacao</span></div>
-                                <img src="assets/projetos/integracao-erp/04-960.webp" srcset="assets/projetos/integracao-erp/04-960.webp 960w, assets/projetos/integracao-erp/04.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="476" loading="lazy" decoding="async" alt="Tela de efetivação do RH, com filtro por tipo de solicitação e a tabela de solicitações aprovadas, sem registros"></div>
+                                <div class="browser" style="--x: .008; --y: .268; --w: .31; --r: 1.212; --X: 0; --Y: 0; --W: .46; --R: 1.38;"><img src="assets/projetos/integracao-erp/04-960.webp" srcset="assets/projetos/integracao-erp/04-960.webp 960w, assets/projetos/integracao-erp/04.webp 1900w" sizes="(min-width: 1024px) 104vw, (min-width: 700px) 204vw, 297vw" width="960" height="476" loading="lazy" decoding="async" alt="Tela de efetivação do RH, com filtro por tipo de solicitação e a tabela de solicitações aprovadas, sem registros"></div>
                             </a>
                             <figcaption><b>Efetivação pelo RH.</b> O RH filtra por tipo as solicitações aprovadas e efetiva ou retira a pendência.</figcaption>
                         </figure>
                     </div>
                 </section>
 
-                <section class="case-section" id="tecnologias">
-                    <h2>Tecnologias</h2>
-                    <ul class="list">
-                        <li><strong>Back-end:</strong> PHP 8.</li>
-                        <li><strong>Integração:</strong> ERP Senior por SOAP, com WSDL, SoapClient e cURL.</li>
-                        <li><strong>Banco de dados:</strong> SQL Server.</li>
-                        <li><strong>Front-end:</strong> JavaScript, jQuery e AJAX.</li>
-                    </ul>
-                </section>
-
-                <section class="case-section" id="desafios">
-                    <h2>Desafios técnicos</h2>
-                    <div class="challenges">
-                        <div class="challenge"><h3>ERP lento ou indisponível</h3><p>Limites de tempo e circuit breaker evitam que a espera se espalhe pelo portal.</p></div>
-                        <div class="challenge"><h3>Falha no meio da gravação</h3><p>O sistema confere no ERP o que foi gravado depois de uma falha.</p></div>
-                        <div class="challenge"><h3>Consultas repetidas</h3><p>Cache entre o portal e o Web Service.</p></div>
-                        <div class="challenge"><h3>Regras de cada empresa</h3><p>Parâmetros por empresa em vez de código específico.</p></div>
-                    </div>
-                </section>
-
                 <section class="case-section" id="resultados">
                     <h2>Resultados</h2>
-                    <p>Os pedidos de RH passam pelo portal com aprovação em níveis, e a integração com o ERP reduz lançamentos manuais.</p>
+                    <p><span>A&nbsp;integração reduz lançamentos manuais entre o&nbsp;sistema de&nbsp;RH e&nbsp;o&nbsp;ERP.</span></p>
                     <div class="results">
-                        <div class="result"><h3>Menos digitação</h3><p>Menos lançamentos manuais entre o RH e o ERP.</p></div>
-                        <div class="result"><h3>Autonomia</h3><p>Colaborador e gestor abrem os pedidos no próprio portal.</p></div>
-                        <div class="result"><h3>Controle</h3><p>O pedido passa pelos aprovadores e pelo RH antes de ser efetivado.</p></div>
-                        <div class="result"><h3>Continuidade</h3><p>Falhas do ERP tratadas em uma camada própria.</p></div>
+                        <div class="result"><h3>ERP fora do ar</h3><p>O&nbsp;pedido espera em&nbsp;Efetivação, e&nbsp;o&nbsp;RH conclui quando o&nbsp;ERP volta.</p></div>
                     </div>
                 </section>
 
-                <nav class="pager" aria-label="Outros projetos">
-                    <a href="recrutamento-selecao.html"><small>← Anterior</small><strong>Recrutamento e seleção</strong></a>
-                    <a class="next" href="canal-denuncias.html"><small>Próximo →</small><strong>Canal de denúncias</strong></a>
-                </nav>
+                <section class="case-section" id="tecnologias">
+                    <h2>Tecnologias</h2>
+                    <ul class="list" role="list">
+                        <li><strong><span class="inteiro">Back-end</span>:</strong> PHP 8.</li>
+                        <li><strong>Integração:</strong> ERP Senior por SOAP, com WSDL, SoapClient e cURL.</li>
+                        <li><strong>Banco de dados:</strong> SQL Server.</li>
+                        <li><strong><span class="inteiro">Front-end</span>:</strong> JavaScript, jQuery e AJAX.</li>
+                    </ul>
+                </section>
             </div>
         </div>
+
+        <section class="section container cta cta--case" aria-labelledby="conversa">
+            <div class="cta__retrato"><img src="assets/img/retrato/escuro-640.webp" width="640" height="649" loading="lazy" decoding="async" alt=""><img src="assets/img/retrato/luz-640.webp" srcset="assets/img/retrato/luz-640.webp 640w, assets/img/retrato/luz.webp 1100w" sizes="(min-width: 1024px) 38vw, 94vw" width="640" height="649" loading="lazy" decoding="async" alt="Daniel Torres, com uma faixa de luz sobre os olhos"></div>
+            <h2 id="conversa"><span>Caiu a ficha? Vamos conversar.</span></h2>
+            <p class="cta__lead">Sou Daniel Torres, desenvolvedor <span class="inteiro">full-stack</span> PHP em Brasília e principal desenvolvedor deste SaaS de RH, onde atuo desde nov&nbsp;2023. Posso apresentar este projeto em uma conversa técnica: arquitetura, decisões e trade-offs.</p>
+            <p class="acoes">
+                <a class="btn btn--primary btn--lg" href="https://wa.me/5561991848154" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+                <a class="btn btn--lg" href="mailto:danieltorres2706@hotmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Enviar e-mail</a>
+            </p>
+        </section>
+
+        <nav class="pager palco" aria-label="Outros projetos">
+            <a class="pager__anterior" href="recrutamento-selecao.html"><small>Anterior:</small> <strong>Recrutamento e seleção</strong></a>
+            <a class="pager__tema" href="projects.html#cat=plataforma"><small>Mais em</small> <strong>Plataforma e integrações</strong></a>
+            <a class="next" href="canal-denuncias.html">
+                <picture><source media="(max-width: 699px)" srcset="assets/capas/canal-denuncias-celular.webp" width="720" height="450"><img src="assets/capas/canal-denuncias.webp" width="1120" height="700" loading="lazy" decoding="async" alt="" style="view-transition-name: capa-canal-denuncias"></picture>
+                <span><small>Próximo projeto</small> <strong><span>Canal de&nbsp;denúncias</span></strong></span>
+            </a>
+            <p class="pager__frase">Relato anônimo com protocolo e senha. Nem o tempo de resposta do portal revela se um protocolo existe, e a auditoria não guarda IP.</p>
+        </nav>
     </main>
 
     <!-- layout:footer -->
     <footer class="site-footer">
+      <div class="barra" data-barra>
+        <a class="btn" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf">Currículo em PDF</a>
+        <a class="btn btn--primary" href="https://wa.me/5561991848154" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
       <div class="container site-footer__inner">
-        <p>© <span data-year>2026</span> Daniel Torres · Desenvolvedor full-stack em Brasília, DF</p>
+        <p class="site-footer__nome">Daniel Torres <small>Desenvolvedor full-stack em Brasília, DF</small></p>
         <nav aria-label="Rodapé">
           <ul role="list">
             <li><a href="index.html">Início</a></li>
             <li><a href="projects.html">Projetos</a></li>
+            <li><a href="curriculo.html">Currículo</a></li>
             <li><a href="https://github.com/devdanieltorres" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/danieltorres-dev" target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href="mailto:danieltorres2706@hotmail.com">E-mail</a></li>
           </ul>
         </nav>
-        <a class="to-top" href="#conteudo"><svg width="14" height="14" aria-hidden="true"><use href="#i-arrow-up"/></svg>Voltar ao topo</a>
-        <p class="site-footer__note"><span>Feito à mão — HTML, CSS e JS puros, sem build.</span> <span>Tipografia: Instrument Serif, Geist e Geist Mono.</span></p>
+        <p class="site-footer__note"><span>© <span data-year>2026</span></span> <span>HTML, CSS e JS puros, sem framework nem build.</span> <span>Tipografia: Special Gothic.</span></p>
+        <a class="to-top" href="#conteudo"><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-up"/></svg>Voltar ao topo</a>
       </div>
     </footer>
     <!-- /layout:footer -->

@@ -1,42 +1,45 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark" data-page="home">
+<html lang="pt-BR" data-theme="light" data-page="home">
 <head>
     <meta charset="utf-8">
     <title>Daniel Torres — Desenvolvedor full-stack PHP | APIs REST e integrações com ERP</title>
-    <meta name="description" content="Desenvolvedor full-stack PHP em Brasília, com foco em back-end: integrações com ERP, APIs REST, SQL Server e Docker. Principal desenvolvedor de SaaS de RH multi-tenant.">
+    <meta name="description" content="Desenvolvedor full-stack PHP em Brasília, foco em back-end: integrações com ERP, APIs REST, SQL Server e Docker. Principal desenvolvedor de um SaaS de RH multi-tenant.">
     <link rel="canonical" href="https://devdanieltorres.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Daniel Torres">
     <meta property="og:title" content="Daniel Torres — Desenvolvedor full-stack PHP | APIs REST e integrações com ERP">
-    <meta property="og:description" content="Software que resolve, do banco de dados à interface. SaaS de RH, integrações com ERP, APIs REST e IA — 28 projetos reais.">
+    <meta property="og:description" content="Desenvolvedor full-stack PHP em Brasília. SaaS de RH, integrações com ERP, APIs REST e IA: 28 projetos reais, tela a tela.">
     <meta property="og:url" content="https://devdanieltorres.github.io/">
     <meta property="og:image" content="https://devdanieltorres.github.io/assets/img/og/home.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Daniel Torres, desenvolvedor full-stack: software que resolve, do banco de dados à interface">
+    <meta property="og:image:alt" content="Daniel Torres, desenvolvedor full-stack PHP: retrato no escuro com uma faixa de luz sobre os olhos">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="assets/css/simulacoes.css">
+    <link rel="stylesheet" href="assets/css/home.css">
     <!-- layout:head -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-FmGTueso0RD8oXcim5Ght7CpHp7/Y0XFT2GzGsWixdM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-    <meta name="theme-color" content="#0f0d0a">
-    <meta name="color-scheme" content="dark light">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6GHUnYQ/IS7u2gEQjhFIfERMiw2rgxNocNvVe7xl10M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta name="color-scheme" content="light dark">
     <meta name="author" content="Daniel Torres">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-    <link rel="preload" href="assets/fontes/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fontes/geist.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fontes/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/main.css">
-    <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}addEventListener('load',function(){if(!d.hasAttribute('data-pronto'))d.classList.remove('js')})})();</script>
+    <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}addEventListener('pagereveal',function(e){var v=e.viewTransition,s,c,r;d.removeAttribute('data-troca');if(!v)return;try{s=sessionStorage.getItem('capa')}catch(x){}document.querySelectorAll('[data-viaja]').forEach(function(a){a.removeAttribute('data-viaja')});c=s&&document.querySelector('[style$="capa-'+s+'"]');r=c&&c.getBoundingClientRect();if(r&&r.bottom>0&&r.top<innerHeight){c.setAttribute('data-viaja','');d.style.setProperty('--chegada','url("'+new URL('assets/capas/'+s+(innerWidth<700?'-celular':'')+'.webp',location)+'")')}d.setAttribute('data-chegou','');d.setAttribute('data-troca','');var f=function(){d.removeAttribute('data-troca')};v.finished.then(f,f)});addEventListener('load',function(){if(!d.hasAttribute('data-pronto'))d.classList.remove('js')})})();</script>
     <script src="assets/js/main.js" defer></script>
     <!-- /layout:head -->
+    <script src="assets/js/ficha.js" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
       "url": "https://devdanieltorres.github.io/",
       "inLanguage": "pt-BR",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-24",
       "mainEntity": {
         "@type": "Person",
         "@id": "https://devdanieltorres.github.io/#daniel-torres",
@@ -61,50 +64,30 @@
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
         <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
-        <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-        <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></symbol>
         <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
         <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 21h14"/></symbol>
         <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
         <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5A8.4 8.4 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/></symbol>
-        <symbol id="i-github" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
-        <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
         <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
         <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
         <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></symbol>
         <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
         <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-        <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
         <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-        <symbol id="i-contact" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
         <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
         <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
-        <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></symbol>
-        <symbol id="i-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
-        <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></symbol>
-        <symbol id="i-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="8" r="3"/><path d="M6 9v6M18 11a6 6 0 0 1-6 6H9"/></symbol>
-        <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M9 12h.01M15 12h.01M9 16h6"/></symbol>
-        <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
-        <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
-        <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-        <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
-        <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
       </defs>
     </svg>
 
     <header class="site-header">
       <div class="container site-header__inner">
-        <a class="brand" href="index.html">
-          <span class="brand__mark" aria-hidden="true">DT</span>
-          <span class="brand__text">Daniel Torres <small>dev full-stack</small></span><span class="visually-hidden">: página inicial</span>
-        </a>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span> <span class="brand__funcao"><span class="so-largo">Desenvolvedor </span><span class="inteiro">full-stack</span> PHP</span><span class="visually-hidden">: página inicial</span></a>
         <nav class="nav" aria-label="Principal">
           <ul role="list">
+            <li><a href="projects.html" data-nav="projects">Projetos</a></li>
             <li><a href="#sobre">Sobre</a></li>
             <li><a href="#experiencia">Experiência</a></li>
             <li><a href="#stack">Stack</a></li>
-            <li><a href="projects.html" data-nav="projects">Projetos</a></li>
-            <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
             <li><a href="#contato">Contato</a></li>
           </ul>
         </nav>
@@ -113,7 +96,7 @@
             <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
             <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
           </button>
-          <a class="btn btn--primary btn--sm" href="#contato">Fale comigo</a>
+          <a class="btn btn--sm" href="curriculo.html" data-nav="curriculo">Currículo</a>
           <button class="icon-button menu-button" type="button" data-menu-open aria-controls="mobile-nav" aria-expanded="false" aria-label="Abrir menu">
             <svg aria-hidden="true"><use href="#i-menu"/></svg>
           </button>
@@ -124,20 +107,29 @@
     <dialog class="mobile-nav" id="mobile-nav" aria-label="Menu">
       <div class="container">
         <div class="mobile-nav__top">
-          <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span></a>
+          <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span><span class="visually-hidden">: página inicial</span></a>
           <button class="icon-button" type="button" data-menu-close aria-label="Fechar menu"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
         </div>
         <ul role="list">
+          <li><a href="projects.html" data-nav="projects">Projetos</a></li>
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#experiencia">Experiência</a></li>
           <li><a href="#stack">Stack</a></li>
-          <li><a href="projects.html" data-nav="projects">Projetos</a></li>
-          <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
           <li><a href="#contato">Contato</a></li>
+          <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
         </ul>
+        <p class="mobile-nav__contatos">
+          <a href="https://www.linkedin.com/in/danieltorres-dev" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/devdanieltorres" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:danieltorres2706@hotmail.com">E-mail</a>
+        </p>
         <div class="mobile-nav__cta">
-          <a class="btn btn--primary btn--lg" href="#contato">Fale comigo</a>
-          <a class="btn btn--lg" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg>Baixar currículo</a>
+          <a class="btn btn--primary" href="https://wa.me/5561991848154" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+          <a class="btn" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg>PDF<span class="visually-hidden"> do currículo</span></a>
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema">
+            <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          </button>
         </div>
       </div>
     </dialog>
@@ -145,440 +137,443 @@
 
     <main id="conteudo">
 
-        <!-- ============================== HERO -->
-        <section class="hero container" aria-labelledby="titulo">
-            <div class="hero__top reveal">
-                <span class="badge"><span class="badge__dot" aria-hidden="true"></span>Desenvolvedor full-stack PHP em Brasília</span>
-                <p class="hero__meta">em tecnologia desde 2021</p>
-            </div>
-
-            <h1 id="titulo">
-                <span class="reveal-mask"><span>Software que resolve,</span></span>
-                <span class="reveal-mask" style="--i:1"><span>do banco de dados</span></span>
-                <span class="reveal-mask" style="--i:2"><span>à <em class="serif">interface</em>.</span></span>
-            </h1>
-            <span class="hero__coords" aria-hidden="true">15°47′S · 47°53′W — Brasília</span>
-
-            <div class="hero__row">
-                <p class="hero__lead reveal" style="--i:2">
-                    Sou <strong>Daniel Torres</strong>, principal desenvolvedor de um <strong>SaaS de RH <span class="inteiro">multi-tenant</span> em produção</strong>.
-                    Trabalho do banco de dados à interface, com foco em <span class="inteiro">back-end</span> PHP: integrações com ERP,
-                    APIs REST, regras de negócio e segurança.
-                </p>
-                <div class="hero__actions reveal" style="--i:3">
-                    <a class="btn btn--primary btn--lg" href="#projetos">Ver projetos <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                    <a class="btn btn--lg" href="curriculo.html">Ver currículo</a>
-                    <div class="socials">
-                        <a class="icon-button" href="https://github.com/devdanieltorres" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
-                        <a class="icon-button" href="https://www.linkedin.com/in/danieltorres-dev" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-                        <a class="icon-button" href="mailto:danieltorres2706@hotmail.com" aria-label="E-mail"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+        <!-- ============================== ABERTURA -->
+        <section class="abertura palco" aria-labelledby="titulo">
+            <div class="abertura__quadro">
+                <div class="parede" aria-hidden="true">
+                    <div class="parede__plano" data-parede>
+                        <img src="assets/cenas/parede.webp" srcset="assets/cenas/parede-900.webp 900w, assets/cenas/parede.webp 1720w" sizes="(min-width: 700px) 105vw, 900px" width="1720" height="806" decoding="async" fetchpriority="low" alt="">
+                        <!-- parede:inicio --><i style="left:5.2%;top:16.11%;width:6.82%;height:1.73%"></i><i style="left:13.96%;top:16.11%;width:1.51%;height:1.73%"></i><i class="n" style="left:16.41%;top:16.11%;width:6.21%;height:1.73%"></i><i class="n" style="left:10.66%;top:32.08%;width:3.9%;height:1.99%"></i><i class="n" style="left:10.66%;top:45.3%;width:3.9%;height:1.99%"></i><i style="left:7.92%;top:66.29%;width:5.12%;height:1.65%"></i><i style="left:9.46%;top:72.68%;width:5.12%;height:1.65%"></i><i class="n" style="left:4.58%;top:81.09%;width:5.02%;height:1.65%"></i><i style="left:25.75%;top:1.58%;width:4.89%;height:1.49%"></i><i class="n" style="left:27.6%;top:4.39%;width:2.49%;height:1.49%"></i><i style="left:47.95%;top:5.88%;width:1.54%;height:1.67%"></i><i class="n" style="left:26.89%;top:22.45%;width:3.29%;height:2.18%"></i><i class="n" style="left:39.36%;top:22.45%;width:3.29%;height:2.18%"></i><i class="n" style="left:26.89%;top:41.36%;width:3.66%;height:2.18%"></i><i style="left:25.82%;top:28.69%;width:7.77%;height:2.47%"></i><i style="left:38.29%;top:28.69%;width:6.31%;height:2.47%"></i><i style="left:25.82%;top:47.45%;width:7.42%;height:2.57%"></i><i class="n" style="left:25.75%;top:64.64%;width:3.58%;height:1%"></i><i style="left:25.75%;top:65.75%;width:3.58%;height:0.94%"></i><i class="n" style="left:25.75%;top:69.87%;width:3.58%;height:1%"></i><i style="left:25.75%;top:70.99%;width:3.58%;height:0.94%"></i><i class="n" style="left:25.75%;top:73.58%;width:3.58%;height:1%"></i><i style="left:25.75%;top:74.69%;width:3.58%;height:0.94%"></i><i style="left:30.6%;top:64.58%;width:3.75%;height:1%"></i><i style="left:30.6%;top:69.81%;width:3.75%;height:1%"></i><i style="left:30.6%;top:73.52%;width:3.75%;height:1%"></i><i style="left:36.74%;top:71.22%;width:5.81%;height:1%"></i><i style="left:54.12%;top:4.37%;width:3.12%;height:6.67%"></i><i class="n" style="left:53.31%;top:11.39%;width:3.34%;height:1.73%"></i><i class="n" style="left:51.38%;top:36.84%;width:3.65%;height:1.61%"></i><i class="n" style="left:52.39%;top:68.33%;width:3.54%;height:1.22%"></i><i style="left:51.14%;top:70.58%;width:3.36%;height:1.46%"></i><i style="left:51.53%;top:73.14%;width:1.43%;height:1.4%"></i><i class="n" style="left:75.92%;top:4.05%;width:4.11%;height:1.61%"></i><i class="n" style="left:75.92%;top:6.47%;width:3.31%;height:1.61%"></i><i class="n" style="left:76.19%;top:14.44%;width:5.61%;height:1.61%"></i><i class="n" style="left:76.19%;top:16.85%;width:4.51%;height:1.61%"></i><i class="n" style="left:76.19%;top:19.27%;width:6.16%;height:1.61%"></i><i class="n" style="left:76.19%;top:21.68%;width:5.06%;height:1.61%"></i><i class="n" style="left:76.19%;top:24.1%;width:4.1%;height:1.61%"></i><i class="n" style="left:76.19%;top:26.51%;width:5.88%;height:1.61%"></i><i class="n" style="left:76.19%;top:28.93%;width:4.79%;height:1.61%"></i><i class="n" style="left:76.19%;top:31.34%;width:6.43%;height:1.61%"></i><i class="n" style="left:76.19%;top:33.76%;width:4.38%;height:1.61%"></i><i class="n" style="left:76.19%;top:36.17%;width:5.47%;height:1.61%"></i><i class="n" style="left:76.19%;top:38.59%;width:4.93%;height:1.61%"></i><i class="n" style="left:76.19%;top:41%;width:6.02%;height:1.61%"></i><i style="left:93.62%;top:14.09%;width:1.51%;height:30.13%"></i><i class="n" style="left:83.46%;top:49%;width:2.83%;height:1.04%"></i><i class="n" style="left:83.46%;top:52.79%;width:2.83%;height:1.04%"></i><i class="n" style="left:83.46%;top:56.19%;width:2.83%;height:1.04%"></i><i class="n" style="left:83.46%;top:60.27%;width:2.83%;height:1.04%"></i><i style="left:90.84%;top:49.63%;width:2.05%;height:0.86%"></i><i style="left:90.84%;top:53.37%;width:2.05%;height:0.86%"></i><i style="left:90.84%;top:57.22%;width:2.05%;height:0.86%"></i><i style="left:90.84%;top:60.84%;width:2.05%;height:0.86%"></i><i style="left:76.14%;top:53.37%;width:3.93%;height:0.92%"></i><!-- parede:fim -->
                     </div>
                 </div>
-            </div>
 
-            <div class="stats">
-                <div class="stat reveal"><strong>608</strong><p>casos de teste automatizado no motor de documentos</p></div>
-                <div class="stat reveal" style="--i:1"><strong><small>até</small> 500</strong><p>colaboradores por lote de emissão</p></div>
-                <div class="stat reveal" style="--i:2"><strong>200<span>+</span></strong><p>candidaturas por dia na operação atendida pelo recrutamento</p></div>
-                <div class="stat reveal" style="--i:3"><strong><small>até</small> 40<span>%</span></strong><p>menos tempo em processos automatizados com Python, na Dataprev</p></div>
+                <div class="retrato" data-retrato>
+                    <img class="retrato__escuro" src="assets/img/retrato/escuro.webp" srcset="assets/img/retrato/escuro-640.webp 640w, assets/img/retrato/escuro.webp 1100w" sizes="(min-width: 700px) 64vw, 133vw" width="1100" height="1115" fetchpriority="high" alt="Daniel Torres, de camisa preta e braços cruzados, com uma faixa de luz sobre os olhos">
+                    <span class="retrato__facho"><img class="retrato__luz" src="assets/img/retrato/luz.webp" srcset="assets/img/retrato/luz-640.webp 640w, assets/img/retrato/luz.webp 1100w" sizes="(min-width: 700px) 64vw, 133vw" width="1100" height="1115" alt=""></span>
+                </div>
+
+                <div class="abertura__pe">
+                    <p class="rotulo" aria-hidden="true">Nome</p>
+                    <h1 id="titulo">Daniel Torres<span class="visually-hidden">, desenvolvedor full-stack PHP</span></h1>
+                    <div class="abertura__linha">
+                        <dl class="campos">
+                            <div><dt>Função</dt><dd>Desenvolvedor <span class="inteiro">full-stack</span> PHP <span class="so-largo campos__base">CodeIgniter e SQL Server</span></dd></div>
+                            <div><dt>Cidade</dt><dd>Brasília, DF</dd></div>
+                            <div><dt>Hoje</dt><dd>Principal desenvolvedor de um SaaS de RH<span class="so-largo"> <span class="inteiro">multi-tenant</span>, onde atuo desde nov&nbsp;2023</span><span class="so-celular"> em <span class="inteiro">PHP 8.5</span>, CodeIgniter e <span class="inteiro">SQL Server</span></span></dd></div>
+                        </dl>
+                        <p class="acoes">
+                            <a class="btn btn--primary" href="projects.html">Ver os 28 projetos</a>
+                            <a class="btn abertura__pdf" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf">Currículo em PDF</a>
+                            <a class="btn" href="#contato">Fale comigo</a>
+                        </p>
+                    </div>
+                </div>
+
+                <form class="convite" data-convite method="dialog">
+                    <div class="convite__topo">
+                        <p class="convite__frase">Todo RH começa por uma ficha. Comece&nbsp;a&nbsp;sua.</p>
+                        <label for="seu-nome" id="rotulo-nome">Seu nome<span class="convite__curta"> abre a sua ficha. Nada é enviado.</span></label>
+                    </div>
+                    <div class="convite__campo" data-parada="0">
+                        <input id="seu-nome" type="text" maxlength="40" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Escreva seu nome" aria-labelledby="rotulo-nome" aria-describedby="convite-ajuda">
+                        <button type="submit" aria-label="Levar meu nome pelas telas"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                    </div>
+                    <p class="convite__ajuda" id="convite-ajuda">Ele percorre as telas dos projetos, não sai do seu navegador e some quando você fecha a aba.</p>
+                </form>
             </div>
         </section>
 
-        <!-- ============================== STACK EM FAIXA -->
-        <div class="marquee">
-            <ul class="marquee__track" role="list" aria-label="Tecnologias">
-                <li>PHP</li><li>CodeIgniter</li><li>SQL Server</li><li>T-SQL</li><li>JavaScript</li><li>jQuery</li><li>APIs REST</li><li>SOAP</li><li>Google Gemini</li><li>WhatsApp Business API</li><li>Docker</li><li>CI/CD</li><li>Azure DevOps</li><li>PWA</li><li>Bootstrap</li><li>Python</li><li>Git</li>
-            </ul>
-        </div>
-
-        <!-- ============================== SOBRE -->
-        <section class="section container" id="sobre" aria-labelledby="sobre-titulo">
-            <div class="section-head">
-                <span class="eyebrow">01 — Sobre</span>
-                <h2 id="sobre-titulo">Comecei no RH, hoje <em class="serif">desenvolvo</em> para ele.</h2>
-            </div>
-
-            <div class="about">
-                <figure class="portrait reveal">
-                    <div class="portrait__frame">
-                        <img src="assets/img/daniel-torres-480.webp"
-                             srcset="assets/img/daniel-torres-480.webp 480w, assets/img/daniel-torres.webp 1200w"
-                             sizes="(min-width: 960px) 340px, 80vw"
-                             width="480" height="480" loading="lazy" decoding="async"
-                             alt="Daniel Torres, de camisa preta e braços cruzados">
-                    </div>
-                    <figcaption>
-                        <b>fig. 00 — Daniel Torres</b>
-                        <span><svg width="11" height="11" style="display:inline-block;vertical-align:-1px;margin-right:4px" aria-hidden="true"><use href="#i-pin"/></svg>Brasília, DF · <span class="accent">back · front · dados</span></span>
-                    </figcaption>
-                </figure>
-
-                <div class="about__body">
-                    <p class="about-lead reveal">Em 2017 estagiei no RH do Detran DF. Passei pelo suporte técnico e pela Dataprev e, desde 2023, estou na HCM Soluções, onde sou o principal desenvolvedor de um SaaS de RH.</p>
-                    <p class="reveal" style="--i:1">Conheço as rotinas que o sistema precisa atender: férias, holerite, ponto, atestados, EPI, PLR, desligamento e NR-01. Transformo essas regras em software, da interface às procedures no banco, e respondo pela evolução do produto e pelas integrações, do requisito à publicação.</p>
-
-                    <div class="facets">
-                        <div class="facet reveal">
-                            <h3>O que eu faço</h3>
-                            <div class="chips">
-                                <span class="chip">Sistemas web</span>
-                                <span class="chip">APIs e integrações</span>
-                                <span class="chip">Banco de dados</span>
-                                <span class="chip">Segurança de aplicação</span>
-                                <span class="chip">Automação</span>
-                                <span class="chip">Integração com ERP</span>
-                                <span class="chip">IA aplicada</span>
-                                <span class="chip">CI/CD</span>
-                            </div>
-                        </div>
-                        <div class="facet reveal" style="--i:1">
-                            <h3>Sistemas de Informação</h3>
-                            <p>Bacharelado concluído no Grupo Projeção.</p>
-                            <p class="meta">fev 2019 — jun 2023</p>
-                        </div>
-                        <div class="facet reveal" style="--i:2">
-                            <h3>Design + código</h3>
-                            <p>Curso de design gráfico na SAGA (280h): vetor, ilustração, tratamento de imagem e 3D. Ajuda a pensar interfaces, não só telas.</p>
-                            <p class="meta">concluído em dez 2017</p>
-                        </div>
-                        <div class="facet reveal" style="--i:3">
-                            <h3>IA no fluxo de trabalho</h3>
-                            <p>Desenvolvo com apoio de agentes de IA (Claude Code). Reviso e valido cada entrega antes da publicação.</p>
-                        </div>
-                    </div>
+        <!-- ============================== PERCURSO -->
+        <section class="percurso palco" id="projetos" aria-labelledby="proj-titulo">
+            <div class="percurso__topo container" data-cena="siga">
+                <h2 id="proj-titulo"><span>Os projetos, tela a&nbsp;tela.</span></h2>
+                <div>
+                    <p>Telas e simulações do <span class="inteiro">SaaS de RH</span> em que trabalho, com os dados das pessoas sob tarja. A&nbsp;tarja acesa é&nbsp;você.</p>
+                    <p><a class="link" href="#sistema">Pular para os 28 projetos</a></p>
                 </div>
             </div>
+
+            <article class="cena cena--vaga" data-cena="vaga" aria-labelledby="cena-vaga">
+                <div class="cena__quadro">
+                    <div class="cena__texto">
+                        <h3 id="cena-vaga"><span class="cena__projeto">Recrutamento e seleção<span class="visually-hidden">:</span></span> <span class="frase">Do celular à entrevista,</span> <span class="frase">sem cadastro nem&nbsp;senha.</span></h3>
+                        <p>A IA lê o currículo e uma pessoa confere antes de gravar. A&nbsp;operação atendida recebe mais de 200 candidaturas por dia.</p>
+                    </div>
+                    <div class="celular">
+                        <img src="assets/cenas/vaga.webp" width="720" height="1486" loading="lazy" decoding="async" alt="Página pública de uma vaga no celular, com o formulário “Candidate-se em 1 minuto”">
+                        <label class="tarja" for="seu-nome" data-parada="1" aria-hidden="true"><b data-nome>Você</b></label>
+                    </div>
+                    <div class="kanban">
+                        <div class="kanban__faixa">
+                            <img src="assets/cenas/kanban.webp" width="1900" height="801" loading="lazy" decoding="async" alt="Kanban do processo seletivo, com uma coluna por etapa (dados ocultados)">
+                            <label class="tarja kanban__inscrito" for="seu-nome" data-parada="2" aria-hidden="true"><b data-nome>Você</b></label>
+                            <span class="kanban__cartao" aria-hidden="true"><label class="tarja" for="seu-nome" data-parada="3"><b data-nome>Você</b></label></span>
+                            <span class="kanban__conta" aria-hidden="true">1</span>
+                        </div>
+                    </div>
+                    <p class="visually-hidden">Na simulação, <b data-nome>Você</b> preenche o nome na vaga, entra no Kanban em Inscritos e chega à coluna Entrevista.</p>
+                    <p class="cena__nota">Simulação sobre telas reais<span class="cena__convite so-js">. Escreva o seu nome na tarja</span></p>
+                    <div class="cena__mais">
+                        <p class="cena__tecnica"><strong>A leitura com o Google Gemini roda em fila assíncrona</strong>, com a saída presa a um JSON Schema. Na API REST, a <strong>idempotência</strong> faz a requisição repetida valer uma vez só, e o <strong>ETag</strong> impede que uma alteração apague a outra.</p>
+                        <p><a class="link" href="recrutamento-selecao.html">Recrutamento e seleção</a></p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="cena cena--contrato" data-cena="contrato" aria-labelledby="cena-contrato">
+                <div class="cena__quadro">
+                    <div class="cena__texto">
+                        <h3 id="cena-contrato"><span class="cena__projeto">Modelos de documentos<span class="visually-hidden">:</span></span> <span class="frase">Seu nome entra,</span> <span class="frase">e o contrato se&nbsp;preenche.</span></h3>
+                        <p>O RH muda o modelo sem depender da&nbsp;TI, e as variáveis viram os dados de cada pessoa.</p>
+                    </div>
+                    <div class="contrato" id="contrato">
+                        <div class="contrato__folha">
+                            <img src="assets/cenas/contrato.webp" width="1271" height="950" loading="lazy" decoding="async" alt="Contrato de demonstração em que os dados da pessoa são variáveis, como funcionario.nome em maiúsculas">
+                            <p class="visually-hidden">No lugar da variável funcionario.nome entra <b data-nome>Você</b>; CPF, carteira de trabalho e endereço ficam cobertos.</p>
+                            <span class="contrato__variaveis" aria-hidden="true">
+                                <span style="--i:1;left:2.52%;top:16.32%;width:23.92%"><i></i><b></b></span>
+                                <span style="--i:2;left:36.74%;top:16.32%;width:28.25%"><i></i><b></b></span>
+                                <span style="--i:3;left:71.52%;top:16.32%;width:25.41%"><i></i><b></b></span>
+                                <span style="--i:4;left:14.63%;top:20.21%;width:34.38%"><i></i><b></b></span>
+                                <span style="--i:5;left:66.17%;top:26%;width:19.28%"><i></i><b>Repositor de mercadorias</b></span>
+                                <span style="--i:6;left:2.52%;top:30%;width:17.94%"><i></i><b>5x2</b></span>
+                                <span style="--i:7;left:25.1%;top:35.68%;width:39.73%"><i></i><b>não possui</b></span>
+                                <span style="--i:8;left:33.28%;top:41.58%;width:24.7%"><i></i><b>R$ 1.850,00</b></span>
+                                <span style="--i:9;left:59.25%;top:41.58%;width:32%"><i></i><b>mil oitocentos e cinquenta reais</b></span>
+                                <span style="--i:10;left:43.67%;top:47.26%;width:35.8%"><i></i><b data-hoje></b></span>
+                                <span style="--i:11;left:2.52%;top:51.26%;width:36.43%"><i></i><b data-hoje="44"></b></span>
+                                <span style="--i:12;left:47.84%;top:51.26%;width:28.48%"><i></i><b>45</b></span>
+                                <span style="--i:13;left:16.37%;top:55.16%;width:34.15%"><i></i><b data-hoje="89"></b></span>
+                            </span>
+                            <span class="tarja contrato__nome" data-parada="4" aria-hidden="true"><b data-nome="maiusculas">VOCÊ</b></span>
+                            <canvas class="contrato__assinatura" data-assinatura role="img" aria-label="Espaço para assinar com o dedo ou o mouse">Espaço para assinar</canvas>
+                        </div>
+                        <form class="contrato__pe" data-assinar method="dialog">
+                            <p class="contrato__dica" data-assinar-texto aria-live="polite">Clique e arraste na linha para assinar.</p>
+                            <p class="acoes">
+                                <input class="assinar__campo" type="text" maxlength="40" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Seu nome" aria-label="Seu nome, para assinar">
+                                <button class="btn btn--sm" type="submit" data-assinar-nome>Usar meu nome escrito</button>
+                                <button class="btn btn--sm" type="button" data-assinar-limpar hidden>Limpar</button>
+                            </p>
+                        </form>
+                    </div>
+                    <p class="cena__nota">Simulação sobre uma tela real, com dados de exemplo. <span>No sistema, o colaborador desenha a assinatura na tela.</span> <span class="so-js">Tente usar <code>&lt;script&gt;</code> como nome: vira só&nbsp;texto.</span></p>
+                    <div class="cena__mais">
+                        <p class="cena__tecnica"><strong>Um parser próprio lê variáveis e condições sem executar código.</strong> O módulo tem 608&nbsp;casos de teste automatizado, e o <span class="inteiro">SHA-256</span> do PDF é conferido na gravação e a cada download.</p>
+                        <p><a class="link" href="modelos-documentos.html">Modelos de documentos</a> <a class="link" href="cadastro-assinatura.html">Cadastro de assinatura</a></p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="cena cena--epi" data-cena="epi" aria-labelledby="cena-epi">
+                <div class="cena__quadro">
+                    <div class="cena__texto">
+                        <h3 id="cena-epi"><span class="cena__projeto">Estoque e EPI<span class="visually-hidden">:</span></span> <span class="frase">Duas pessoas, uma&nbsp;unidade.</span> <span class="frase">Só uma leva.</span></h3>
+                        <p>O saldo não é um número guardado: é a soma das movimentações.</p>
+                    </div>
+                    <p class="visually-hidden">Na simulação, <b data-nome>Você</b> chega primeiro e leva a camisa: o saldo vai de 1 a 0, e a outra pessoa fica sem.</p>
+                    <div class="corrida" aria-hidden="true">
+                        <div class="corrida__raia"><span class="tarja corrida__largada" data-parada="5"><b data-nome>Você</b></span><span class="tarja corrida__chegada" data-parada="6"><b data-nome>Você</b></span></div>
+                        <div class="corrida__raia corrida__raia--outra"><span class="tarja tarja--fechada"><b>Outra pessoa</b></span></div>
+                        <div class="corrida__item">
+                            <p class="corrida__nome"><small>DEMO-104</small> Camisa social</p>
+                            <svg class="camisa" viewBox="0 0 200 190" aria-hidden="true">
+                                <g><path d="M70 15 42 26c-9 4-14 9-16 19L3 163l27 7 18-80v93h104V90l18 80 27-7-23-118c-2-10-7-15-16-19l-28-11"/><path d="M84 5 70 15l18 26 12-13 12 13 18-26-14-10zM84 5l16 23 16-23M100 28v155M5 151l28 7M195 151l-28 7M118 68h22v20l-11 7-11-7z"/></g>
+                                <g class="camisa__cheia"><path d="M70 15 42 26c-9 4-14 9-16 19L3 163l27 7 18-80v93h104V90l18 80 27-7-23-118c-2-10-7-15-16-19l-28-11M70 15 84 5h32l14 10z"/><path d="M84 5 70 15l18 26 12-13 12 13 18-26-14-10zM84 5l16 23 16-23M100 28v155M5 151l28 7M195 151l-28 7M118 68h22v20l-11 7-11-7z"/></g>
+                            </svg>
+                            <p class="corrida__conta">Saldo <span class="corrida__saldo"><b>1</b> <b>0</b></span></p>
+                        </div>
+                    </div>
+                    <p class="cena__nota" data-coberto>Simulação com um item de exemplo</p>
+                    <div class="cena__mais">
+                        <p class="cena__tecnica"><strong>Travas no SQL Server seguram a segunda retirada.</strong> Quando o item é EPI, a&nbsp;entrega vai para a Ficha de&nbsp;EPI.</p>
+                        <p><a class="link" href="estoque-epi.html">Estoque e EPI</a></p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="cena cena--ferias" data-cena="ferias" aria-labelledby="cena-ferias">
+                <div class="cena__quadro">
+                    <div class="cena__texto">
+                        <h3 id="cena-ferias"><span class="cena__projeto">Integração com ERP Senior<span class="visually-hidden">:</span></span> <span class="frase">Se o ERP cai,</span> <span class="frase">o portal não trava&nbsp;junto.</span></h3>
+                        <p>O pedido de férias espera em Efetivação, e o RH conclui quando o&nbsp;ERP, o&nbsp;sistema de gestão da empresa, volta.</p>
+                    </div>
+                    <p class="visually-hidden">Na simulação, <b data-nome>Você</b> espera em Efetivação, e o ERP começa fora do ar.</p>
+                    <ol class="etapas" role="list" data-erp="fora">
+                        <li><span class="etapas__nome">Solicitação</span> <span class="tarja" data-parada="7" aria-hidden="true"><b data-nome>Você</b></span><p class="etapas__frase">Colaborador ou gestor abre o pedido no portal.</p></li>
+                        <li><span class="etapas__nome">Aprovação</span> <span class="tarja" data-parada="8" aria-hidden="true"><b data-nome>Você</b></span><p class="etapas__frase">Gestores decidem, em vários níveis.</p></li>
+                        <li id="efetivacao"><span class="etapas__nome">Efetivação</span> <span class="tarja" data-parada="9" aria-hidden="true"><b data-nome>Você</b></span><p class="etapas__frase">O RH confere e efetiva o que foi aprovado.</p></li>
+                        <li><span class="etapas__nome">ERP <small class="etapas__estado" aria-hidden="true"><span>no ar</span><span>fora do ar</span></small></span><span class="tarja" aria-hidden="true"><b data-nome>Você</b></span><p class="etapas__frase">O dado é gravado por SOAP. Se algo falha, o sistema confere o que chegou.</p><button class="btn btn--sm" type="button" data-erp-botao>Religar o ERP</button></li>
+                    </ol>
+                    <p class="cena__nota" aria-live="polite" data-erp-aviso data-coberto>Simulação de um pedido de férias</p>
+                    <div class="cena__mais">
+                        <p class="cena__tecnica">Uma camada própria trata as falhas com <strong>limites de tempo e circuit breaker</strong>, e um cache atende as consultas repetidas.</p>
+                        <p><a class="link" href="integracao-erp.html">Integração com ERP Senior</a></p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="cena cena--denuncia" data-cena="denuncia" aria-labelledby="cena-denuncia">
+                <div class="cena__quadro">
+                    <div class="cena__texto">
+                        <h3 id="cena-denuncia"><span class="cena__projeto">Canal de denúncias<span class="visually-hidden">:</span></span> <span class="frase">Aqui, seu nome não&nbsp;entra.</span> <span class="frase frase--sim">Você quis, seu&nbsp;nome entra.</span></h3>
+                        <p><span class="frase--nao">Só se você quiser.</span> Quem denuncia acompanha o caso com protocolo e senha.</p>
+                    </div>
+                    <fieldset class="identidade">
+                        <legend class="visually-hidden">Deseja se identificar? Com “Não”, o nome <b data-nome>Você</b> não entra no relato; com “Sim”, entra.</legend>
+                        <img src="assets/cenas/identificacao.webp" width="760" height="208" loading="lazy" decoding="async" alt="Trecho do formulário do canal de denúncias: “Identificação. Deseja se identificar?”">
+                        <div class="identidade__opcoes">
+                            <label><input type="radio" name="identificar" value="nao" autocomplete="off" checked> Não</label>
+                            <label><input type="radio" name="identificar" value="sim" autocomplete="off"> Sim</label>
+                        </div>
+                        <span class="tarja identidade__nome" data-parada="10" aria-hidden="true"><b data-nome>Você</b></span>
+                    </fieldset>
+                    <p class="cena__nota">Simulação sobre uma tela real</p>
+                    <div class="cena__mais">
+                        <p class="cena__tecnica"><strong>Nem o tempo de resposta do portal</strong> revela se um protocolo existe.</p>
+                        <p><a class="link" href="canal-denuncias.html">Canal de denúncias</a></p>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- ============================== O SISTEMA -->
+        <section class="sistema palco" id="sistema" aria-labelledby="sis-titulo">
+            <div class="sistema__topo container">
+                <h2 id="sis-titulo"><span>Uma plataforma, 28&nbsp;projetos</span></h2>
+                <p>As cinco cenas desta página saíram daqui. <span class="so-js">Escolha um perfil ou uma janela e veja o que acende.</span></p>
+            </div>
+            <div class="sistema__perfis container so-js">
+                <div class="filters" role="group" aria-label="Perfil de uso">
+                    <button class="filter" type="button" data-perfil="todos" aria-pressed="true">Todos <small>28</small></button>
+                    <button class="filter" type="button" data-perfil="2" aria-pressed="false">RH <small>22</small></button>
+                    <button class="filter" type="button" data-perfil="0" aria-pressed="false">Colaborador <small>17</small></button>
+                    <button class="filter" type="button" data-perfil="1" aria-pressed="false">Gestão <small>15</small></button>
+                    <button class="filter" type="button" data-perfil="3" aria-pressed="false">Outros perfis <small>11</small></button>
+                </div>
+                <a class="link" href="projects.html">Filtrar por tema ou tecnologia</a>
+            </div>
+            <div class="fachada" data-fachada aria-hidden="true">
+                <picture>
+                    <source media="(max-width: 699px)" srcset="assets/cenas/fachada-celular.webp" width="800" height="875">
+                    <img src="assets/cenas/fachada.webp" width="2100" height="750" loading="lazy" decoding="async" alt="">
+                </picture>
+                <div class="fachada__janelas"></div>
+                <span class="fachada__rotulo tarja so-js"><b></b></span>
+                <a class="fachada__abrir tarja so-js" tabindex="-1"><b></b><span>Abrir <svg><use href="#i-arrow"/></svg></span></a>
+            </div>
+
+            <div class="indice container" data-resumo>
+                <table>
+                    <caption class="visually-hidden">Projetos da plataforma e perfis que usam cada um</caption>
+                    <thead><tr><th scope="col">Projeto</th><th scope="col">Colaborador</th><th scope="col">Gestão</th><th scope="col">RH</th><th scope="col">Outros perfis</th></tr></thead>
+                    <tbody>
+                        <tr data-previa><th scope="row"><img class="indice__capa" style="--capa: capa-recrutamento-selecao" src="assets/capas/recrutamento-selecao-celular.webp" width="720" height="450" loading="lazy" decoding="async" alt=""><a href="recrutamento-selecao.html">Recrutamento e seleção</a> <small><span class="indice__cat">Gestão de pessoas</span> <span class="indice__frase">Portal, WhatsApp e API REST em um processo só. A IA lê o currículo, e uma pessoa confere antes de gravar.</span></small></th><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td>Candidato</td></tr>
+                        <tr data-previa><th scope="row"><img class="indice__capa" style="--capa: capa-integracao-erp" src="assets/capas/integracao-erp-celular.webp" width="720" height="450" loading="lazy" decoding="async" alt=""><a href="integracao-erp.html">Integração com ERP Senior</a> <small><span class="indice__cat">Plataforma e integrações</span> <span class="indice__frase">Leitura e escrita por SOAP. Se a gravação falha no meio, o sistema confere no ERP o que chegou, em vez de reenviar às cegas.</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
+                        <tr data-previa><th scope="row"><img class="indice__capa" style="--capa: capa-canal-denuncias" src="assets/capas/canal-denuncias-celular.webp" width="720" height="450" loading="lazy" decoding="async" alt=""><a href="canal-denuncias.html">Canal de denúncias</a> <small><span class="indice__cat">Atendimento</span> <span class="indice__frase">Relato anônimo com protocolo e senha. Nem o tempo de resposta do portal revela se um protocolo existe, e a auditoria não guarda IP.</span></small></th><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td><td>Denunciante, <abbr title="Saúde, segurança e meio ambiente">SSMA</abbr></td></tr>
+                        <tr data-previa><th scope="row"><img class="indice__capa" style="--capa: capa-estoque-epi" src="assets/capas/estoque-epi-celular.webp" width="720" height="450" loading="lazy" decoding="async" alt=""><a href="estoque-epi.html">Estoque e EPI</a> <small><span class="indice__cat">Saúde e segurança</span> <span class="indice__frase">O saldo é a soma das movimentações, e a mesma unidade não sai duas vezes. Retirada assinada e Ficha de EPI em PDF.</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td><td>Encarregado, <abbr title="Saúde, segurança e meio ambiente">SSMA</abbr></td></tr>
+                        <tr data-previa><th scope="row"><a href="modelos-documentos.html">Modelos de documentos</a> <small><span class="indice__cat">Assinatura eletrônica</span> <span class="indice__frase">O RH escreve condições no contrato, e um parser próprio as lê sem executar código. 608&nbsp;casos de teste automatizado.</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
+                        <tr data-previa><th scope="row"><a href="seguranca-aplicacao.html">Segurança de aplicação</a> <small><span class="indice__cat">Plataforma e integrações</span> <span class="indice__frase">Proteção em poucos pontos por onde tudo passa, sem corrigir centenas de telas uma a uma. MFA e upload seguro.</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td>Demais áreas</td></tr>
+                        <tr data-previa><th scope="row"><a href="modernizacao-php.html">Modernização do PHP 5.6 ao 8.5</a> <small><span class="indice__cat">Plataforma e integrações</span> <span class="indice__frase">Migração por etapas, sem interromper a operação dos clientes. Docker, CI/CD e portal instalável no celular.</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td>Demais áreas</td></tr>
+                        <tr data-previa><th scope="row"><a href="arquitetura-multicliente.html">Arquitetura multi-tenant</a> <small><span class="indice__cat">Plataforma e integrações</span> <span class="indice__frase">Uma aplicação, um banco por cliente e cerca de 240 permissões. Perfil sem configuração não dá acesso a nada.</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td>Demais áreas</td></tr>
+                        <tr data-previa><th scope="row"><a href="documentos-folha.html">Documentos da folha</a> <small><span class="indice__cat">Assinatura eletrônica</span> <span class="indice__frase">Um leitor de PDF próprio acha o CPF em cada página e separa a folha por pessoa. A exportação em ZIP retoma de onde parou.</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
+                        <tr data-previa><th scope="row"><a href="psicosocial.html">Psicossocial</a> <small><span class="indice__cat">Saúde e segurança</span> <span class="indice__frase">Questionário anônimo sobre estresse, sobrecarga e assédio. Um setor com poucas pessoas não aparece como ponto crítico.</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><abbr title="Saúde, segurança e meio ambiente">SSMA</abbr></td></tr>
+                        <tr data-previa><th scope="row"><a href="central-atendimentos.html">Central de atendimentos</a> <small><span class="indice__cat">Atendimento</span> <span class="indice__frase">A lista e os gráficos usam os mesmos filtros, para os números baterem. Chat em cada chamado.</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td>Atendimento</td></tr>
+                        <tr data-previa><th scope="row"><a href="gestao-atestados.html">Gestão de atestados</a> <small><span class="indice__cat">Saúde e segurança</span> <span class="indice__frase">A conversa e a decisão, com justificativa, ficam no próprio atestado. O CID, código da doença, é tratado como dado sensível.</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><abbr title="Saúde, segurança e meio ambiente">SSMA</abbr></td></tr>
+                        <tr data-previa><th scope="row"><a href="controle-quadro.html">Controle de quadro</a> <small><span class="indice__cat">Gestão de pessoas</span> <span class="indice__frase">Compara o quadro de pessoal planejado com o realizado. O saldo e a tendência do mês viram um status, como déficit persistente.</span></small></th><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
+                        <tr data-previa><th scope="row"><a href="escala-folgas.html">Escala de folgas</a> <small><span class="indice__cat">Jornada e ponto</span> <span class="indice__frase">O gestor edita a escala direto na célula, só a dos seus subordinados, e os totais mudam na hora.</span></small></th><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
+                        <tr data-previa><th scope="row"><a href="tela-inicial-rh.html">Tela inicial do RH</a> <small><span class="indice__cat">Dashboards</span> <span class="indice__frase">A mesma tela mostra os indicadores e busca colaboradores por 8 critérios. Card sem dados não aparece.</span></small></th><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
+                        <tr data-previa><th scope="row"><a href="gestao-projetos.html">Gestão de projetos</a> <small><span class="indice__cat">Dashboards</span> <span class="indice__frase">Painel em três níveis: projeto, fluxo e fase. Os números batem entre eles, e o detalhe só carrega no clique.</span></small></th><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td>Operação</td></tr>
+                        <tr data-previa><th scope="row"><a href="indicacao-vagas.html">Indicação para vagas</a> <small><span class="indice__cat">Gestão de pessoas</span> <span class="indice__frase">Quem indica acompanha o status que o RH atualiza, e toda indicação chega com currículo.</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
+                        <tr data-previa><th scope="row"><a href="anotacoes-colaborador.html">Anotações do colaborador</a> <small><span class="indice__cat">Gestão de pessoas</span> <span class="indice__frase">Ocorrências, feedbacks, elogios e advertências ficam no histórico do colaborador. O formulário confere campos obrigatórios e anexos.</span></small></th><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
+                        <tr data-previa><th scope="row"><a href="documentos-assinados.html">Documentos assinados</a> <small><span class="indice__cat">Assinatura eletrônica</span> <span class="indice__frase">Em uma tela só, o RH vê quem assinou e quem ainda não assinou folha, ponto, férias e pesquisas.</span></small></th><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
+                        <tr data-previa><th scope="row"><a href="avaliacao-atendimento.html">Avaliação de atendimento</a> <small><span class="indice__cat">Atendimento</span> <span class="indice__frase">Com avaliação pendente, uma janela pede a nota antes de continuar. A gestão vê notas, comentários e se o problema foi resolvido.</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
+                        <tr data-previa><th scope="row"><a href="assinatura-documentos.html">Assinatura de documentos</a> <small><span class="indice__cat">Assinatura eletrônica</span> <span class="indice__frase">Dado o aceite, o holerite sai na hora em PDF, com data, hash e QR code. Localização, só com consentimento.</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td></tr>
+                        <tr data-previa><th scope="row"><a href="banco-horas.html">Banco de horas</a> <small><span class="indice__cat">Jornada e ponto</span> <span class="indice__frase">Escolhida a empresa, o relatório do último período já aparece, só com o que o perfil pode ver.</span></small></th><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
+                        <tr data-previa><th scope="row"><a href="batidas-ponto.html">Batidas de ponto</a> <small><span class="indice__cat">Jornada e ponto</span> <span class="indice__frase">A busca traz as batidas de uma pessoa ou de um grupo, e o comprovante de registro de ponto sai pronto para imprimir.</span></small></th><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
+                        <tr data-previa><th scope="row"><a href="cadastro-assinatura.html">Cadastro de assinatura</a> <small><span class="indice__cat">Assinatura eletrônica</span> <span class="indice__frase">A pessoa desenha a assinatura na tela, e o servidor confere se o arquivo é mesmo PNG antes de gravar.</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td></tr>
+                        <tr data-previa><th scope="row"><a href="documentos-assinar.html">Documentos a assinar</a> <small><span class="indice__cat">Assinatura eletrônica</span> <span class="indice__frase">O colaborador vê folha, ponto e férias em uma lista só, com um status que diz o que falta assinar.</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td></tr>
+                        <tr data-previa><th scope="row"><a href="tela-inicial-colab.html">Tela inicial do colaborador</a> <small><span class="indice__cat">Comunicação e UX</span> <span class="indice__frase">Notícias, atalhos e resumos ganharam espaços separados, e os módulos saíram das abas para uma lista própria.</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td></tr>
+                        <tr data-previa><th scope="row"><a href="modulo-social.html">Módulo social</a> <small><span class="indice__cat">Comunicação e UX</span> <span class="indice__frase">Mural com imagens e vídeos. Quem publica escolhe as empresas, e cada pessoa só recebe o que é da empresa dela.</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td>Comunicação</td></tr>
+                        <tr data-previa><th scope="row"><a href="batidas-atrasadas.html">Batidas atrasadas</a> <small><span class="indice__cat">Jornada e ponto</span> <span class="indice__frase">Triagem de colaboradores sem registro de ponto, em faixas de 3, 5 e 7 dias.</span></small></th><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
+                    </tbody>
+                </table>
+                <div class="indice__previa" aria-hidden="true"><img src="assets/capas/recrutamento-selecao.webp" width="1120" height="700" loading="lazy" decoding="async" alt="" data-previa-img></div>
+            </div>
+            <p class="sistema__todos container"><a class="btn btn--lg" href="projects.html">Ver todos os 28 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="link" href="projects.html#cat=plataforma">Só plataforma e integrações</a></p>
+        </section>
+
+        <!-- ============================== VIRADA: do palco para o papel -->
+        <section class="virada" data-cena="virada" aria-labelledby="virada-titulo">
+            <div class="virada__quadro">
+                <div class="virada__noite palco" aria-hidden="true" data-frase="A única pessoa sem tarja aqui sou&nbsp;eu."><img src="assets/img/retrato/escuro.webp" width="1100" height="1115" loading="lazy" decoding="async" alt=""></div>
+                <div class="virada__dia">
+                    <img src="assets/img/retrato/cor.webp" srcset="assets/img/retrato/cor-640.webp 640w, assets/img/retrato/cor.webp 1200w" sizes="(min-width: 700px) 64vw, 118vw" width="1200" height="1216" loading="lazy" decoding="async" alt="Daniel Torres com o rosto iluminado, de camisa preta e braços cruzados">
+                    <h2 id="virada-titulo">A única pessoa sem tarja aqui sou&nbsp;eu.</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================== SOBRE -->
+        <section class="sobre container" id="sobre" aria-labelledby="sobre-titulo">
+            <h2 id="sobre-titulo"><span>Comecei no RH, <br>hoje desenvolvo para&nbsp;ele.</span></h2>
+            <div class="sobre__texto">
+                <p>Em 2017 estagiei no RH do Detran DF. Conheço as rotinas que o <span class="inteiro">SaaS de RH</span> atende: férias, holerite, ponto, atestados, EPI, PLR, desligamento e <span class="inteiro">NR-01</span>. Levanto as regras com as áreas de negócio, escrevo o <span class="inteiro">back-end</span>, a interface e as procedures no banco, e respondo pela evolução do produto, do requisito à publicação.</p>
+                <p>Desenvolvo com apoio de agentes de IA (Claude Code). Reviso e valido cada entrega antes da publicação.</p>
+            </div>
+            <dl class="registro">
+                <div><dt>Foco</dt><dd><span class="valor"><span class="inteiro">Back-end</span></span> <small>integrações com ERP, APIs REST, regras de negócio em SQL e segurança de aplicação</small></dd></div>
+                <div><dt>Em tecnologia</dt><dd><span class="valor">desde 2021</span></dd></div>
+                <div><dt>Idiomas</dt><dd><span class="valor">Português nativo, inglês básico</span></dd></div>
+                <div><dt>Formação</dt><dd><span class="valor">Sistemas de Informação, Grupo Projeção</span> <small>bacharelado, fev 2019 a jun 2023</small></dd></div>
+                <div><dt>Design</dt><dd><span class="valor">SAGA, 280 horas</span> <small>vetor, ilustração, tratamento de imagem e 3D, concluído em dez 2017</small></dd></div>
+            </dl>
         </section>
 
         <!-- ============================== EXPERIÊNCIA -->
-        <section class="section container" id="experiencia" aria-labelledby="exp-titulo">
-            <div class="section-head">
-                <span class="eyebrow">02 — Experiência</span>
-                <h2 id="exp-titulo">Trajetória</h2>
-                <p>Do suporte ao desenvolvimento <span class="inteiro">full-stack</span>, sempre perto de sistemas corporativos em produção.</p>
+        <section class="experiencia container" id="experiencia" aria-labelledby="exp-titulo">
+            <div class="cabeca">
+                <h2 id="exp-titulo"><span>Trajetória</span></h2>
             </div>
-
-            <ol class="timeline" role="list">
-                <li class="job reveal">
-                    <p class="job__period">nov 2023 — atual<small data-duration-from="2023-11">3 anos</small></p>
-                    <div class="job__body">
-                        <div class="job__head">
-                            <h3>Desenvolvedor <span class="inteiro">full-stack</span></h3>
-                            <p class="job__company">HCM Soluções em Tecnologia e Inovação</p>
-                        </div>
-                        <ul class="list">
-                            <li>Principal desenvolvedor e mantenedor de um <strong>SaaS de RH multi-tenant em produção</strong>, com isolamento de dados e regras por cliente, empresa e filial.</li>
-                            <li>Integração SOAP com o ERP Senior: leitura de ponto, holerites e hierarquia; gravação de ponto, admissão, férias, salário e cargo.</li>
-                            <li>Recrutamento e seleção com portal de vagas, leitura de currículos com Google Gemini, WhatsApp e API REST, para uma operação que recebe <strong>mais de 200 candidaturas por dia</strong>.</li>
-                            <li>Motor de modelos de documentos com assinatura eletrônica e <strong>608 casos de teste automatizado</strong>, concluído e em uso.</li>
-                            <li>Canal de denúncias com anonimato, LMS, estoque e entrega de EPI e documentos da folha com assinatura.</li>
-                            <li>Segurança: MFA, reCAPTCHA, limite de tentativas de login, permissões por perfil e auditoria.</li>
-                            <li>Modernização do PHP 5.6 ao 8.5, com Docker, CI/CD em Azure Pipelines e portal instalável (PWA) com notificações.</li>
-                            <li>Levantamento de requisitos direto com as áreas de negócio, para traduzir regras de RH e Departamento Pessoal em software.</li>
-                        </ul>
-                        <div class="chips">
-                            <span class="chip chip--accent">PHP</span><span class="chip chip--accent">CodeIgniter</span><span class="chip chip--accent">SQL Server</span><span class="chip">JavaScript</span><span class="chip">jQuery</span><span class="chip">Bootstrap</span><span class="chip">APIs REST</span><span class="chip">SOAP</span><span class="chip">Docker</span><span class="chip">Azure DevOps</span>
-                        </div>
+            <ol role="list">
+                <li class="job">
+                    <p class="job__periodo">nov 2023 – atual <small data-duration-from="2023-11">mais de 3 anos</small></p>
+                    <div class="job__cargo">
+                        <h3>Desenvolvedor <span class="inteiro">full-stack</span></h3>
+                        <p>HCM Soluções em Tecnologia e Inovação</p>
+                        <dl class="marcas">
+                            <div class="marca marca--acesa"><dt>casos de teste automatizado no motor de documentos</dt><dd><span>608</span></dd></div>
+                            <div class="marca"><dt>colaboradores por lote de emissão</dt><dd><small>até</small> 500</dd></div>
+                            <div class="marca"><dt>candidaturas por dia na operação atendida</dt><dd>200+</dd></div>
+                        </dl>
                     </div>
+                    <ul class="list" role="list">
+                        <li>Principal desenvolvedor e mantenedor de um <a class="link" href="arquitetura-multicliente.html">SaaS de RH multi-tenant em produção</a>, com isolamento de dados e regras por cliente, empresa e filial.</li>
+                        <li><a class="link" href="integracao-erp.html">Integração SOAP com o ERP Senior</a>: leitura de ponto, holerites e hierarquia; gravação de ponto, admissão, férias, salário e cargo.</li>
+                        <li><a class="link" href="modernizacao-php.html">Modernização do PHP 5.6 ao 8.5</a> sem interromper a operação dos clientes, com Docker, CI/CD em Azure Pipelines e portal instalável (PWA) com notificações.</li>
+                        <li><a class="link" href="seguranca-aplicacao.html">Segurança</a>: MFA, reCAPTCHA, limite de tentativas de login, permissões por perfil e auditoria.</li>
+                        <li>Módulos de <a class="link" href="recrutamento-selecao.html">recrutamento com IA, WhatsApp e API REST</a>, <a class="link" href="modelos-documentos.html">modelos de documentos</a>, <a class="link" href="canal-denuncias.html">canal de denúncias</a>, <a class="link" href="estoque-epi.html">estoque com entrega de EPI</a>, LMS e <a class="link" href="documentos-folha.html">documentos da folha</a>.</li>
+                    </ul>
                 </li>
-
-                <li class="job reveal">
-                    <p class="job__period">dez 2021 — mai 2023<small data-duration-from="2021-12" data-duration-to="2023-05">1 ano e 6 meses</small></p>
-                    <div class="job__body">
-                        <div class="job__head">
-                            <h3>Desenvolvedor de software · estágio</h3>
-                            <p class="job__company">Dataprev — Empresa de Tecnologia e Informações da Previdência</p>
-                        </div>
-                        <ul class="list">
-                            <li>Automatizei processos internos com Python, Selenium e Pandas, <strong>reduzindo em até 40% o tempo de execução</strong>.</li>
-                            <li>Implementei funcionalidades em sistemas internos, com foco em usabilidade e eficiência dos processos.</li>
-                            <li>Desenvolvi e mantive aplicações web e sistemas legados em PHP, JavaScript, HTML e CSS, em equipe com metodologias ágeis.</li>
-                        </ul>
-                        <div class="chips">
-                            <span class="chip chip--accent">PHP</span><span class="chip chip--accent">Python</span><span class="chip">Selenium</span><span class="chip">Pandas</span><span class="chip">Git</span>
-                        </div>
+                <li class="job">
+                    <p class="job__periodo">dez 2021 – mai 2023 <small data-duration-from="2021-12" data-duration-to="2023-05">1 ano e 6 meses</small></p>
+                    <div class="job__cargo">
+                        <h3>Desenvolvedor de software, estágio</h3>
+                        <p>Dataprev, Empresa de Tecnologia e Informações da Previdência</p>
                     </div>
+                    <ul class="list" role="list">
+                        <li>Automatizei processos internos com Python, Selenium e Pandas, com <strong>até 40% menos tempo de execução</strong>.</li>
+                        <li>Desenvolvi e mantive aplicações web e sistemas legados em PHP, JavaScript, HTML e CSS, em equipe com metodologias ágeis.</li>
+                    </ul>
                 </li>
-
-                <li class="job reveal">
-                    <p class="job__period">jan 2021 — nov 2021<small data-duration-from="2021-01" data-duration-to="2021-11">11 meses</small></p>
-                    <div class="job__body">
-                        <div class="job__head">
-                            <h3>Suporte técnico · estágio</h3>
-                            <p class="job__company">SAT — Sistemas de Automação Comercial</p>
-                        </div>
-                        <ul class="list">
-                            <li>Resolvi <strong>95% dos chamados técnicos em até 24 horas</strong>.</li>
-                            <li>Diagnostiquei incidentes em sistemas corporativos usando SQL e ServiceNow.</li>
-                            <li>Instalei e configurei software e treinei usuários.</li>
-                        </ul>
-                        <div class="chips">
-                            <span class="chip">SQL</span><span class="chip">ServiceNow</span>
-                        </div>
+                <li class="job">
+                    <p class="job__periodo">jan 2021 – nov 2021 <small data-duration-from="2021-01" data-duration-to="2021-11">11 meses</small></p>
+                    <div class="job__cargo">
+                        <h3>Suporte técnico, estágio</h3>
+                        <p>SAT, Sistemas de Automação Comercial</p>
                     </div>
+                    <ul class="list" role="list">
+                        <li>Resolvi <strong>95% dos chamados técnicos em até 24 horas</strong>.</li>
+                        <li>Diagnostiquei incidentes com SQL e ServiceNow, instalei e configurei software e treinei usuários.</li>
+                    </ul>
                 </li>
-
-                <li class="job reveal">
-                    <p class="job__period">2017 — 2020<small>antes do suporte</small></p>
-                    <div class="job__body">
-                        <div class="job__head">
-                            <h3>Experiências anteriores</h3>
-                        </div>
-                        <ul class="list">
-                            <li><strong>Auxiliar de produção na Micromed Health</strong> (jan 2019 — out 2020): programação de placas, montagem e testes de equipamentos médicos.</li>
-                            <li><strong>Assistente de RH no Detran DF, estágio</strong> (jan&nbsp;—&nbsp;dez&nbsp;2017): atendimento ao público, documentos e apoio às rotinas de RH.</li>
-                        </ul>
+                <li class="job">
+                    <p class="job__periodo">2017 – 2020 <small>antes do suporte</small></p>
+                    <div class="job__cargo">
+                        <h3>Experiências anteriores</h3>
                     </div>
+                    <ul class="list" role="list">
+                        <li><strong>Auxiliar de produção na Micromed Health</strong> (jan 2019 – out 2020): programação de placas, montagem e testes de equipamentos médicos.</li>
+                        <li><strong>Assistente de RH no Detran DF, estágio</strong> (jan&nbsp;–&nbsp;dez&nbsp;2017): atendimento ao público, recebimento e arquivamento de documentos e apoio às rotinas de RH.</li>
+                    </ul>
                 </li>
             </ol>
         </section>
 
         <!-- ============================== STACK -->
-        <section class="section container" id="stack" aria-labelledby="stack-titulo">
-            <div class="section-head">
-                <span class="eyebrow">03 — Stack</span>
-                <h2 id="stack-titulo">Ferramentas que uso em produção</h2>
-                <p>O número mostra em quantos cases a tecnologia aparece: clique para ver quais. O nome da empresa indica onde usei o que está fora deles.</p>
+        <section class="pilha container" id="stack" aria-labelledby="stack-titulo">
+            <div class="cabeca">
+                <h2 id="stack-titulo"><span>Ferramentas com que já&nbsp;trabalhei</span></h2>
+                <p>Os nomes sublinhados levam aos cases que os citam.</p>
             </div>
-
-            <div class="stack-grid">
-                <article class="stack-card reveal">
+            <p class="pilha__base"><small>A plataforma em que trabalho desde nov&nbsp;2023 roda em</small> <a href="projects.html#busca=PHP">PHP</a>, <a href="projects.html#busca=CodeIgniter">CodeIgniter</a> e&nbsp;<a class="inteiro" href="projects.html#busca=SQL%20Server">SQL Server</a> <small>PHP também na Dataprev, de dez&nbsp;2021 a mai&nbsp;2023</small></p>
+            <div class="pilha__areas">
+                <div>
                     <h3>Back-end</h3>
-                    <p>Regras de negócio, acesso por perfil e integrações, em MVC e em camadas (Service e Repository).</p>
-                    <div class="chips"><a class="chip chip--accent" href="projects.html#busca=PHP">PHP <small>27<span class="visually-hidden"> cases</span></small></a><a class="chip" href="projects.html#busca=MVC">MVC <small>17<span class="visually-hidden"> cases</span></small></a><a class="chip" href="projects.html#busca=CodeIgniter">CodeIgniter <small>3<span class="visually-hidden"> cases</span></small></a><a class="chip" href="projects.html#busca=SOAP">SOAP <small>3<span class="visually-hidden"> cases</span></small></a><a class="chip" href="projects.html#busca=API%20REST">API REST <small>2<span class="visually-hidden"> cases</span></small></a><a class="chip" href="projects.html#busca=OpenAPI">OpenAPI <small>1<span class="visually-hidden"> case</span></small></a><a class="chip" href="projects.html#busca=MFA">MFA <small>1<span class="visually-hidden"> case</span></small></a></div>
-                </article>
-                <article class="stack-card reveal" style="--i:1">
-                    <h3>Front-end</h3>
-                    <p>Dashboards, filtros dinâmicos, modais e fluxos pensados para quem opera o sistema o dia todo.</p>
-                    <div class="chips"><a class="chip chip--accent" href="projects.html#busca=JavaScript">JavaScript <small>24<span class="visually-hidden"> cases</span></small></a><a class="chip" href="projects.html#busca=HTML%2FCSS">HTML/CSS <small>17<span class="visually-hidden"> cases</span></small></a><a class="chip" href="projects.html#busca=jQuery">jQuery <small>18<span class="visually-hidden"> cases</span></small></a><a class="chip" href="projects.html#busca=AJAX">AJAX <small>10<span class="visually-hidden"> cases</span></small></a><a class="chip" href="projects.html#busca=Bootstrap">Bootstrap <small>8<span class="visually-hidden"> cases</span></small></a><a class="chip" href="projects.html#busca=DataTables">DataTables <small>6<span class="visually-hidden"> cases</span></small></a><a class="chip" href="projects.html#busca=Chart.js">Chart.js <small>5<span class="visually-hidden"> cases</span></small></a><a class="chip" href="projects.html#busca=Google%20Charts">Google Charts <small>1<span class="visually-hidden"> case</span></small></a><a class="chip" href="projects.html#busca=PWA">PWA <small>1<span class="visually-hidden"> case</span></small></a></div>
-                </article>
-                <article class="stack-card reveal" style="--i:2">
-                    <h3>Dados</h3>
-                    <p>Modelagem relacional, stored procedures e controle de concorrência em SQL Server.</p>
-                    <div class="chips"><a class="chip chip--accent" href="projects.html#busca=SQL%20Server">SQL Server <small>9<span class="visually-hidden"> cases</span></small></a><a class="chip" href="projects.html#busca=SQL">SQL <small>18<span class="visually-hidden"> cases</span></small></a><span class="chip">T-SQL <small>HCM</small></span><span class="chip">Power BI <small>HCM</small></span></div>
-                </article>
-                <article class="stack-card reveal">
+                    <div class="chips"><a class="chip" href="projects.html#busca=MVC">MVC <small>em 17 cases</small></a> <a class="chip" href="projects.html#busca=SOAP">SOAP <small>em 3 cases</small></a> <a class="chip" href="projects.html#busca=API%20REST">API REST <small>em 2 cases</small></a> <a class="chip" href="recrutamento-selecao.html">OpenAPI <small>em Recrutamento e seleção</small></a> <a class="chip" href="seguranca-aplicacao.html">MFA <small>em Segurança de aplicação</small></a> <span class="chip">T-SQL <small>na HCM Soluções</small></span></div>
+                </div>
+                <div>
                     <h3>Integrações e IA</h3>
-                    <p>Serviços externos com fila, limite de tempo e circuit breaker, e IA com confirmação humana.</p>
-                    <div class="chips"><a class="chip chip--accent" href="projects.html#busca=Google%20Gemini">Google Gemini <small>1<span class="visually-hidden"> case</span></small></a><a class="chip" href="projects.html#busca=WhatsApp">WhatsApp <small>1<span class="visually-hidden"> case</span></small></a><a class="chip" href="projects.html#busca=Claude%20Code">Claude Code <small>1<span class="visually-hidden"> case</span></small></a><a class="chip" href="projects.html#busca=ERP%20Senior">ERP Senior <small>1<span class="visually-hidden"> case</span></small></a><span class="chip">Resend/SMTP <small>HCM</small></span></div>
-                </article>
-                <article class="stack-card reveal" style="--i:1">
+                    <div class="chips"><a class="chip" href="integracao-erp.html">ERP Senior <small>em Integração com ERP</small></a> <a class="chip" href="recrutamento-selecao.html">Google Gemini <small>em Recrutamento e seleção</small></a> <a class="chip" href="recrutamento-selecao.html">WhatsApp <small>em Recrutamento e seleção</small></a> <span class="chip">Power BI <small>na HCM Soluções</small></span> <span class="chip">Resend/SMTP <small>na HCM Soluções</small></span></div>
+                </div>
+                <div>
                     <h3>DevOps e qualidade</h3>
-                    <p>Ambiente em contêineres, revisão de código, testes e publicação contínua.</p>
-                    <div class="chips"><a class="chip chip--accent" href="projects.html#busca=Docker">Docker <small>1<span class="visually-hidden"> case</span></small></a><a class="chip" href="projects.html#busca=CI%2FCD">CI/CD <small>1<span class="visually-hidden"> case</span></small></a><a class="chip" href="projects.html#busca=Azure%20DevOps">Azure DevOps <small>1<span class="visually-hidden"> case</span></small></a><a class="chip" href="projects.html#busca=Testes%20automatizados">Testes automatizados <small>2<span class="visually-hidden"> cases</span></small></a><span class="chip">Git <small>HCM e Dataprev</small></span><span class="chip">GitHub <small>Dataprev</small></span></div>
-                </article>
-                <article class="stack-card reveal" style="--i:2">
+                    <div class="chips"><a class="chip" href="projects.html#busca=Testes%20automatizados">Testes automatizados <small>em 2 cases</small></a> <a class="chip" href="modernizacao-php.html">Docker <small>em Modernização do PHP</small></a> <a class="chip" href="modernizacao-php.html">CI/CD <small>em Modernização do PHP</small></a> <a class="chip" href="modernizacao-php.html">Azure DevOps <small>em Modernização do PHP</small></a> <a class="chip" href="modernizacao-php.html">Claude Code <small>em Modernização do PHP</small></a> <span class="chip">Git <small>na HCM Soluções e na Dataprev</small></span> <span class="chip">GitHub <small>na Dataprev</small></span></div>
+                </div>
+                <div>
                     <h3>Documentos e automação</h3>
-                    <p>PDFs gerados e separados em lote, com assinatura eletrônica, e scripts que eliminam tarefas repetitivas.</p>
-                    <div class="chips"><a class="chip chip--accent" href="projects.html#busca=Dompdf">Dompdf <small>2<span class="visually-hidden"> cases</span></small></a><a class="chip" href="projects.html#busca=FPDI">FPDI <small>2<span class="visually-hidden"> cases</span></small></a><a class="chip" href="projects.html#busca=Ghostscript">Ghostscript <small>1<span class="visually-hidden"> case</span></small></a><span class="chip">Python <small>Dataprev</small></span><span class="chip">Selenium <small>Dataprev</small></span><span class="chip">Pandas <small>Dataprev</small></span></div>
-                </article>
-            </div>
-        </section>
-
-        <!-- ============================== PROJETOS -->
-        <section class="section container" id="projetos" aria-labelledby="proj-titulo">
-            <div class="section-head section-head--row">
-                <div class="stack" style="--stack:1.1rem">
-                    <span class="eyebrow">04 — Projetos</span>
-                    <h2 id="proj-titulo">Projetos <em class="serif">reais</em> de um SaaS de RH</h2>
-                    <p>Recrutamento com IA, integração com ERP, canal de denúncias, ponto, assinatura eletrônica e a base que sustenta tudo, em um produto usado todos os dias.</p>
+                    <div class="chips"><a class="chip" href="projects.html#busca=Dompdf">Dompdf <small>em 2 cases</small></a> <a class="chip" href="projects.html#busca=FPDI">FPDI <small>em 2 cases</small></a> <a class="chip" href="documentos-folha.html">Ghostscript <small>em Documentos da folha</small></a> <span class="chip">Python <small>na Dataprev</small></span> <span class="chip">Selenium <small>na Dataprev</small></span> <span class="chip">Pandas <small>na Dataprev</small></span></div>
                 </div>
-                <a class="link-arrow" href="projects.html">Ver todos os 28 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-
-            <div class="projects-featured">
-                <article class="project-card is-feature plate-hover reveal">
-                    <div class="project-card__media">
-                        <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / recrutamento</span></div>
-                            <img src="assets/projetos/recrutamento-selecao/01-960.webp" srcset="assets/projetos/recrutamento-selecao/01-960.webp 960w, assets/projetos/recrutamento-selecao/01.webp 1900w" sizes="(min-width: 1024px) 640px, (min-width: 720px) 60vw, 100vw" width="960" height="492" loading="lazy" decoding="async" alt="Kanban do processo seletivo com indicadores de conversão, abandono por etapa e tempo até a contratação (dados ocultados)" style="view-transition-name: capa-recrutamento-selecao">
-                        </div>
-                    </div>
-                    <div class="project-card__body">
-                        <span class="project-card__cat">Gestão de pessoas</span>
-                        <h3><a href="recrutamento-selecao.html">Recrutamento e seleção</a></h3>
-                        <p>Do pedido da vaga à admissão: portal público, Kanban, leitura de currículos com IA, WhatsApp e API REST.</p>
-                        <div class="project-card__foot">
-                            <div class="chips"><span class="chip">Google Gemini</span><span class="chip">API REST</span><span class="chip">WhatsApp</span></div>
-                            <span class="project-card__go" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card plate-hover reveal" style="--i:1">
-                    <div class="project-card__media">
-                        <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>admin / parametros</span></div>
-                            <img src="assets/projetos/integracao-erp/01-960.webp" srcset="assets/projetos/integracao-erp/01-960.webp 960w, assets/projetos/integracao-erp/01.webp 1900w" sizes="(min-width: 1024px) 560px, (min-width: 720px) 50vw, 100vw" width="960" height="579" loading="lazy" decoding="async" alt="Tela de parâmetros por empresa, com opções para ligar e desligar comportamentos do portal (dados ocultados)" style="view-transition-name: capa-integracao-erp">
-                        </div>
-                    </div>
-                    <div class="project-card__body">
-                        <span class="project-card__cat">Plataforma e integrações</span>
-                        <h3><a href="integracao-erp.html">Integração com ERP Senior</a></h3>
-                        <p>Leitura e escrita por SOAP, com aprovação em níveis, circuit breaker e conferência no ERP.</p>
-                        <div class="project-card__foot">
-                            <div class="chips"><span class="chip">SOAP</span><span class="chip">SQL Server</span></div>
-                            <span class="project-card__go" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card plate-hover reveal" style="--i:2">
-                    <div class="project-card__media">
-                        <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>portal / denuncias</span></div>
-                            <img src="assets/projetos/canal-denuncias/01-960.webp" srcset="assets/projetos/canal-denuncias/01-960.webp 960w, assets/projetos/canal-denuncias/01.webp 1900w" sizes="(min-width: 1024px) 560px, (min-width: 720px) 50vw, 100vw" width="960" height="461" loading="lazy" decoding="async" alt="Portal público do canal de denúncias, com as opções de registrar ou consultar uma denúncia" style="view-transition-name: capa-canal-denuncias">
-                        </div>
-                    </div>
-                    <div class="project-card__body">
-                        <span class="project-card__cat">Atendimento</span>
-                        <h3><a href="canal-denuncias.html">Canal de denúncias</a></h3>
-                        <p>Relato anônimo com protocolo e senha, auditoria sem IP e gestão do caso com prazos e plano de ação.</p>
-                        <div class="project-card__foot">
-                            <div class="chips"><span class="chip">PHP 8</span><span class="chip">SQL Server</span></div>
-                            <span class="project-card__go" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card plate-hover reveal" style="--i:1">
-                    <div class="project-card__media">
-                        <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>colaborador / epi</span></div>
-                            <img src="assets/projetos/estoque-epi/05-960.webp" srcset="assets/projetos/estoque-epi/05-960.webp 960w, assets/projetos/estoque-epi/05.webp 1568w" sizes="(min-width: 1024px) 560px, (min-width: 720px) 50vw, 100vw" width="960" height="383" loading="lazy" decoding="async" alt="Portal do colaborador para pedir itens do kit, com justificativa e fotos do desgaste" style="view-transition-name: capa-estoque-epi">
-                        </div>
-                    </div>
-                    <div class="project-card__body">
-                        <span class="project-card__cat">Saúde e segurança</span>
-                        <h3><a href="estoque-epi.html">Estoque e EPI</a></h3>
-                        <p>Saldo por livro-razão, remessas, retirada assinada e Ficha de EPI em PDF, com 58 operações na API.</p>
-                        <div class="project-card__foot">
-                            <div class="chips"><span class="chip">SQL Server</span><span class="chip">NR-6</span></div>
-                            <span class="project-card__go" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card plate-hover reveal" style="--i:2">
-                    <div class="project-card__media">
-                        <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / modelos-de-documentos</span></div>
-                            <img src="assets/projetos/modelos-documentos/01-960.webp" srcset="assets/projetos/modelos-documentos/01-960.webp 960w, assets/projetos/modelos-documentos/01.webp 1900w" sizes="(min-width: 1024px) 560px, (min-width: 720px) 50vw, 100vw" width="960" height="628" loading="lazy" decoding="async" alt="Editor de um contrato com variáveis no texto e painel de variáveis ao lado" style="view-transition-name: capa-modelos-documentos">
-                        </div>
-                    </div>
-                    <div class="project-card__body">
-                        <span class="project-card__cat">Assinatura eletrônica</span>
-                        <h3><a href="modelos-documentos.html">Modelos de documentos</a></h3>
-                        <p>Editor com variáveis e condições, emissão em lote e PDF assinado. 608 casos de teste automatizado.</p>
-                        <div class="project-card__foot">
-                            <div class="chips"><span class="chip">PHP 8</span><span class="chip">Dompdf</span><span class="chip">FPDI</span></div>
-                            <span class="project-card__go" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="indice reveal">
-                <div class="indice__topo">
-                    <h3>Uma plataforma, 28 projetos</h3>
-                    <p>Os cases são partes do mesmo SaaS de RH. O índice mostra quem usa cada uma.</p>
-                </div>
-                <div class="indice__corpo" data-indice>
-                    <table>
-                        <caption class="visually-hidden">Projetos da plataforma e perfis que usam cada um</caption>
-                        <thead><tr><th scope="col">Projeto</th><th scope="col">Colab<span class="indice__resto">orador</span></th><th scope="col">Gestão</th><th scope="col">RH</th><th scope="col">Outros perfis</th></tr></thead>
-                        <tbody>
-                            <tr data-previa="recrutamento-selecao/01" data-rotulo="rh / recrutamento"><th scope="row"><a href="recrutamento-selecao.html">Recrutamento e seleção</a><small>Gestão de pessoas<span class="indice__outra">outros perfis: Candidato</span></small></th><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td>Candidato</td></tr>
-                            <tr data-previa="integracao-erp/01" data-rotulo="admin / parametros"><th scope="row"><a href="integracao-erp.html">Integração com ERP Senior</a><small>Plataforma e integrações</small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
-                            <tr data-previa="canal-denuncias/01" data-rotulo="portal / denuncias"><th scope="row"><a href="canal-denuncias.html">Canal de denúncias</a><small>Atendimento<span class="indice__outra">outros perfis: Denunciante, SSMA</span></small></th><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td><td>Denunciante, SSMA</td></tr>
-                            <tr data-previa="estoque-epi/05" data-rotulo="colaborador / epi"><th scope="row"><a href="estoque-epi.html">Estoque e EPI</a><small>Saúde e segurança<span class="indice__outra">outros perfis: Encarregado, SSMA</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td><td>Encarregado, SSMA</td></tr>
-                            <tr data-previa="modelos-documentos/01" data-rotulo="rh / modelos-de-documentos"><th scope="row"><a href="modelos-documentos.html">Modelos de documentos</a><small>Assinatura eletrônica</small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
-                            <tr data-previa="documentos-folha/04" data-rotulo="rh / documentos / exportar"><th scope="row"><a href="documentos-folha.html">Documentos da folha</a><small>Assinatura eletrônica</small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
-                            <tr data-previa="seguranca-aplicacao/01" data-rotulo="portal / login"><th scope="row"><a href="seguranca-aplicacao.html">Segurança de aplicação</a><small>Plataforma e integrações<span class="indice__outra">outros perfis: Demais áreas</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td>Demais áreas</td></tr>
-                            <tr data-previa="modernizacao-php/03" data-rotulo="portal / celular"><th scope="row"><a href="modernizacao-php.html">Modernização do PHP 5.6 ao 8.5</a><small>Plataforma e integrações<span class="indice__outra">outros perfis: Demais áreas</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td>Demais áreas</td></tr>
-                            <tr data-previa="arquitetura-multicliente/01" data-rotulo="admin / perfis"><th scope="row"><a href="arquitetura-multicliente.html">Arquitetura multi-tenant</a><small>Plataforma e integrações<span class="indice__outra">outros perfis: Demais áreas</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td>Demais áreas</td></tr>
-                            <tr data-previa="psicosocial/05" data-rotulo="rh / psicossocial"><th scope="row"><a href="psicosocial.html">Psicossocial</a><small>Saúde e segurança<span class="indice__outra">outros perfis: SSMA</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td>SSMA</td></tr>
-                            <tr data-previa="central-atendimentos/05" data-rotulo="rh / atendimentos"><th scope="row"><a href="central-atendimentos.html">Central de atendimentos</a><small>Atendimento<span class="indice__outra">outros perfis: Atendimento</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td>Atendimento</td></tr>
-                            <tr data-previa="gestao-atestados/08" data-rotulo="ssma / atestados"><th scope="row"><a href="gestao-atestados.html">Gestão de atestados</a><small>Saúde e segurança<span class="indice__outra">outros perfis: SSMA</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td>SSMA</td></tr>
-                            <tr data-previa="controle-quadro/02" data-rotulo="rh / controle-de-quadro"><th scope="row"><a href="controle-quadro.html">Controle de quadro</a><small>Gestão de pessoas</small></th><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
-                            <tr data-previa="escala-folgas/01" data-rotulo="gestor / escala"><th scope="row"><a href="escala-folgas.html">Escala de folgas</a><small>Jornada e ponto</small></th><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
-                            <tr data-previa="tela-inicial-rh/05" data-rotulo="rh / inicio"><th scope="row"><a href="tela-inicial-rh.html">Tela inicial do RH</a><small>Dashboards</small></th><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
-                            <tr data-previa="gestao-projetos/02" data-rotulo="rh / gestao-de-projetos"><th scope="row"><a href="gestao-projetos.html">Gestão de projetos</a><small>Dashboards<span class="indice__outra">outros perfis: Operação</span></small></th><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td>Operação</td></tr>
-                            <tr data-previa="indicacao-vagas/04" data-rotulo="colaborador / indicacao"><th scope="row"><a href="indicacao-vagas.html">Indicação para vagas</a><small>Gestão de pessoas</small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
-                            <tr data-previa="anotacoes-colaborador/03" data-rotulo="rh / anotacoes"><th scope="row"><a href="anotacoes-colaborador.html">Anotações do colaborador</a><small>Gestão de pessoas</small></th><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
-                            <tr data-previa="documentos-assinados/02" data-rotulo="rh / documentos"><th scope="row"><a href="documentos-assinados.html">Documentos assinados</a><small>Assinatura eletrônica</small></th><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
-                            <tr data-previa="avaliacao-atendimento/01" data-rotulo="colaborador / avaliacao"><th scope="row"><a href="avaliacao-atendimento.html">Avaliação de atendimento</a><small>Atendimento</small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td></tr>
-                            <tr data-previa="assinatura-documentos/03" data-rotulo="colaborador / demonstrativo"><th scope="row"><a href="assinatura-documentos.html">Assinatura de documentos</a><small>Assinatura eletrônica</small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td></tr>
-                            <tr data-previa="banco-horas/02" data-rotulo="rh / banco-de-horas"><th scope="row"><a href="banco-horas.html">Banco de horas</a><small>Jornada e ponto</small></th><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
-                            <tr data-previa="batidas-ponto/01" data-rotulo="rh / batidas"><th scope="row"><a href="batidas-ponto.html">Batidas de ponto</a><small>Jornada e ponto</small></th><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
-                            <tr data-previa="cadastro-assinatura/02" data-rotulo="colaborador / assinatura"><th scope="row"><a href="cadastro-assinatura.html">Cadastro de assinatura</a><small>Assinatura eletrônica</small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td></tr>
-                            <tr data-previa="documentos-assinar/01" data-rotulo="colaborador / documentos"><th scope="row"><a href="documentos-assinar.html">Documentos a assinar</a><small>Assinatura eletrônica</small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td></tr>
-                            <tr data-previa="tela-inicial-colab/02" data-rotulo="colaborador / inicio"><th scope="row"><a href="tela-inicial-colab.html">Tela inicial do colaborador</a><small>Comunicação e UX</small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td><td><span class="visually-hidden">Não</span></td></tr>
-                            <tr data-previa="modulo-social/01" data-rotulo="social / publicar"><th scope="row"><a href="modulo-social.html">Módulo social</a><small>Comunicação e UX<span class="indice__outra">outros perfis: Comunicação</span></small></th><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td>Comunicação</td></tr>
-                            <tr data-previa="batidas-atrasadas/01" data-rotulo="rh / batidas-atrasadas"><th scope="row"><a href="batidas-atrasadas.html">Batidas atrasadas</a><small>Jornada e ponto</small></th><td><span class="visually-hidden">Não</span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="indice__sim"><span class="visually-hidden">Sim</span></span></td><td><span class="visually-hidden">Não</span></td></tr>
-                        </tbody>
-                    </table>
-                    <div class="indice__previa" aria-hidden="true">
-                        <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span data-previa-rotulo>rh / recrutamento</span></div>
-                            <img src="assets/projetos/recrutamento-selecao/01-960.webp" width="960" height="492" loading="lazy" decoding="async" alt="" data-previa-img>
-                        </div>
-                    </div>
+                <div>
+                    <h3>Front-end</h3>
+                    <div class="chips"><a class="chip" href="projects.html#busca=JavaScript">JavaScript <small>em 24 cases</small></a> <a class="chip" href="projects.html#busca=jQuery">jQuery <small>em 18 cases</small></a> <a class="chip" href="projects.html#busca=HTML%2FCSS">HTML/CSS <small>em 17 cases</small></a> <a class="chip" href="projects.html#busca=AJAX">AJAX <small>em 10 cases</small></a> <a class="chip" href="projects.html#busca=Bootstrap">Bootstrap <small>em 8 cases</small></a> <a class="chip" href="projects.html#busca=DataTables">DataTables <small>em 6 cases</small></a> <a class="chip" href="projects.html#busca=Chart.js">Chart.js <small>em 5 cases</small></a> <a class="chip" href="psicosocial.html">Google Charts <small>em Psicossocial</small></a> <a class="chip" href="modernizacao-php.html">PWA <small>em Modernização do PHP</small></a></div>
                 </div>
             </div>
-            <p class="mt-2"><a class="btn" href="projects.html">Explorar os 28 projetos <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
         </section>
 
         <!-- ============================== CONTATO -->
-        <section class="section container" id="contato" aria-labelledby="contato-titulo">
-            <div class="cta reveal">
-                <div class="cta__grid">
-                    <div>
-                        <span class="eyebrow">05 — Contato</span>
-                        <h2 id="contato-titulo" class="mt-1">Vamos <em class="serif">conversar</em>?</h2>
-                        <p class="cta__lead">Fale comigo sobre desenvolvimento <span class="inteiro">full-stack</span> ou <span class="inteiro">back-end</span> PHP, sistemas web, APIs e integrações com ERP.</p>
-                        <div class="hero__actions mt-2">
-                            <a class="btn btn--primary btn--lg" href="mailto:danieltorres2706@hotmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Enviar e-mail</a>
-                            <a class="btn btn--lg" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg>Currículo em PDF</a>
-                        </div>
-                    </div>
-
-                    <div class="contact-list">
-                        <div class="contact-item">
-                            <svg aria-hidden="true"><use href="#i-mail"/></svg>
-                            <span><small>E-mail</small><b><a href="mailto:danieltorres2706@hotmail.com">danieltorres2706<wbr>@hotmail.com</a></b></span>
-                            <button class="icon-button copy" type="button" data-copy="danieltorres2706@hotmail.com" aria-label="Copiar e-mail"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
-                        </div>
-                        <a class="contact-item" href="https://wa.me/5561991848154" target="_blank" rel="noopener">
-                            <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
-                            <span><small>WhatsApp</small><b>(61) 99184-8154</b></span>
-                        </a>
-                        <a class="contact-item" href="https://www.linkedin.com/in/danieltorres-dev" target="_blank" rel="noopener">
-                            <svg aria-hidden="true"><use href="#i-linkedin"/></svg>
-                            <span><small>LinkedIn</small><b>in/danieltorres-dev</b></span>
-                        </a>
-                        <a class="contact-item" href="https://github.com/devdanieltorres" target="_blank" rel="noopener">
-                            <svg aria-hidden="true"><use href="#i-github"/></svg>
-                            <span><small>GitHub</small><b>devdanieltorres</b></span>
-                        </a>
-                        <a class="contact-item" href="assets/daniel-torres.vcf" download="Daniel-Torres.vcf">
-                            <svg aria-hidden="true"><use href="#i-contact"/></svg>
-                            <span><small>Agenda</small><b>Salvar contato (.vcf)</b></span>
-                        </a>
-                    </div>
+        <section class="contato palco" id="contato" aria-labelledby="contato-titulo">
+            <div class="container">
+                <h2 id="contato-titulo"><span>Caiu a ficha? Vamos conversar.</span></h2>
+                <p class="contato__texto">Fale comigo sobre desenvolvimento <span class="inteiro">full-stack</span> ou <span class="inteiro">back-end</span> PHP, APIs REST e integrações com ERP. Posso apresentar qualquer um destes projetos em uma conversa técnica.</p>
+                <p class="acoes">
+                    <a class="btn btn--primary btn--lg" href="https://wa.me/5561991848154" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+                    <a class="btn btn--lg" href="mailto:danieltorres2706@hotmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Enviar e-mail</a>
+                </p>
+                <div class="sua-ficha so-js" data-sua-ficha>
+                    <p class="sua-ficha__topo"><span>Sua ficha</span> <span>Simulação</span></p>
+                    <p class="tarja"><b data-nome>Você</b></p>
+                    <dl>
+                        <div><dt>Vaga</dt><dd data-situacao="vaga">Em entrevista</dd></div>
+                        <div><dt>Contrato</dt><dd><a href="#contrato" data-situacao="contrato">Espera a sua assinatura</a></dd></div>
+                        <div><dt>Camisa</dt><dd>Garantida</dd></div>
+                        <div><dt>Férias</dt><dd><a href="#efetivacao" data-situacao="ferias">Esperam o ERP voltar</a></dd></div>
+                        <div><dt>Denúncia</dt><dd data-situacao="denuncia">Nada consta</dd></div>
+                    </dl>
                 </div>
+                <ul class="contatos" role="list">
+                    <li><span>WhatsApp</span> <a href="https://wa.me/5561991848154" target="_blank" rel="noopener">(61) 99184-8154</a><button class="icon-button" type="button" data-copy="(61) 99184-8154" aria-label="Copiar número" title="Copiar número"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></li>
+                    <li><span>E-mail</span> <a href="mailto:danieltorres2706@hotmail.com" aria-label="danieltorres2706@hotmail.com">danieltorres2706<wbr>@hotmail.com</a><button class="icon-button" type="button" data-copy="danieltorres2706@hotmail.com" aria-label="Copiar e-mail" title="Copiar e-mail"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></li>
+                    <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/danieltorres-dev" target="_blank" rel="noopener">in/danieltorres-dev</a></li>
+                    <li><span>GitHub</span> <a href="https://github.com/devdanieltorres" target="_blank" rel="noopener">devdanieltorres</a></li>
+                    <li><span>Currículo</span> <a href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf">Baixar em PDF</a></li>
+                    <li><span>Agenda</span> <a href="assets/daniel-torres.vcf" download="Daniel-Torres.vcf">Salvar contato (.vcf)</a></li>
+                </ul>
             </div>
         </section>
     </main>
 
     <!-- layout:footer -->
     <footer class="site-footer">
+      <div class="barra" data-barra>
+        <a class="btn" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf">Currículo em PDF</a>
+        <a class="btn btn--primary" href="https://wa.me/5561991848154" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
       <div class="container site-footer__inner">
-        <p>© <span data-year>2026</span> Daniel Torres · Desenvolvedor full-stack em Brasília, DF</p>
+        <p class="site-footer__nome">Daniel Torres <small>Desenvolvedor full-stack em Brasília, DF</small></p>
         <nav aria-label="Rodapé">
           <ul role="list">
             <li><a href="index.html">Início</a></li>
             <li><a href="projects.html">Projetos</a></li>
+            <li><a href="curriculo.html">Currículo</a></li>
             <li><a href="https://github.com/devdanieltorres" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/danieltorres-dev" target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href="mailto:danieltorres2706@hotmail.com">E-mail</a></li>
           </ul>
         </nav>
-        <a class="to-top" href="#conteudo"><svg width="14" height="14" aria-hidden="true"><use href="#i-arrow-up"/></svg>Voltar ao topo</a>
-        <p class="site-footer__note"><span>Feito à mão — HTML, CSS e JS puros, sem build.</span> <span>Tipografia: Instrument Serif, Geist e Geist Mono.</span></p>
+        <p class="site-footer__note"><span>© <span data-year>2026</span></span> <span>HTML, CSS e JS puros, sem framework nem build.</span> <span>Tipografia: Special Gothic.</span></p>
+        <a class="to-top" href="#conteudo"><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-up"/></svg>Voltar ao topo</a>
       </div>
     </footer>
     <!-- /layout:footer -->

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark" data-page="projects">
+<html lang="pt-BR" data-theme="light" data-page="projects">
 <head>
     <meta charset="utf-8">
     <title>Documentos da folha — Case | Daniel Torres</title>
@@ -9,7 +9,7 @@
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Daniel Torres">
     <meta property="og:title" content="Documentos da folha — case de Daniel Torres">
-    <meta property="og:description" content="Ciclo digital dos documentos da folha: separação de PDF por colaborador, assinatura com trilha de evidências e exportação em ZIP retomável.">
+    <meta property="og:description" content="Um leitor de PDF próprio acha o CPF em cada página e separa a folha por pessoa. A exportação em ZIP retoma de onde parou.">
     <meta property="og:url" content="https://devdanieltorres.github.io/documentos-folha.html">
     <meta property="og:image" content="https://devdanieltorres.github.io/assets/img/og/documentos-folha.jpg">
     <meta property="og:image:width" content="1200">
@@ -18,16 +18,16 @@
     <meta name="twitter:card" content="summary_large_image">
     <!-- layout:head -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-FmGTueso0RD8oXcim5Ght7CpHp7/Y0XFT2GzGsWixdM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-    <meta name="theme-color" content="#0f0d0a">
-    <meta name="color-scheme" content="dark light">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6GHUnYQ/IS7u2gEQjhFIfERMiw2rgxNocNvVe7xl10M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta name="color-scheme" content="light dark">
     <meta name="author" content="Daniel Torres">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-    <link rel="preload" href="assets/fontes/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fontes/geist.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fontes/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/main.css">
-    <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}addEventListener('load',function(){if(!d.hasAttribute('data-pronto'))d.classList.remove('js')})})();</script>
+    <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}addEventListener('pagereveal',function(e){var v=e.viewTransition,s,c,r;d.removeAttribute('data-troca');if(!v)return;try{s=sessionStorage.getItem('capa')}catch(x){}document.querySelectorAll('[data-viaja]').forEach(function(a){a.removeAttribute('data-viaja')});c=s&&document.querySelector('[style$="capa-'+s+'"]');r=c&&c.getBoundingClientRect();if(r&&r.bottom>0&&r.top<innerHeight){c.setAttribute('data-viaja','');d.style.setProperty('--chegada','url("'+new URL('assets/capas/'+s+(innerWidth<700?'-celular':'')+'.webp',location)+'")')}d.setAttribute('data-chegou','');d.setAttribute('data-troca','');var f=function(){d.removeAttribute('data-troca')};v.finished.then(f,f)});addEventListener('load',function(){if(!d.hasAttribute('data-pronto'))d.classList.remove('js')})})();</script>
     <script src="assets/js/main.js" defer></script>
     <!-- /layout:head -->
     <script type="application/ld+json">
@@ -49,50 +49,30 @@
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
         <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
-        <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-        <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></symbol>
         <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
         <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 21h14"/></symbol>
         <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
         <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5A8.4 8.4 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/></symbol>
-        <symbol id="i-github" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
-        <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
         <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
         <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
         <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></symbol>
         <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
         <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-        <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
         <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-        <symbol id="i-contact" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
         <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
         <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
-        <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></symbol>
-        <symbol id="i-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
-        <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></symbol>
-        <symbol id="i-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="8" r="3"/><path d="M6 9v6M18 11a6 6 0 0 1-6 6H9"/></symbol>
-        <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M9 12h.01M15 12h.01M9 16h6"/></symbol>
-        <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
-        <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
-        <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-        <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
-        <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
       </defs>
     </svg>
 
     <header class="site-header">
       <div class="container site-header__inner">
-        <a class="brand" href="index.html">
-          <span class="brand__mark" aria-hidden="true">DT</span>
-          <span class="brand__text">Daniel Torres <small>dev full-stack</small></span><span class="visually-hidden">: página inicial</span>
-        </a>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span> <span class="brand__funcao"><span class="so-largo">Desenvolvedor </span><span class="inteiro">full-stack</span> PHP</span><span class="visually-hidden">: página inicial</span></a>
         <nav class="nav" aria-label="Principal">
           <ul role="list">
+            <li><a href="projects.html" data-nav="projects">Projetos</a></li>
             <li><a href="index.html#sobre">Sobre</a></li>
             <li><a href="index.html#experiencia">Experiência</a></li>
             <li><a href="index.html#stack">Stack</a></li>
-            <li><a href="projects.html" data-nav="projects">Projetos</a></li>
-            <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
             <li><a href="index.html#contato">Contato</a></li>
           </ul>
         </nav>
@@ -101,7 +81,7 @@
             <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
             <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
           </button>
-          <a class="btn btn--primary btn--sm" href="index.html#contato">Fale comigo</a>
+          <a class="btn btn--sm" href="curriculo.html" data-nav="curriculo">Currículo</a>
           <button class="icon-button menu-button" type="button" data-menu-open aria-controls="mobile-nav" aria-expanded="false" aria-label="Abrir menu">
             <svg aria-hidden="true"><use href="#i-menu"/></svg>
           </button>
@@ -112,188 +92,194 @@
     <dialog class="mobile-nav" id="mobile-nav" aria-label="Menu">
       <div class="container">
         <div class="mobile-nav__top">
-          <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span></a>
+          <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span><span class="visually-hidden">: página inicial</span></a>
           <button class="icon-button" type="button" data-menu-close aria-label="Fechar menu"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
         </div>
         <ul role="list">
+          <li><a href="projects.html" data-nav="projects">Projetos</a></li>
           <li><a href="index.html#sobre">Sobre</a></li>
           <li><a href="index.html#experiencia">Experiência</a></li>
           <li><a href="index.html#stack">Stack</a></li>
-          <li><a href="projects.html" data-nav="projects">Projetos</a></li>
-          <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
           <li><a href="index.html#contato">Contato</a></li>
+          <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
         </ul>
+        <p class="mobile-nav__contatos">
+          <a href="https://www.linkedin.com/in/danieltorres-dev" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/devdanieltorres" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:danieltorres2706@hotmail.com">E-mail</a>
+        </p>
         <div class="mobile-nav__cta">
-          <a class="btn btn--primary btn--lg" href="index.html#contato">Fale comigo</a>
-          <a class="btn btn--lg" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg>Baixar currículo</a>
+          <a class="btn btn--primary" href="https://wa.me/5561991848154" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+          <a class="btn" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg>PDF<span class="visually-hidden"> do currículo</span></a>
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema">
+            <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          </button>
         </div>
       </div>
     </dialog>
     <!-- /layout:header -->
 
     <main id="conteudo">
-        <header class="case-hero container">
-            <nav class="breadcrumb" aria-label="Você está em"><ol><li><a href="index.html">Início</a></li><li><a href="projects.html">Projetos</a></li><li aria-current="page">Documentos da folha</li></ol></nav>
+        <header class="case-hero">
+            <nav class="breadcrumb" aria-label="Você está em"><ol><li><a href="index.html">Início</a></li><li><a href="projects.html">Projetos<span class="so-celular"> de um SaaS de RH</span></a></li><li aria-current="page">Documentos da folha</li></ol></nav>
             <div class="case-hero__copy">
                 <span class="eyebrow">Assinatura eletrônica · Ciclo da folha</span>
-                <h1>Documentos da folha</h1>
-                <p class="case-hero__lead">Ciclo digital de holerite, espelho de ponto, férias e vale-transporte: o RH envia um PDF, o sistema separa por colaborador, cada pessoa assina no portal ou no celular e os assinados são exportados em ZIP.</p>
+                <h1>Documentos da&nbsp;folha</h1>
+                <p class="case-hero__lead">Ciclo digital de holerite, espelho de ponto, férias e <span class="inteiro">vale-transporte</span>: o RH envia um PDF, o sistema separa por colaborador, cada pessoa assina no portal ou no celular e os assinados são exportados em ZIP.</p>
+                <a class="case-hero__atalho" href="#desafios">Ir para os desafios técnicos<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 <dl class="facts">
-                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH multi-tenant, desde 2024</dd></div>
+                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH <span class="inteiro">multi-tenant</span> em CodeIgniter. Trabalho iniciado em 2024</dd></div>
                     <div><dt>Perfis</dt><dd>RH&nbsp;· Colaborador</dd></div>
                     <div><dt>Meu papel</dt><dd>Desenvolvimento do ciclo completo</dd></div>
-                    <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span><span class="chip">SQL Server</span><span class="chip">FPDI</span><span class="chip">Ghostscript</span></dd></div>
+                    <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span>, <span class="chip">SQL Server</span>, <span class="chip">FPDI</span>, <span class="chip">Ghostscript</span></dd></div>
                 </dl>
             </div>
             <figure class="case-hero__cover" data-gallery>
                 <a href="assets/projetos/documentos-folha/04.webp" data-lightbox data-caption="Exportação: PDFs assinados por empresa, período e tipo de documento.">
-                    <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / documentos / exportar</span></div>
-                        <img src="assets/projetos/documentos-folha/04.webp" srcset="assets/projetos/documentos-folha/04-960.webp 960w, assets/projetos/documentos-folha/04.webp 1900w" sizes="(min-width: 1220px) 1180px, 100vw" width="1900" height="879" fetchpriority="high" alt="Tela de exportação de documentos assinados, com filtros de empresa, período e tipos de documento" style="view-transition-name: capa-documentos-folha">
-                    </div>
+                    <div class="browser" style="--x: 0; --y: .3245; --w: .354; --r: 1.134; view-transition-name: capa-documentos-folha"><img src="assets/projetos/documentos-folha/04.webp" srcset="assets/projetos/documentos-folha/04-960.webp 960w, assets/projetos/documentos-folha/04.webp 1900w" sizes="(min-width: 1024px) 78vw, (min-width: 700px) 100vw, 271vw" width="1900" height="879" fetchpriority="high" alt="Tela de exportação de documentos assinados, com filtros de empresa, período e tipos de documento"></div>
                 </a>
+                <figcaption>Exportação: PDFs assinados por empresa, período e tipo de documento.</figcaption>
             </figure>
         </header>
-
-        <section class="container" aria-labelledby="destaques">
-            <h2 id="destaques" class="visually-hidden">Destaques</h2>
-            <div class="highlights">
-                <div class="card reveal"><h3>Separação automática</h3><p>Um PDF consolidado vira um documento por colaborador, pelo CPF.</p></div>
-                <div class="card reveal" style="--i:1"><h3>Fila obrigatória</h3><p>Pendências em ordem, com regra validada no servidor.</p></div>
-                <div class="card reveal" style="--i:2"><h3>Trilha de evidências</h3><p>Hash em cada página, data, IP, dispositivo, localização e QR code.</p></div>
-                <div class="card reveal" style="--i:3"><h3>ZIP retomável</h3><p>Exportação em partes, que continua de onde parou se for interrompida.</p></div>
-            </div>
-        </section>
 
         <div class="section container case-layout">
             <aside class="toc" aria-label="Nesta página">
                 <p>Nesta página</p>
-                <ol>
+                <ol role="list">
                     <li><a href="#contexto">Contexto e problema</a></li>
                     <li><a href="#solucao">Solução</a></li>
-                    <li><a href="#telas">Telas</a></li>
-                    <li><a href="#tecnologias">Tecnologias</a></li>
                     <li><a href="#desafios">Desafios</a></li>
+                    <li><a href="#telas">Telas</a></li>
                     <li><a href="#resultados">Resultados</a></li>
+                    <li><a href="#tecnologias">Tecnologias</a></li>
                 </ol>
             </aside>
 
             <div class="case-body">
                 <section class="case-section" id="contexto">
                     <h2>Contexto e problema</h2>
-                    <p>O PDF da folha sai consolidado, com todos os colaboradores, e cada um precisa receber e assinar só o que é dele. O módulo cuida do caminho inteiro, sem papel.</p>
-                    <ul class="list">
-                        <li>Entregar a cada pessoa o documento certo.</li>
-                        <li>Provar quem assinou, quando e em qual aparelho.</li>
+                    <p>O PDF da folha sai consolidado, com todos os colaboradores, e cada um precisa receber e assinar só o que é dele.</p>
+                    <ul class="list" role="list">
+                        <li>Guardar prova de cada assinatura.</li>
                         <li>Devolver ao RH os arquivos assinados, em volume.</li>
                     </ul>
                 </section>
 
                 <section class="case-section" id="solucao">
                     <h2>Solução</h2>
-                    <p>Dividi o ciclo em quatro etapas, do arquivo consolidado ao pacote assinado.</p>
-                    <ol class="fluxo">
-                        <li><strong>PDF consolidado</strong><span>O RH envia um arquivo com todos os colaboradores.</span></li>
-                        <li><strong>Separação</strong><span>Leitor de texto próprio identifica cada um pelo CPF.</span></li>
-                        <li><strong>Assinatura</strong><span>No portal ou no celular, na ordem da fila.</span></li>
-                        <li><strong>Exportação</strong><span>ZIP em partes, que continua de onde parou.</span></li>
+                    <p><span>Dividi o&nbsp;ciclo em&nbsp;quatro etapas, do&nbsp;arquivo consolidado ao&nbsp;pacote assinado.</span></p>
+                    <ol class="fluxo" role="list">
+                        <li><strong>PDF consolidado</strong> <span>O RH envia um arquivo com todos os colaboradores.</span></li>
+                        <li><strong>Separação</strong> <span>Leitor de PDF próprio identifica cada um pelo CPF.</span></li>
+                        <li><strong>Assinatura</strong> <span>No portal ou no celular, na ordem da fila.</span></li>
+                        <li><strong>Exportação</strong> <span>ZIP com os documentos assinados.</span></li>
                     </ol>
-                    <ul class="list">
-                        <li><strong>Documentos:</strong> holerite, espelho de ponto, férias e vale-transporte.</li>
-                        <li><strong>Fila de assinatura:</strong> os obrigatórios são liberados um por vez, do mais antigo para o mais recente.</li>
-                        <li><strong>Exportação:</strong> por empresa, período e tipo. O arquivo fica disponível por 7 dias, só para quem gerou.</li>
-                        <li><strong>Cases relacionados:</strong> <a class="link" href="assinatura-documentos.html">Assinatura de documentos</a>, <a class="link" href="documentos-assinar.html">Documentos a assinar</a>, <a class="link" href="documentos-assinados.html">Documentos assinados</a> e <a class="link" href="cadastro-assinatura.html">Cadastro de assinatura</a>.</li>
-                    </ul>
-                </section>
-
-                <section class="case-section" id="telas">
-                    <h2>Telas</h2>
-                    <p class="privacy-note"><svg aria-hidden="true"><use href="#i-shield"/></svg>Dados pessoais e de clientes foram ocultados (LGPD). Clique nas imagens para ampliar.</p>
-                    <div class="gallery" data-gallery>
-                        <figure>
-                            <a href="assets/projetos/documentos-folha/01.webp" data-lightbox data-caption="Fila de assinatura. O próximo obrigatório em destaque; o seguinte espera o anterior. A fila também recebe documentos da empresa.">
-                                <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>colaborador / documentos</span></div>
-                                <img src="assets/projetos/documentos-folha/01-960.webp" srcset="assets/projetos/documentos-folha/01-960.webp 960w, assets/projetos/documentos-folha/01.webp 1800w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="539" loading="lazy" decoding="async" alt="Fila de documentos a assinar, com o próximo obrigatório em destaque e o seguinte bloqueado"></div>
-                            </a>
-                            <figcaption><b>Fila de assinatura.</b> O próximo obrigatório em destaque; o seguinte espera o anterior. A fila também recebe documentos da empresa.</figcaption>
-                        </figure>
-                        <figure>
-                            <a href="assets/projetos/documentos-folha/05.webp" data-lightbox data-caption="No celular. A mesma fila, com o próximo documento no topo.">
-                                <div class="browser browser--celular"><div class="browser__bar"><i></i><i></i><i></i><span>colaborador / documentos</span></div>
-                                <img src="assets/projetos/documentos-folha/05-960.webp" width="780" height="1500" loading="lazy" decoding="async" alt="A mesma fila de documentos a assinar vista no celular"></div>
-                            </a>
-                            <figcaption><b>No celular.</b> A mesma fila, com o próximo documento no topo.</figcaption>
-                        </figure>
-                        <figure>
-                            <a href="assets/projetos/documentos-folha/02.webp" data-lightbox data-caption="Campanhas de assinatura. Cadastro em três passos, da campanha aos colaboradores, com resumo e indicadores de assinatura.">
-                                <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / documentos / campanhas</span></div>
-                                <img src="assets/projetos/documentos-folha/02-960.webp" srcset="assets/projetos/documentos-folha/02-960.webp 960w, assets/projetos/documentos-folha/02.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="607" loading="lazy" decoding="async" alt="Cadastro de uma campanha de assinatura em três passos, com o resumo da campanha em acompanhamento ao lado (dados ocultados)"></div>
-                            </a>
-                            <figcaption><b>Campanhas de assinatura.</b> Cadastro em três passos, da campanha aos colaboradores, com resumo e indicadores de assinatura.</figcaption>
-                        </figure>
-                        <figure>
-                            <a href="assets/projetos/documentos-folha/03.webp" data-lightbox data-caption="Gestão de documentos. Filtros para o RH ver assinados e pendentes por empresa, mês, filial, cargo e funcionário.">
-                                <div class="browser"><div class="browser__bar"><i></i><i></i><i></i><span>rh / documentos</span></div>
-                                <img src="assets/projetos/documentos-folha/03-960.webp" srcset="assets/projetos/documentos-folha/03-960.webp 960w, assets/projetos/documentos-folha/03.webp 1900w" sizes="(min-width: 1024px) 450px, 100vw" width="960" height="506" loading="lazy" decoding="async" alt="Gestão de documentos, com filtros de empresa, termo, mês de referência, status, filial, centro de custo, cargo e funcionário"></div>
-                            </a>
-                            <figcaption><b>Gestão de documentos.</b> Filtros para o RH ver assinados e pendentes por empresa, mês, filial, cargo e funcionário.</figcaption>
-                        </figure>
-                    </div>
-                </section>
-
-                <section class="case-section" id="tecnologias">
-                    <h2>Tecnologias</h2>
-                    <ul class="list">
-                        <li><strong>Back-end:</strong> PHP 8, com leitor de texto de PDF próprio.</li>
-                        <li><strong>PDF:</strong> FPDI, FPDF e Ghostscript.</li>
-                        <li><strong>Imagens e pacotes:</strong> GD e ZipArchive.</li>
-                        <li><strong>Banco de dados:</strong> SQL Server.</li>
+                    <ul class="list" role="list">
+                        <li><strong>Pacote:</strong> por empresa, período e tipo. Fica disponível por 7&nbsp;dias, só para quem gerou.</li>
+                        <li><strong>Relacionados:</strong> <a class="link" href="assinatura-documentos.html">Assinatura de documentos</a>, <a class="link" href="documentos-assinar.html">Documentos a assinar</a>, <a class="link" href="documentos-assinados.html">Documentos assinados</a> e <a class="link" href="cadastro-assinatura.html">Cadastro de assinatura</a>.</li>
                     </ul>
                 </section>
 
                 <section class="case-section" id="desafios">
                     <h2>Desafios técnicos</h2>
                     <div class="challenges">
-                        <div class="challenge"><h3>Texto dentro do PDF</h3><p>Leitor próprio encontra o CPF em cada página do arquivo consolidado.</p></div>
-                        <div class="challenge"><h3>Ordem de assinatura</h3><p>A fila é validada no servidor, não só na tela.</p></div>
-                        <div class="challenge"><h3>Prova da assinatura</h3><p>Hash SHA-256 em cada página e QR code de verificação.</p></div>
-                        <div class="challenge"><h3>Exportação interrompida</h3><p>As partes ZIP são retomáveis: a interrupção não duplica nem perde arquivos.</p></div>
+                        <div class="challenge"><h3>Todos no mesmo PDF</h3><p>Ninguém pode receber o documento de outra pessoa. Um leitor de PDF próprio encontra o CPF no texto de cada página, e com isso o sistema separa o que vai para quem.</p></div>
+                        <div class="challenge"><h3>Ordem de assinatura</h3><p>Os documentos obrigatórios precisam ser assinados em ordem, a começar pelo mais antigo. A fila libera um de cada vez e segura o seguinte até o anterior ser assinado. Essa ordem é conferida no servidor, e não só na tela.</p></div>
+                        <div class="challenge"><h3>Prova da assinatura</h3><p>Era preciso provar quem assinou, em que data e com qual aparelho. A trilha registra isso, junto com o IP e a localização. Cada página do PDF leva hash <span class="inteiro">SHA-256</span>, e há um QR code de verificação.</p></div>
+                        <div class="challenge"><h3>Exportação interrompida</h3><p>O RH exporta muitos arquivos assinados de uma vez, e o processo pode ser interrompido. O ZIP sai em partes e retoma do ponto em que parou, sem duplicar nem perder arquivo.</p></div>
+                    </div>
+                </section>
+
+                <section class="case-section palco" id="telas">
+                    <h2>Telas</h2>
+                    <p class="privacy-note"><svg aria-hidden="true"><use href="#i-shield"/></svg>O que identifica pessoas e clientes foi ocultado (LGPD).</p>
+                    <div class="gallery" data-gallery>
+                        <figure class="sangra">
+                            <a href="assets/projetos/documentos-folha/01.webp" data-lightbox data-caption="Fila de assinatura. O próximo obrigatório em destaque; o seguinte espera o anterior. A fila também recebe documentos da empresa.">
+                                <div class="browser" style="--x: .0185; --y: .178; --w: .5068; --r: 1.1;"><img src="assets/projetos/documentos-folha/01-960.webp" srcset="assets/projetos/documentos-folha/01-960.webp 960w, assets/projetos/documentos-folha/01.webp 1800w" sizes="(min-width: 1024px) 98vw, (min-width: 700px) 94vw, 182vw" width="960" height="539" loading="lazy" decoding="async" alt="Fila de documentos a assinar, com o próximo obrigatório em destaque e o seguinte bloqueado"></div>
+                            </a>
+                            <figcaption><b>Fila de assinatura.</b> O próximo obrigatório em destaque; o seguinte espera o anterior. A fila também recebe documentos da empresa.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="assets/projetos/documentos-folha/05.webp" data-lightbox data-caption="No celular. A mesma fila, com o próximo documento no topo.">
+                                <div class="browser browser--celular" style="--razao: 780 / 1466"><img src="assets/projetos/documentos-folha/05-960.webp" width="780" height="1500" loading="lazy" decoding="async" alt="A mesma fila de documentos a assinar vista no celular"></div>
+                            </a>
+                            <figcaption><b>No celular.</b> A mesma fila, com o próximo documento no topo.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="assets/projetos/documentos-folha/02.webp" data-lightbox data-caption="Campanhas de assinatura. O cadastro começa pelo nome e pelo objetivo, passa pelo documento e termina nos colaboradores.">
+                                <div class="browser" style="--x: .0035; --y: .127; --w: .31; --r: 1.22; --X: 0; --Y: .125; --W: .5715; --R: 1.45;"><img src="assets/projetos/documentos-folha/02-960.webp" srcset="assets/projetos/documentos-folha/02-960.webp 960w, assets/projetos/documentos-folha/02.webp 1900w" sizes="(min-width: 1024px) 84vw, (min-width: 700px) 164vw, 297vw" width="960" height="607" loading="lazy" decoding="async" alt="Cadastro de uma campanha de assinatura em três passos, com o resumo da campanha em acompanhamento ao lado (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Campanhas de assinatura.</b> O cadastro começa pelo nome e pelo objetivo<span class="so-largo">, passa pelo documento e termina nos colaboradores</span>.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="assets/projetos/documentos-folha/03.webp" data-lightbox data-caption="Gestão de documentos. Assinados e pendentes dos colaboradores, com filtros por empresa e filial.">
+                                <div class="browser" style="--x: 0; --y: 0; --w: .32; --r: .97; --X: 0; --Y: 0; --W: .5; --R: 1.32;"><img src="assets/projetos/documentos-folha/03-960.webp" srcset="assets/projetos/documentos-folha/03-960.webp 960w, assets/projetos/documentos-folha/03.webp 1900w" sizes="(min-width: 1024px) 96vw, (min-width: 700px) 188vw, 287vw" width="960" height="506" loading="lazy" decoding="async" alt="Gestão de documentos, com filtros de empresa, termo, mês de referência, status, filial, centro de custo, cargo e funcionário"></div>
+                            </a>
+                            <figcaption><b>Gestão de documentos.</b> Assinados e pendentes dos colaboradores, com filtros por empresa e filial.</figcaption>
+                        </figure>
                     </div>
                 </section>
 
                 <section class="case-section" id="resultados">
                     <h2>Resultados</h2>
-                    <p>Holerite, ponto, férias e vale-transporte circulam sem papel, do envio do RH ao arquivo assinado.</p>
-                    <div class="results">
-                        <div class="result"><h3>Sem papel</h3><p>Assinatura no portal ou no celular.</p></div>
-                        <div class="result"><h3>Evidência</h3><p>Trilha com data, IP, dispositivo e localização.</p></div>
-                        <div class="result"><h3>Um só envio</h3><p>O arquivo consolidado atende todos os colaboradores.</p></div>
-                        <div class="result"><h3>Controle de acesso</h3><p>Exportação disponível só para quem gerou.</p></div>
-                    </div>
+                    <p><span>Holerite, ponto, férias e&nbsp;<span class="inteiro">vale-transporte</span> circulam sem&nbsp;papel.</span></p>
                 </section>
 
-                <nav class="pager" aria-label="Outros projetos">
-                    <a href="modelos-documentos.html"><small>← Anterior</small><strong>Modelos de documentos</strong></a>
-                    <a class="next" href="seguranca-aplicacao.html"><small>Próximo →</small><strong>Segurança de aplicação</strong></a>
-                </nav>
+                <section class="case-section" id="tecnologias">
+                    <h2>Tecnologias</h2>
+                    <ul class="list" role="list">
+                        <li><strong><span class="inteiro">Back-end</span>:</strong> PHP 8, com leitor de texto de PDF próprio.</li>
+                        <li><strong>PDF:</strong> FPDI, FPDF e Ghostscript.</li>
+                        <li><strong>Imagens e pacotes:</strong> GD e ZipArchive.</li>
+                        <li><strong>Banco de dados:</strong> SQL Server.</li>
+                    </ul>
+                </section>
             </div>
         </div>
+
+        <section class="section container cta cta--case" aria-labelledby="conversa">
+            <div class="cta__retrato"><img src="assets/img/retrato/escuro-640.webp" width="640" height="649" loading="lazy" decoding="async" alt=""><img src="assets/img/retrato/luz-640.webp" srcset="assets/img/retrato/luz-640.webp 640w, assets/img/retrato/luz.webp 1100w" sizes="(min-width: 1024px) 38vw, 94vw" width="640" height="649" loading="lazy" decoding="async" alt="Daniel Torres, com uma faixa de luz sobre os olhos"></div>
+            <h2 id="conversa"><span>Caiu a ficha? Vamos conversar.</span></h2>
+            <p class="cta__lead">Sou Daniel Torres, desenvolvedor <span class="inteiro">full-stack</span> PHP em Brasília e principal desenvolvedor deste SaaS de RH, onde atuo desde nov&nbsp;2023. Posso apresentar este projeto em uma conversa técnica: arquitetura, decisões e trade-offs.</p>
+            <p class="acoes">
+                <a class="btn btn--primary btn--lg" href="https://wa.me/5561991848154" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+                <a class="btn btn--lg" href="mailto:danieltorres2706@hotmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Enviar e-mail</a>
+            </p>
+        </section>
+
+        <nav class="pager palco" aria-label="Outros projetos">
+            <a class="pager__anterior" href="arquitetura-multicliente.html"><small>Anterior:</small> <strong>Arquitetura multi-tenant</strong></a>
+            <a class="pager__tema" href="projects.html#cat=assinatura"><small>Mais em</small> <strong>Assinatura eletrônica</strong></a>
+            <a class="next" href="psicosocial.html">
+                <picture><source media="(max-width: 699px)" srcset="assets/capas/psicosocial-celular.webp" width="720" height="450"><img src="assets/capas/psicosocial.webp" width="985" height="616" loading="lazy" decoding="async" alt="" style="view-transition-name: capa-psicosocial"></picture>
+                <span><small>Próximo projeto</small> <strong><span>Psicossocial</span></strong></span>
+            </a>
+            <p class="pager__frase">Questionário anônimo sobre estresse, sobrecarga e assédio. Um setor com poucas pessoas não aparece como ponto crítico.</p>
+        </nav>
     </main>
 
     <!-- layout:footer -->
     <footer class="site-footer">
+      <div class="barra" data-barra>
+        <a class="btn" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf">Currículo em PDF</a>
+        <a class="btn btn--primary" href="https://wa.me/5561991848154" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
       <div class="container site-footer__inner">
-        <p>© <span data-year>2026</span> Daniel Torres · Desenvolvedor full-stack em Brasília, DF</p>
+        <p class="site-footer__nome">Daniel Torres <small>Desenvolvedor full-stack em Brasília, DF</small></p>
         <nav aria-label="Rodapé">
           <ul role="list">
             <li><a href="index.html">Início</a></li>
             <li><a href="projects.html">Projetos</a></li>
+            <li><a href="curriculo.html">Currículo</a></li>
             <li><a href="https://github.com/devdanieltorres" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/danieltorres-dev" target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href="mailto:danieltorres2706@hotmail.com">E-mail</a></li>
           </ul>
         </nav>
-        <a class="to-top" href="#conteudo"><svg width="14" height="14" aria-hidden="true"><use href="#i-arrow-up"/></svg>Voltar ao topo</a>
-        <p class="site-footer__note"><span>Feito à mão — HTML, CSS e JS puros, sem build.</span> <span>Tipografia: Instrument Serif, Geist e Geist Mono.</span></p>
+        <p class="site-footer__note"><span>© <span data-year>2026</span></span> <span>HTML, CSS e JS puros, sem framework nem build.</span> <span>Tipografia: Special Gothic.</span></p>
+        <a class="to-top" href="#conteudo"><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-up"/></svg>Voltar ao topo</a>
       </div>
     </footer>
     <!-- /layout:footer -->

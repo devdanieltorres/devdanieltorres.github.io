@@ -24,9 +24,14 @@ Nomes de pessoas, matrícula, CPF, telefone, e-mail, assinatura, foto, valores d
    powershell -ExecutionPolicy Bypass -File scripts\otimizar-imagens.ps1 -Pasta "..\portfolio-originais\tarjadas\<pasta>" -Slug <slug>
    ```
 6. **Abra o `NN.webp` final**, não o PNG, e confira cada tarja ampliada. Depois peça uma segunda leitura ao agente `revisor-privacidade`.
-7. Se a imagem é capa de um case, refaça o cartão: `scripts\gerar-og.ps1 -Somente <slug>`. O cartão antigo continua mostrando a capa sem tarja; o verificador acusa.
+7. **Refaça o que nasce da tela.** Em case novo, pule: a página ainda não existe, e a `novo-case` faz isso nos passos 4 e 8. Uma captura publicada reaparece recortada nos cards, na fachada, na parede da abertura e nas cenas da home (`assets/capas`, `assets/cenas`), e o recorte antigo continua mostrando o que a tarja nova cobriu:
+   ```
+   node scripts/gerar-recortes.mjs
+   powershell -ExecutionPolicy Bypass -File scripts\gerar-og.ps1 -Somente <slug>
+   ```
+   O primeiro refaz só o que mudou e realinha as tarjas acesas da abertura. O segundo é para quando a tela é a capa do case. O verificador acusa os dois esquecimentos.
 8. O texto alternativo termina com "(dados ocultados)".
 
-Se o original não existir mais, tarje o WebP publicado, regrave as duas larguras e registre os mesmos retângulos em `tarjas.json`.
+Se o original não existir mais, tarje o WebP publicado, regrave as duas larguras e registre os mesmos retângulos em `tarjas.json`. As cenas da home saem direto da captura original em `documentos/`: em outra máquina, sem essa pasta, elas ficam como estão.
 
-Não descreva em documentação, commit ou comentário qual dado estava exposto nem em qual imagem: o repositório é público. Conte só ao usuário. Reescrever o histórico do git (procedimento no `README.md`) só com pedido explícito dele.
+Não descreva em documentação, commit ou comentário qual dado estava exposto nem em qual imagem: o repositório é público. Conte só ao usuário. Reescrever o histórico do git, só com pedido explícito dele.

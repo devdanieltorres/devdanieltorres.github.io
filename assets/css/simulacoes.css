@@ -1,0 +1,228 @@
+/* =============================================================================
+   Simulações com o nome do visitante: a tarja acesa, as etapas do pedido no ERP, a
+   pergunta do canal de denúncias, a disputa pela última unidade do estoque, a assinatura e o
+   caminho do modelo ao documento.
+   Carregado na home e em seis cases: integracao-erp.html, canal-denuncias.html,
+   estoque-epi.html e cadastro-assinatura.html, que repetem uma cena, modelos-documentos.html e
+   recrutamento-selecao.html, que recebe o nome na capa. Quem mexe é ficha.js.
+   Sem JavaScript, cada simulação aparece no estado final.
+   ========================================================================== */
+
+@layer reset, tokens, base, layout, components, utilities;
+
+@layer components {
+  :root:not(.js) :is([data-erp-botao], [data-disputa-botao], [data-assinar]) { display: none; }
+
+  /* ---------- a tarja acesa, com um nome dentro ---------- */
+  .tarja { display: grid; align-items: center; border-radius: var(--raio); background: var(--luz); color: var(--tinta); overflow: hidden; }
+  .tarja b { display: block; min-width: 0; padding-inline: 0.45em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-stretch: 100%; line-height: 1.2; }
+  .tarja--fechada { background: #0b0b0c; color: #f5f5f3; }
+
+  /* ---------- camisa ----------
+     Cheia enquanto há saldo; quando a unidade sai, a tinta escorre para a direita e fica o contorno. */
+  .camisa { display: block; overflow: visible; fill: none; stroke: #0b0b0c; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .camisa__cheia { clip-path: inset(-2px -2px -2px 100%); }
+  .camisa__cheia path { stroke: #f8fafc; }
+  .camisa__cheia path:nth-child(odd) { fill: #0b0b0c; }
+  .camisa__cheia path:first-child { stroke: #0b0b0c; }
+
+  /* ---------- o nome na capa do case de recrutamento ----------
+     Só para quem escreveu um, e com largura para a coluna inteira aparecer. */
+  .capa-nome, .capa-conta, .capa-aviso { display: none; }
+  @media (min-width: 43.75em) {
+    [data-com-nome] :is(.capa-nome, .capa-conta) { display: grid; position: absolute; pointer-events: none; }
+    .capa-nome { left: 71.2%; top: 12.8%; width: 20.2%; height: 13.6%; font-size: clamp(1rem, 2vw, 2.25rem); }
+    .capa-conta { left: 88.6%; top: 2.9%; width: 2.7%; height: 5.6%; place-items: center; border-radius: 1vw; background: var(--luz); color: var(--tinta); font-size: clamp(0.5rem, 0.85vw, 1rem); font-weight: 700; line-height: 1; }
+    [data-com-nome] .capa-aviso { display: inline; }
+  }
+
+  /* ---------- etapas do pedido ----------
+     data-erp: fora (o pedido espera em Efetivação), no-ar, falhou (só no case), gravado */
+  .etapas { display: grid; margin-inline: calc(-1 * var(--gutter)); }
+  .etapas li { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 5.5rem; padding: 0.9rem var(--gutter); background: #ffffff; color: var(--tinta); }
+  .etapas li + li { border-top: 3px solid var(--bg); }
+  .etapas__nome { font-size: var(--t-entrada); font-weight: 500; font-stretch: 100%; letter-spacing: -0.01em; }
+  /* a troca espera o corte chegar à palavra; daí em diante "fora do ar" só aparece onde já está preto,
+     porque uma cor clara em "lighten" some sobre o branco */
+  .etapas__estado { display: grid; font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; }
+  .etapas__estado span { grid-area: 1 / 1; color: #121214; transition: visibility 0s 0.1s; }
+  .etapas__estado span + span { color: var(--text); mix-blend-mode: lighten; } /* clara, e não acesa: a luz é a do pedido */
+  .etapas:not([data-erp="fora"]) .etapas__estado span + span, .etapas[data-erp="fora"] .etapas__estado span:first-child { visibility: hidden; }
+  .etapas .tarja { height: 2.75rem; font-size: 1.125rem; }
+  .etapas li:nth-child(-n+2) .tarja, .etapas li:last-child .tarja { display: none; }
+  /* o ERP cai como a energia: um corte preto, de cima para baixo, sem meio-tom */
+  .etapas li:last-child { isolation: isolate; transition: color 0s 0.12s; }
+  .etapas li:last-child::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #121214; transform: scaleY(0); transform-origin: 0 0; transition: transform 0.35s var(--viaja); }
+  .etapas[data-erp="fora"] li:last-child::after { transform: none; }
+  .etapas[data-erp="fora"] li:last-child { color: var(--text-muted); }
+  .etapas:is([data-erp="falhou"], [data-erp="gravado"]) li:last-child .tarja { display: grid; background: linear-gradient(var(--luz), var(--luz)) 0 0 / 100% 100% no-repeat var(--tinta); animation: chega 0.45s var(--entra); transition: background-size 0.4s var(--viaja); }
+  /* a gravação falhou no meio: há algo ali, e não se sabe o quê. Conferir não grava nada, só acende a tarja */
+  .etapas[data-erp="falhou"] li:last-child .tarja { background-size: 0 100%; }
+  .etapas[data-erp="falhou"] li:last-child .tarja b { visibility: hidden; }
+  .etapas[data-erp="gravado"] li:nth-child(3) .tarja { display: none; }
+  .etapas__frase { grid-column: 1 / -1; margin-top: 0.5rem; font-size: var(--t-apoio); line-height: 1.4; color: #55555b; }
+  .etapas[data-erp="fora"] li:last-child .etapas__frase { color: inherit; }
+  .etapas .btn { justify-self: end; }
+  .etapas:is([data-erp="falhou"], [data-erp="gravado"]) .btn { grid-column: 1 / -1; margin-top: 0.75rem; }
+  @keyframes chega { from { translate: -60% 0; opacity: 0.4; } }
+
+  /* sem peso, para a cor do botão aceso (main.css) valer sobre esta */
+  :where(.etapas[data-erp="fora"], .simulacao__pe, .assinar) :is(.btn, .assinar__campo) { color: var(--text); }
+
+  /* ---------- simulação dentro de um case: um pedaço de palco no papel ---------- */
+  .simulacao { container-type: inline-size; margin-inline: calc(-1 * var(--gutter)); padding: 1.25rem var(--gutter) 1.1rem; }
+  .simulacao .etapas { margin-inline: 0; border-radius: var(--raio); overflow: clip; }
+  .simulacao__pe { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.1rem; font-size: var(--t-apoio); color: var(--text-muted); }
+  .simulacao__pe p { flex: 1 1 16rem; }
+  @media (min-width: 43.75em) { .simulacao { margin-inline: 0; padding: 1.5rem; border-radius: var(--raio); } }
+  /* no celular, o atalho pousa na simulação: com o título, o botão dela ficava embaixo da barra */
+  @media (max-width: 43.6875em) { #desafios:has(> .simulacao) { scroll-margin-top: -3.5rem; } }
+  @container (min-width: 40rem) {
+    .simulacao .etapas { grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0; }
+    .simulacao .etapas li { display: block; min-height: 15.5rem; padding: 1rem 1.1rem; border: 0; }
+    .simulacao .etapas li:first-child { border-radius: var(--raio) 0 0 var(--raio); }
+    .simulacao .etapas li:last-child { border-radius: 0 var(--raio) var(--raio) 0; }
+    .simulacao .etapas li:last-child::after { background: var(--surface); }
+    .simulacao .etapas__nome { font-size: clamp(1.25rem, 2.5cqi, 1.625rem); }
+    .simulacao .etapas .tarja { position: absolute; inset: 41% 1.1rem auto; height: 3.25rem; font-size: 1.375rem; }
+    .simulacao .etapas .btn { position: absolute; left: 1.1rem; bottom: 1.1rem; margin: 0; }
+  }
+
+  /* ---------- identificação na denúncia ----------
+     A linha embaixo da pergunta é refeita aqui, porque a captura acaba antes da borda.
+     Fechada, a tarja preta entra da esquerda e cobre o nome; "Sim" a recolhe. */
+  .identidade { --recuo: calc(var(--gutter) - 1.7rem); position: relative; color-scheme: light; color-scheme: only light; min-width: 0; margin: 0 calc(-1 * var(--gutter)); padding: 0 0 2rem; border: 0; background: #fff; color: var(--tinta); overflow: clip; }
+  .identidade img { width: 700px; max-width: none; margin-left: var(--recuo); clip-path: inset(10px 0 0 10px); }
+  .identidade::before { content: ""; position: absolute; inset: 126px 0 auto; height: 2px; background: #e7e9ea; }
+  .identidade__opcoes { display: flex; gap: 0.5rem; padding: 0.1rem var(--gutter) 0.75rem; font-size: 1.375rem; }
+  .identidade label { display: flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding-right: 0.9rem; cursor: pointer; }
+  .identidade input { width: 1.25rem; height: 1.25rem; accent-color: #0b63e5; }
+  .identidade .identidade__nome { position: relative; height: 6.5rem; margin-inline: var(--gutter); font-size: 3rem; }
+  .identidade__nome::after { content: ""; position: absolute; inset: 0; background: var(--tinta); clip-path: inset(-1px calc((1 - var(--fecha)) * (100% + 1px) - 1px) -1px calc(var(--fecha) * -1px)); } /* 1px além da tarja: senão o amarelo de baixo aparece como um fio na borda */
+  .identidade[data-escolhida] { --fecha: 1; }
+  .identidade:has([value="sim"]:checked) .identidade__nome::after { clip-path: inset(-1px 100% -1px 0); transition: clip-path 0.36s var(--viaja); }
+  .identidade:has([value="nao"]:checked) .identidade__nome::after { transition: clip-path 0.36s var(--viaja); }
+  .simulacao .identidade { --recuo: calc(1.25rem - 1.7rem); margin: 0; padding-bottom: 1.25rem; border-radius: var(--raio); }
+  .simulacao .identidade__opcoes { padding-inline: 1.25rem; }
+  .simulacao .identidade .identidade__nome { margin-inline: 1.25rem; }
+
+  /* ---------- duas retiradas, uma unidade ----------
+     O branco é o cartão do item e o balcão; quem passa para dentro dele levou. */
+  .disputa { --balcao: 42cqi; --recuo: 0.75rem; display: grid; grid-template: auto repeat(2, clamp(3.5rem, 12cqi, 6.75rem)) / minmax(0, 1fr) var(--balcao); border-radius: var(--raio); overflow: clip; }
+  .disputa__item, .disputa__balcao { background: #f8fafc; color: var(--tinta); }
+  .disputa__item { grid-area: 1 / 1 / 2 / -1; display: grid; grid-template-columns: minmax(0, 1fr) var(--balcao); align-items: end; padding-bottom: 1rem; }
+  .disputa__item > * { grid-column: 1; }
+  .disputa__nome { padding: 1rem 0 0 1rem; font-size: clamp(1.25rem, 3cqi, 1.875rem); font-weight: 600; line-height: 1.15; }
+  .disputa__nome small { display: block; font-size: var(--t-apoio); font-weight: 400; color: #55555b; }
+  .disputa .camisa { width: clamp(5.5rem, 26cqi, 15rem); margin: 0.75rem 0 0 1rem; }
+  .disputa__conta { grid-area: 1 / 2 / 3 / 3; display: grid; gap: 0.6rem; padding: 1rem 0 0 var(--recuo); font-size: 1.125rem; font-weight: 600; line-height: 1; }
+  .disputa__saldo { font-size: clamp(5.5rem, 21cqi, 12rem); font-weight: 500; font-stretch: 100%; line-height: 0.76; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  @container (min-width: 40rem) {
+    .disputa { --balcao: 36cqi; --recuo: 1rem; }
+    .disputa__nome { padding: 1.25rem 0 0 1.5rem; }
+    .disputa .camisa { margin-left: 1.5rem; }
+  }
+  /* notebook: quem vem pelo atalho vê a disputa inteira, com o botão */
+  @media (min-width: 43.75em) and (max-height: 50em) {
+    .simulacao .disputa { grid-template-rows: auto repeat(2, 4rem); }
+    .simulacao .disputa .camisa { width: 7.5rem; }
+    .simulacao .disputa__saldo { font-size: 7rem; }
+  }
+  @media (min-width: 43.75em) and (max-height: 40em) {
+    .simulacao .disputa { grid-template-rows: auto repeat(2, 3.25rem); }
+    .simulacao .disputa .camisa { width: 6rem; }
+    .simulacao .disputa__saldo { font-size: 6rem; }
+  }
+  .disputa__balcao { grid-area: 2 / 2 / 4 / 3; display: grid; align-items: center; padding: 0 1rem 1rem var(--recuo); font-size: clamp(1.125rem, 3.4cqi, 2rem); font-weight: 500; font-stretch: 100%; line-height: 1.1; color: #55555b; }
+  [data-disputa="pronta"] .disputa__balcao::before { content: "Quem leva?"; }
+  .disputa__raia { grid-area: 2 / 1 / 3 / -1; position: relative; border-top: 1px solid var(--border); }
+  .disputa__raia--outra { grid-row: 3; }
+  .disputa__raia::after { content: ""; position: absolute; inset: 0 calc(var(--balcao) + 0.4rem) 0 auto; width: 6px; border-radius: 3px; background: var(--text); scale: 1 0; transform-origin: 0 0; }
+  .disputa .tarja { position: absolute; left: 0; top: 50%; translate: 0 -50%; height: 58%; max-width: calc(var(--balcao) - 1.1rem); font-size: clamp(min(1rem, 5cqi), 2.6cqi, 1.625rem); }
+  :is(.disputa, .corrida) .tarja--fechada { background: #2a2a2e; } /* sem contorno, para não parecer botão */
+  /* um número sobre o outro: o 1 só sai quando a primeira retirada chega */
+  .disputa__saldo { display: grid; justify-items: start; }
+  .disputa__saldo b { grid-area: 1 / 1; }
+  [data-disputa="feita"] .disputa__saldo b:first-child, [data-disputa="pronta"] .disputa__saldo b:last-child { visibility: hidden; }
+  [data-disputa="pronta"] .camisa__cheia { clip-path: inset(-2px); }
+  [data-disputa="feita"] .tarja { translate: calc(100cqi - var(--balcao) - 1.3rem - 100%) -50%; }
+  [data-disputa="feita"][data-levou="voce"] .disputa__raia:not(.disputa__raia--outra) .tarja,
+  [data-disputa="feita"][data-levou="outra"] .disputa__raia--outra .tarja { translate: calc(100cqi - var(--balcao) + var(--recuo)) -50%; }
+  /* quem perdeu esperou na trava só até a primeira gravar; ela abriu, e o saldo lido já era outro */
+  [data-disputa="feita"] .disputa__raia::before { content: "Achou saldo 0"; position: absolute; left: calc(100% - var(--balcao) + var(--recuo)); top: 50%; translate: 0 -50%; max-width: calc(var(--balcao) - 1.1rem); font-size: clamp(1rem, 2.6cqi, 1.375rem); font-weight: 500; font-stretch: 100%; line-height: 1.1; color: #55555b; }
+  [data-disputa="feita"][data-levou="voce"] .disputa__raia:not(.disputa__raia--outra)::before,
+  [data-disputa="feita"][data-levou="outra"] .disputa__raia--outra::before { content: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-disputa="feita"] .tarja { transition: translate 0.8s var(--viaja); }
+    [data-disputa="feita"] .disputa__raia::after { animation: segura 1.1s 0.4s var(--entra); }
+    [data-disputa="feita"][data-levou="voce"] .disputa__raia:not(.disputa__raia--outra)::after,
+    [data-disputa="feita"][data-levou="outra"] .disputa__raia--outra::after { animation: none; }
+    [data-disputa="feita"] .disputa__raia::before { animation: surge 0.01s 1.35s both; }
+    [data-disputa="feita"] .disputa__saldo b { transition: visibility 0s 0.5s; }
+    [data-disputa="feita"] .camisa__cheia { transition: clip-path 0.36s 0.45s var(--viaja); }
+    [data-disputa="feita"] ~ .simulacao__pe [data-disputa-aviso] { animation: surge 0.01s 1.35s both; } /* quem levou só se lê quando a trava abre */
+  }
+  @keyframes surge { from { opacity: 0; } }
+  @keyframes segura { 20%, 65% { scale: 1 1; } }
+
+  /* ---------- assinatura: na cena do contrato e no case do cadastro ---------- */
+  /* no meio de uma assinatura o traço pode ir para qualquer lado; parada, ela não prende a rolagem */
+  [data-assinatura] { cursor: crosshair; touch-action: pan-y; }
+  [data-assinando] { touch-action: none; }
+  [data-assinatura]:not([data-assinada]) { background: rgb(255 228 92 / 0.55); }
+  /* quem não escreveu o nome na abertura escreve aqui, onde ele vira assinatura */
+  .assinar__campo { font-size: max(1rem, 1em); flex: 1 1 8rem; min-width: 0; min-height: 2.5rem; padding: 0.3rem 0.8rem; border: 1px solid var(--field); border-radius: var(--raio); background: transparent; }
+  .assinar__campo::placeholder { color: var(--text-muted); opacity: 1; }
+  [data-com-nome] .assinar__campo { display: none; }
+
+  .assinar { display: grid; gap: 0.75rem 1.25rem; font-size: var(--t-apoio); color: var(--text-muted); }
+  .assinar__folha { position: relative; border-radius: var(--raio); background: #fff; overflow: clip; }
+  .assinar__folha::after { content: ""; position: absolute; inset: auto 8% 22%; border-top: 1px solid rgb(11 11 12 / 0.4); pointer-events: none; }
+  .assinar__folha canvas { display: block; width: 100%; aspect-ratio: 9 / 5; }
+  .assinar [data-assinar-texto] { min-height: 3em; font-variant-numeric: tabular-nums; }
+  /* os primeiros bytes de dois arquivos. Os do desenho ficam sob tarja até ele existir */
+  .bytes { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+  .bytes > div { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 1.25rem; align-items: center; }
+  .bytes dt { font-size: var(--t-apoio); color: var(--text-muted); }
+  .bytes dd { font-weight: 600; }
+  .bytes .bytes__lista { grid-area: 2 / 1 / auto / -1; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; font-size: clamp(1rem, 4cqi, 2.25rem); font-stretch: 100%; font-variant-numeric: tabular-nums; }
+  .bytes__lista span { padding-block: 0.4em; border-radius: 4px; background: #2a2a2e; text-align: center; line-height: 1; }
+  .bytes__seu .bytes__lista span { background: linear-gradient(var(--luz), var(--luz)) 0 0 / 100% 100% no-repeat #2a2a2e; color: var(--tinta); }
+  .js .simulacao:not(:has([data-assinada])) .bytes__seu :is(span, .bytes__passa) { background-size: 0 100%; color: transparent; }
+  .js .simulacao:not(:has([data-assinada])) .bytes__passa { visibility: hidden; } /* o leitor de tela também espera o resultado */
+  @media (prefers-reduced-motion: no-preference) {
+    .simulacao:has([data-assinada]) .bytes__seu :is(span, .bytes__passa) { transition: background-size 0.2s calc(var(--i, 8) * 60ms) var(--entra), color 0s calc(var(--i, 8) * 60ms + 60ms); }
+  }
+  @container (min-width: 40rem) {
+    .assinar { grid-template-columns: 1fr auto; }
+    .assinar__folha { grid-column: 1 / -1; }
+    .assinar__folha canvas { aspect-ratio: 7 / 2; }
+    .assinar [data-assinar-texto] { min-height: 0; align-self: center; }
+  }
+
+  /* ---------- do modelo ao documento: a expressão à esquerda, o que sai à direita ---------- */
+  .molde { margin: 0 calc(-1 * var(--gutter)); padding: 0.35rem var(--gutter); }
+  .molde > div { display: grid; gap: 0.35rem 2rem; align-items: center; padding-block: 0.95rem; }
+  .molde > div + div { border-top: 1px solid var(--border); }
+  .molde code { padding: 0; background: none; font-size: 0.8125rem; color: var(--text-muted); white-space: normal; overflow-wrap: anywhere; }
+  .molde dd { margin: 0; font-size: 1.125rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+  .molde .tarja { width: fit-content; max-width: 100%; height: 2.5rem; font-size: 1.375rem; }
+  @media (min-width: 43.75em) {
+    .molde { margin-inline: 0; padding: 0.6rem 1.5rem; border-radius: var(--raio); }
+    .molde > div { grid-template-columns: 5fr 4fr; }
+    .molde code { font-size: 0.9375rem; }
+  }
+}
+
+/* sem o corte preto, a palavra do estado vem na cor do texto */
+@media print, (forced-colors: active) { .etapas .etapas__estado span { color: inherit; mix-blend-mode: normal; } }
+/* no alto contraste do sistema os fundos somem; a tarja é desenho, e fica */
+@media (forced-colors: active) {
+  .tarja, .capa-conta, .assinar__folha, [data-assinatura], .bytes__lista span { forced-color-adjust: none; }
+  .camisa { stroke: CanvasText; }
+}
+/* papel não anima nem responde a clique */
+@media print {
+  .simulacao, .etapas .btn, .etapas li:last-child::after { display: none; }
+  .etapas[data-erp="fora"] li:last-child { color: inherit; }
+}

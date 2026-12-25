@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { FACHADA, htmlDaParede, planejar } from '../scripts/gerar-recortes.mjs';
 
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://devdanieltorres.github.io/';
@@ -17,7 +18,8 @@ const listar = (rel) => readdirSync(join(raiz, rel), { recursive: true }).map((f
 const erros = [];
 const erro = (onde, msg) => erros.push(`${onde}: ${msg}`);
 const todos = (txt, re) => [...txt.matchAll(re)];
-const texto = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const CURTAS = /(?<=^|[\s>(“]|&nbsp;)(a|o|e|é|à|às|ao|aos|as|os|de|do|da|dos|das|em|no|na|nos|nas|um|uma|com|sem|por|que|se|só|já|para|ou|até|seu|sua|não|pelo|pela|cada|sob) (?=\S)/gi;
+const texto = (html) => html.replace(/<[^>]+>/g, '').replace(/&nbsp;|\s+/g, ' ').trim();
 
 const nomes = readdirSync(raiz).filter((f) => f.endsWith('.html')).sort();
 const paginas = Object.fromEntries(nomes.map((n) => [n, ler(n)]));
@@ -35,11 +37,16 @@ for (const nome of ['head', 'header', 'footer']) {
   }
 }
 
+// o ícone que ninguém usa viaja em todas as páginas
+const quemUsa = Object.values(paginas).concat(listar('assets/js').map(ler)).join('\n');
+for (const [, id] of todos(ler('partials/header.html'), /<symbol id="i-([\w-]+)"/g))
+  if (!quemUsa.includes(`#i-${id}"`) && !quemUsa.includes(`'${id}'`)) erro('partials/header.html', `ícone i-${id} sem uso`);
+
 /* ------------------------------------------------------- cada página --- */
 const ids = Object.fromEntries(Object.entries(paginas).map(([p, h]) => [p, todos(h, /\sid="([^"]+)"/g).map((m) => m[1])]));
 
 function dimensoesWebp(arquivo) {
-  const b = readFileSync(join(raiz, arquivo));
+  const b = Buffer.isBuffer(arquivo) ? arquivo : readFileSync(join(raiz, arquivo));
   const tipo = b.toString('latin1', 12, 16);
   if (tipo === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
   if (tipo === 'VP8L') { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; }
@@ -66,11 +73,16 @@ for (const [chave, v] of Object.entries(JSON.parse(ler('scripts/tarjas.json').re
   else if ((Array.isArray(v) ? v : v.rects ?? []).length) tarjadas.add(`${pastas[pasta]}/${(arquivo.match(/^\d+/)?.[0] ?? '1').padStart(2, '0')}`);
 }
 
+const recortes = JSON.parse(ler('scripts/recortes.json'));
+
 const dadosEstruturados = (html) => todos(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g).flatMap((m) => { try { return [JSON.parse(m[1])]; } catch { return []; } });
 
 for (const [pag, html] of Object.entries(paginas)) {
   const repetidos = ids[pag].filter((id, i, a) => a.indexOf(id) !== i);
   if (repetidos.length) erro(pag, `id repetido: ${[...new Set(repetidos)].join(', ')}`);
+
+  // com list-style: none, o Safari só anuncia a lista se o papel estiver escrito (dentro de <nav> ele já anuncia)
+  for (const [tag] of todos(html.replace(/<nav\b[\s\S]*?<\/nav>/g, ''), /<[uo]l\b[^>]*>/g)) if (!tag.includes('role="list"')) erro(pag, `lista sem role="list": ${tag}`);
 
   const h1 = todos(html, /<h1[\s>]/g).length;
   if (h1 !== 1) erro(pag, `esperado 1 <h1>, encontrado ${h1}`);
@@ -94,18 +106,31 @@ for (const [pag, html] of Object.entries(paginas)) {
     if (/rel="(?:stylesheet|preload|preconnect|icon)"/.test(m[0]) && /href="https?:/.test(m[0])) erro(pag, `recurso externo: ${m[0]}`);
   }
 
+  // na tela o CSS separa dois elementos vizinhos; quem lê o HTML (cópia, busca, leitura por IA) emenda "PerfilRH"
+  const NA_LINHA = '(?:a|abbr|b|button|code|em|label|small|span|strong|time)';
+  const conteudo = (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '').replace(/<(\w+)[^>]* aria-hidden="true"[^>]*>[\s\S]*?<\/\1>/g, '');
+  for (const [, antes, depois] of todos(conteudo, new RegExp(`([^<>]*[\\p{L}\\d][.:)]?)(?:</${NA_LINHA}>)+(?:<${NA_LINHA}\\b[^>]*>)+([\\p{L}\\d][^<>]*)`, 'gu'))) erro(pag, `textos colados no HTML, sem espaço entre as etiquetas: "${antes.trim().slice(-30)}" e "${depois.trim().slice(0, 30)}"`);
+  // copiado sem a vírgula, "PHP 8" e "CodeIgniter" parecem um nome só (na home cada uma é um link)
+  if (pag !== 'index.html' && /<\/span>\s*<span class="chip">/.test(html)) erro(pag, 'tecnologias (.chip) sem vírgula entre elas no HTML');
+
   // imagens
   for (const [tag] of todos(html, /<img\s[^>]*>/g)) {
     const at = (n) => tag.match(new RegExp(`\\s${n}="([^"]*)"`))?.[1];
     const src = at('src') ?? '';
     if (at('alt') === undefined) erro(pag, `imagem sem alt: ${src}`);
-    const captura = src.match(/assets\/projetos\/([\w-]+\/\d+)/)?.[1];
-    if (captura && at('alt') && tarjadas.has(captura) && !/ocultad[oa]s?\b/.test(at('alt'))) erro(pag, `alt de imagem tarjada sem "(dados ocultados)": ${src}`);
+    const capa = src.match(/assets\/capas\/([\w-]+)\.webp/)?.[1];
+    const captura = capa ? `${capa}/${recortes.capas[capa]?.[0]}` : src.match(/assets\/projetos\/([\w-]+\/\d+)/)?.[1];
+    if (captura && at('alt') && tarjadas.has(captura) && !at('alt').endsWith('(dados ocultados)')) erro(pag, `alt de imagem tarjada sem "(dados ocultados)": ${src}`);
     if (!at('width') || !at('height')) { erro(pag, `imagem sem width/height: ${src}`); continue; }
     if (src.endsWith('.webp') && existsSync(join(raiz, src.replace(/^\//, '')))) {
       const real = dimensoesWebp(src.replace(/^\//, ''));
       if (real && Math.abs(at('width') / at('height') - real[0] / real[1]) > 0.01) erro(pag, `proporção errada em ${src}: HTML ${at('width')}x${at('height')}, arquivo ${real.join('x')}`);
     }
+  }
+
+  for (const [, conjunto, l, a] of todos(html, /<source [^>]*srcset="([^"]+)"[^>]* width="(\d+)" height="(\d+)"[^>]*>/g)) for (const parte of conjunto.split(',')) {
+    const arq = parte.trim().split(/\s+/)[0].replace(/^\//, ''), real = existsSync(join(raiz, arq)) && dimensoesWebp(arq);
+    if (real && Math.abs(l / a - real[0] / real[1]) > 0.01) erro(pag, `proporção errada em <source> ${arq}: HTML ${l}x${a}, arquivo ${real.join('x')}`);
   }
 
   // transições: o nome precisa ser único na página
@@ -144,8 +169,9 @@ for (const [pag, html] of Object.entries(paginas)) {
     if (!meta('property', 'og:image:alt')) erro(pag, 'og:image:alt ausente');
   }
 
-  // a trilha em JSON-LD repete a trilha visível
-  const trilha = html.match(/<nav class="breadcrumb"[\s\S]*?<\/nav>/)?.[0];
+  // a trilha em JSON-LD repete a trilha visível, sem o complemento que só o celular mostra
+  const trilha = html.match(/<nav class="breadcrumb"[\s\S]*?<\/nav>/)?.[0].replace(/<span class="so-celular">[^<]*<\/span>/g, '');
+  if (!trilha && pag !== 'index.html') erro(pag, 'sem trilha (nav.breadcrumb)');
   if (trilha) {
     const visivel = todos(trilha, /<li[^>]*>([\s\S]*?)<\/li>/g).map(([, c]) => {
       const href = c.match(/href="([^"]+)"/)?.[1] ?? pag;
@@ -165,6 +191,9 @@ const cards = todos(lista, /<article class="project-card[^"]*"([^>]*)>([\s\S]*?)
   cat: at.match(/data-category="([^"]+)"/)?.[1],
   tec: (at.match(/data-tec="([^"]*)"/)?.[1] ?? '').split(', '),
   capa: corpo.match(/view-transition-name:\s*([\w-]+)/)?.[1],
+  img: corpo.match(/<img src="([^"]+)"/)?.[1],
+  frase: texto(corpo.match(/<\/h3>\s*<p>([\s\S]*?)<\/p>/)?.[1] ?? ''),
+  corpo,
 }));
 const total = cases.length;
 
@@ -172,6 +201,8 @@ if (cards.length !== total) erro('projects.html', `${cards.length} cards para ${
 for (const s of cases) if (!cards.some((c) => c.slug === s)) erro('projects.html', `case sem card: ${s}`);
 
 const filtros = todos(lista, /data-filter="([^"]+)"[^>]*>[^<]*<small>(\d+)<\/small>/g).map((m) => [m[1], +m[2]]);
+// link que já abre a lista filtrada: a categoria precisa existir
+for (const [pag, html] of Object.entries(paginas)) for (const [, cat] of todos(html, /projects\.html#cat=([\w-]+)/g)) if (!filtros.some(([f]) => f === cat)) erro(pag, `link para categoria que não existe: ${cat}`);
 for (const [cat, n] of filtros) {
   const real = cat === 'todos' ? cards.length : cards.filter((c) => c.cat === cat).length;
   if (real !== n) erro('projects.html', `filtro "${cat}" mostra ${n}, mas há ${real}`);
@@ -179,19 +210,47 @@ for (const [cat, n] of filtros) {
 for (const c of cards) if (!filtros.some(([f]) => f === c.cat)) erro('projects.html', `categoria sem filtro: ${c.cat} (${c.slug})`);
 
 // "19 projetos", "19 módulos", "os 19", "Mostrando 19 de 19"
-const contagem = /(\d+)(?= (?:projetos|módulos))|(?<=Ver todos os )(\d+)|(?<=Mostrando )(\d+)|<strong>(\d+)<\/strong><p>projetos/g;
+const contagem = /(\d+)(?=(?: |&nbsp;)(?:projetos|módulos))|(?<=Ver todos os )(\d+)|(?<=Mostrando )(\d+)|<strong>(\d+)<\/strong><p>projetos/g;
 for (const arq of ['index.html', 'projects.html', 'curriculo.html', 'scripts/gerar-og.ps1']) {
-  const achados = todos(ler(arq), contagem).map((m) => +(m[1] ?? m[2] ?? m[3] ?? m[4]));
+  const corpo = ler(arq), achados = todos(corpo, contagem).map((m) => [+(m[1] ?? m[2] ?? m[3] ?? m[4]), corpo.slice(0, m.index).split('\n').length]);
   if (!achados.length) erro(arq, 'nenhuma contagem de projetos encontrada (o texto mudou?)');
-  for (const n of achados) if (n !== total) erro(arq, `texto fala em ${n} projetos, mas há ${total}`);
+  for (const [n, linha] of achados) if (n !== total) erro(`${arq}:${linha}`, `texto fala em ${n} projetos, mas há ${total}`);
 }
 
+// desenhos que dependem do total: a fachada (gerador e CSS) e a última fileira da lista
+const cssHome = ler('assets/css/home.css');
+const grades = todos(cssHome, /\.fachada__janelas \{[^}]*grid-template-columns: repeat\((\d+), 1fr\); grid-template-rows: repeat\((\d+), 1fr\)/g).map((m) => [+m[1], +m[2]]);
+[['fachada-celular', grades[0]], ['fachada', grades[1]]].forEach(([nome, grade = []]) => {
+  const { colunas, linhas } = FACHADA[nome];
+  if (colunas * linhas < total) erro('scripts/gerar-recortes.mjs', `${nome} tem ${colunas} × ${linhas} janelas para ${total} projetos: as que sobram ficam fora da imagem`);
+  if (grade.join() !== [colunas, linhas].join()) erro('assets/css/home.css', `.fachada__janelas em ${grade.join(' × ')}, e ${nome}.webp é desenhada em ${colunas} × ${linhas}`);
+});
+const grandes = ler('assets/css/main.css').match(/\.project-card:nth-child\(n \+ (\d+)\) \{ grid-column: span 4; \}/)?.[1] - 1;
+if (!(grandes > 0) || (total - grandes) % 3) erro('assets/css/main.css', `${grandes} cards grandes e ${total - grandes} em três por linha: a última fileira de projects.html fica com ${(total - grandes) % 3}`);
+
+/* ------------------------------------------ cartões de compartilhamento --- */
+// mesma conta de scripts/gerar-og.ps1: os textos, as imagens e o modelo
+const modeloOg = ler('scripts/og.html').replaceAll('\r\n', '\n');
+function conferirOg(nome, textos, ...fotos) {
+  const og = `assets/img/og/${nome}.jpg`;
+  if (![og, ...fotos].every((f) => existsSync(join(raiz, f)))) return erro(og, `falta o cartão (rode scripts/gerar-og.ps1 -Somente ${nome}) ou uma imagem de origem (${fotos.join(', ')})`);
+  const hash = [`${textos.join('|')}|`, ...fotos.map((f) => readFileSync(join(raiz, f))), modeloOg].reduce((h, parte) => h.update(parte), createHash('sha256')).digest('hex');
+  if (!readFileSync(join(raiz, og)).toString('latin1').endsWith(`%origem:${hash}`)) erro(og, `desatualizada (rode scripts/gerar-og.ps1 -Somente ${nome})`);
+}
+const cartoes = todos(ler('scripts/gerar-og.ps1'), /^Cartao '([\w-]+)' 'pessoa' '([^']*)' '([^']*)' '([^']*)'/gm);
+if (cartoes.map((c) => c[1]).join() !== 'home,curriculo,projects') erro('gerar-og.ps1', 'cartões da home, do currículo e da lista não encontrados');
+for (const [, nome, ...textos] of cartoes) conferirOg(nome, textos, 'assets/img/retrato/luz.webp', 'assets/cenas/parede.webp');
+
 /* -------------------------------------------------------- cada case --- */
-const SECOES = ['contexto', 'solucao', 'telas', 'tecnologias', 'desafios', 'resultados'];
+const SECOES = ['contexto', 'solucao', 'desafios', 'telas', 'resultados', 'tecnologias'];
+// no celular, o cartão e o próximo projeto trocam a capa por um pedaço legível dela
+const comCelular = (trecho, slug) => trecho.includes(`<source media="(max-width: 699px)" srcset="assets/capas/${slug}-celular.webp"`);
 cards.forEach((c, i) => {
   const pag = `${c.slug}.html`;
   const html = paginas[pag];
   if (!html) return;
+  if (c.img !== `assets/capas/${c.slug}.webp`) erro('projects.html', `card ${c.slug} deveria mostrar assets/capas/${c.slug}.webp`);
+  if (!comCelular(c.corpo, c.slug)) erro('projects.html', `card ${c.slug} sem a capa do celular (assets/capas/${c.slug}-celular.webp)`);
   if (c.capa !== `capa-${c.slug}`) erro('projects.html', `card ${c.slug} deveria usar view-transition-name capa-${c.slug}`);
   if (!html.includes(`view-transition-name: capa-${c.slug}"`)) erro(pag, `capa sem view-transition-name capa-${c.slug}`);
 
@@ -200,32 +259,87 @@ cards.forEach((c, i) => {
   else if (texto(h1) !== c.nome) erro(pag, `<h1> "${texto(h1)}" difere do card "${c.nome}"`);
 
   const [ant, prox] = [cards.at(i - 1), cards[(i + 1) % cards.length]];
-  const pager = html.match(/<nav class="pager"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  const pager = html.match(/<nav class="pager[^"]*"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  if (!pager.includes(`src="assets/capas/${prox.slug}.webp"`) || !comCelular(pager, prox.slug)) erro(pag, `pager deveria mostrar a capa de ${prox.slug}, com a versão do celular`);
   const links = todos(pager, /<a[^>]*href="([^"]+)\.html"[^>]*>[\s\S]*?<strong>(.*?)<\/strong>/g).map((m) => [m[1], texto(m[2])]);
   for (const [k, viz, rotulo] of [[0, ant, 'Anterior'], [1, prox, 'Próximo']]) {
     if (links[k]?.[0] !== viz.slug) erro(pag, `pager "${rotulo}" deveria apontar para ${viz.slug}`);
     else if (links[k][1] !== viz.nome) erro(pag, `pager "${rotulo}" mostra "${links[k][1]}", o case se chama "${viz.nome}"`);
   }
 
+  if (texto(pager.match(/<p class="pager__frase">([\s\S]*?)<\/p>/)?.[1] ?? '') !== prox.frase) erro(pag, `pager deveria trazer a frase do card de ${prox.slug}: ${prox.frase}`);
+
+  // "Mais em <tema>" leva ao filtro do card, com o nome que ele tem na lista
+  const tema = texto(lista.match(new RegExp(`data-filter="${c.cat}"[^>]*>([^<]*)`))?.[1] ?? '');
+  if (!pager.includes(`<a class="pager__tema" href="projects.html#cat=${c.cat}"><small>Mais em</small> <strong>${tema}</strong></a>`)) erro(pag, `pager deveria ter "Mais em ${tema}", com link para projects.html#cat=${c.cat}`);
+  // quem recebeu o link de um case só fica sabendo aqui de quem é o trabalho
+  const autoria = (p) => p?.match(/<p class="cta__lead">(.*)<\/p>/)?.[1];
+  if (!autoria(html) || autoria(html) !== autoria(paginas[`${cards[0].slug}.html`])) erro(pag, 'a apresentação do autor (cta__lead) falta ou difere da dos outros cases');
+  const rosto = (p) => p?.match(/<div class="cta__retrato">.*<\/div>/)?.[0];
+  if (!rosto(html) || rosto(html) !== rosto(paginas[`${cards[0].slug}.html`])) erro(pag, 'o retrato do fim do case (cta__retrato) falta ou difere do dos outros cases');
+  if (!html.includes('<a href="projects.html">Projetos<span class="so-celular"> de um SaaS de RH</span></a>')) erro(pag, 'no celular, a trilha precisa dizer de que são os projetos: Projetos<span class="so-celular"> de um SaaS de RH</span>');
+  // a luz dos títulos corre linha a linha porque pinta o <span>, e não o bloco
+  for (const id of ['solucao', 'resultados']) if (!new RegExp(`id="${id}">\\s*<h2[^>]*>.*</h2>\\s*<p><span>.*</span></p>`).test(html)) erro(pag, `a primeira frase de #${id} precisa ser <p><span>…</span></p>, em uma linha`);
+  // no celular a legenda é o começo da inteira; com uma versão para cada tela, elas diziam coisas diferentes
+  if (/<figcaption>(?:(?!<\/figcaption>)[\s\S])*so-celular/.test(html)) erro(pag, 'legenda com versão só de celular (.so-celular): deixe a frase curta fora de qualquer classe e o que sobra em .so-largo');
+  if (!/<h2 id="conversa"><span>.*<\/span><\/h2>/.test(html)) erro(pag, 'o título da chamada final precisa ser <h2 id="conversa"><span>…</span></h2>');
+
   // "telas" só existe quando há mais imagens além da capa; o sumário acompanha as seções
   for (const s of SECOES) {
     if (!ids[pag].includes(s) && s !== 'telas') erro(pag, `seção ausente: #${s}`);
-    if (ids[pag].includes(s) && !html.includes(`<li><a href="#${s}">`)) erro(pag, `seção fora do sumário: #${s}`);
   }
+  const secoes = todos(html, /<section class="case-section(?: palco)?" id="([\w-]+)">/g).map((m) => m[1]);
+  const escuras = todos(html, /<section class="case-section palco" id="([\w-]+)">/g).map((m) => m[1]).join();
+  if (escuras !== (secoes.includes('telas') ? 'telas' : 'desafios')) erro(pag, `o palco do meio do case é a galeria ou, sem ela, os desafios; aqui está em: ${escuras || 'nenhuma'}`);
+  const [galeria, telas] = html.match(/<div class="(gallery[^"]*)"[^>]*>([\s\S]*?)<\/section>/)?.slice(1) ?? [];
+  if (galeria && galeria.includes('gallery--pares') !== (todos(telas, /<figure/g).length >= 7)) erro(pag, 'a galeria leva gallery--pares quando tem sete telas ou mais, e só nesse caso');
+  const sumario = todos(html.match(/<aside class="toc"[\s\S]*?<\/aside>/)?.[0] ?? '', /<a href="#([\w-]+)">/g).map((m) => m[1]);
+  if (secoes.join() !== SECOES.filter((s) => secoes.includes(s)).join()) erro(pag, `seções fora da ordem (${SECOES.join(', ')})`);
+  if (sumario.join() !== secoes.join()) erro(pag, 'sumário diferente das seções da página');
+  // nos textos grandes, artigo e preposição não terminam linha: o espaço depois deles é &nbsp;
+  for (const [, corpo] of todos(html, /(?:id="(?:solucao|resultados)">\s*<h2>[^<]*<\/h2>\s*<p>|<div class="result"><h3>[^<]*<\/h3><p>)([\s\S]*?)<\/p>/g)) {
+    const certo = corpo.replace(CURTAS, '$1&nbsp;');
+    if (certo !== corpo) erro(pag, `palavra curta pode terminar linha em texto grande; use: ${certo}`);
+  }
+  // onde os desafios abrem com algo para mexer ou ver, o atalho diz o que é
+  const atalho = html.match(/<a class="case-hero__atalho" href="#desafios">([^<]+)<svg/)?.[1];
+  if (!atalho) erro(pag, 'falta o atalho do topo para os desafios: <a class="case-hero__atalho" href="#desafios">');
+  else if (/class="(?:simulacao|molde) palco"/.test(html) && atalho === 'Ir para os desafios técnicos') erro(pag, 'os desafios abrem com uma simulação: o atalho do topo precisa dizer o que há para ver');
   const og = `assets/img/og/${c.slug}.jpg`;
   if (!html.includes(og)) erro(pag, `og:image deveria ser ${og}`);
-  else if (existsSync(join(raiz, og))) {
-    // mesma conta de scripts/gerar-og.ps1: título, categoria e bytes da capa
-    const cat = html.match(/<span class="eyebrow">(.*?)<\/span>/)?.[1];
-    const capa = html.match(/case-hero__cover[\s\S]*?<img src="([^"]+)"/)?.[1];
-    if (!capa || !existsSync(join(raiz, capa))) {
-      erro(pag, `capa ausente: ${capa ?? 'sem <img> em case-hero__cover'}`);
-      return;
-    }
-    const hash = createHash('sha256').update(`${h1}|${cat}|`).update(readFileSync(join(raiz, capa))).digest('hex');
-    if (!readFileSync(join(raiz, og)).toString('latin1').endsWith(`%origem:${hash}`)) erro(og, `desatualizada em relação ao case (rode scripts/gerar-og.ps1 -Somente ${c.slug})`);
-  }
+  const cat = html.match(/<span class="eyebrow">(.*?)<\/span>/)?.[1];
+  if (!cat?.startsWith(`${tema} · `)) erro(pag, `a linha acima do título (eyebrow) diz "${cat}"; ela começa com o filtro do card: "${tema} · …"`);
+  // quem recebe o link lê a frase do card; a description, mais completa, é a dos buscadores
+  if (texto(html.match(/<meta property="og:description" content="([^"]*)"/)?.[1] ?? '') !== c.frase) erro(pag, `og:description deveria ser a frase do card: ${c.frase}`);
+  if (!/<dt>Contexto<\/dt><dd>(?:(?!<\/dd>)[\s\S])*SaaS de RH/.test(html)) erro(pag, 'o campo Contexto não diz "SaaS de RH", que é o que a imagem de compartilhamento afirma');
+  conferirOg(c.slug, [h1.replace(/&nbsp;/g, ' '), cat, 'Case de um SaaS de RH em produção'], `assets/capas/${c.slug}-celular.webp`);
+  // a capa do topo e o recorte dos cards saem da mesma tela
+  const [topo] = html.match(/case-hero__cover[\s\S]*?<img src="([^"]+)"/)?.slice(1) ?? [];
+  if (topo !== `assets/projetos/${c.slug}/${recortes.capas[c.slug]?.[0]}.webp`) erro(pag, `capa do topo é ${topo ?? 'ausente'}, mas scripts/recortes.json usa a tela ${recortes.capas[c.slug]?.[0]}`);
 });
+
+// case novo nasce de outro duplicado: texto que é de um case só e aparece em dois é sobra do modelo
+const PROPRIOS = { eyebrow: /<span class="eyebrow">(.*?)<\/span>/g, description: /<meta name="description" content="([^"]*)"/g, 'og:image:alt': /<meta property="og:image:alt" content="([^"]*)"/g, 'data-caption': /data-caption="([^"]*)"/g, lead: /<p class="case-hero__lead">([\s\S]*?)<\/p>/g, alt: /<img src="assets\/projetos\/[^>]*alt="([^"]+)"/g };
+const donos = {};
+for (const c of cards) for (const [campo, re] of Object.entries(PROPRIOS)) for (const [, t] of todos(paginas[`${c.slug}.html`] ?? '', re)) {
+  const dono = (donos[`${campo}|${texto(t)}`] ??= c.slug);
+  if (dono !== c.slug) erro(`${c.slug}.html`, `${campo} igual ao de ${dono} (sobra da página duplicada?): "${texto(t)}"`);
+}
+
+// sizes diz ao navegador que largura a captura inteira teria: a da moldura em cada faixa de tela, dividida
+// pela parte que o recorte mostra (--W, --w). Menor que o certo, ele baixa a miniatura e a tela sai borrada
+for (const c of cards) {
+  let figuras = 0;
+  for (const [figura, classe = ''] of todos(paginas[`${c.slug}.html`] ?? '', /<figure(?: class="([^"]*)")?[^>]*>[\s\S]*?<\/figure>/g)) {
+    const capa = classe.includes('case-hero__cover'), primeira = !capa && !figuras++;
+    const moldura = figura.match(/<div class="browser(?! browser--estreita)[^"]*"(?: style="([^"]*)")?>/), sizes = figura.match(/ sizes="([^"]*)"/)?.[1];
+    if (!moldura || !sizes) continue;
+    const parte = (v) => +(moldura[1]?.match(new RegExp(`--${v}: ([\\d.]+)`))?.[1] ?? 1);
+    const [larga, tablet, celular] = capa ? [78, 100, 96] : [classe.includes('sangra') ? 98 : primeira || classe.includes('is-wide') ? 72 : 48, 94, 92];
+    const certo = [larga / parte('W'), tablet / parte('W'), celular / parte('w')].map(Math.round), ha = todos(sizes, /([\d.]+)vw/g).map((m) => +m[1]);
+    if (ha.length !== 3 || certo.some((v, i) => Math.abs(v - ha[i]) > Math.max(2, v * 0.02))) erro(`${c.slug}.html`, `sizes de ${figura.match(/ src="([^"]*)"/)?.[1]} não segue o recorte; o certo é sizes="(min-width: 1024px) ${certo[0]}vw, (min-width: 700px) ${certo[1]}vw, ${certo[2]}vw"`);
+  }
+}
 
 /* ---------------------------- tecnologias: o que se afirma x o que se cita --- */
 const CITA = {
@@ -237,51 +351,91 @@ const CITA = {
   'Azure DevOps': /\bAzure DevOps\b/, Dompdf: /\bDompdf\b/, FPDI: /\bFPDI\b/, Ghostscript: /\bGhostscript\b/,
   MFA: /\bMFA\b/, 'ERP Senior': /\bERP Senior\b/, 'Testes automatizados': /\btestes automatizados\b/i,
 };
+const inicio = paginas['index.html'];
+// a base da plataforma, escrita por extenso no começo da stack da home
+const base = todos(inicio.match(/<p class="pilha__base">.*<\/p>/)?.[0] ?? '', /<a (?:class="inteiro" )?href="projects\.html#busca=([^"]+)">([^<]+)<\/a>/g);
 for (const c of cards) {
   const html = paginas[`${c.slug}.html`] ?? '';
-  // só vale o que está na ficha do case ou na seção Tecnologias
-  const fonte = [/<dl class="facts">[\s\S]*?<\/dl>/, /id="tecnologias">[\s\S]*?<\/section>/]
-    .map((re) => html.match(re)?.[0] ?? '').join(' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  // só vale o que está na ficha do case ou na seção Tecnologias; o Contexto diz em que a plataforma
+  // roda, o que vale para todos e já está em data-base
+  const texto = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const ficha = html.match(/<dl class="facts">[\s\S]*?<\/dl>/)?.[0] ?? '';
+  const fonte = texto(`${ficha.replace(/<div><dt>Contexto<\/dt>.*<\/div>/, '')} ${html.match(/id="tecnologias">[\s\S]*?<\/section>/)?.[0] ?? ''}`);
+  for (const nome of base.map((b) => b[2])) if (!texto(ficha).includes(nome)) erro(`${c.slug}.html`, `a ficha não diz "${nome}", e a home diz que a plataforma inteira roda nele: complete o campo Contexto`);
   for (const [nome, re] of Object.entries(CITA)) {
+    if (base.some((b) => b[2] === nome)) { if (c.tec.includes(nome)) erro('projects.html', `data-tec de ${c.slug}: "${nome}" é da base (data-base), que já vale para todos os cards`); continue; }
     if (re.test(fonte) !== c.tec.includes(nome)) erro('projects.html', `data-tec de ${c.slug}: "${nome}" ${c.tec.includes(nome) ? 'não é citada no case' : 'está no case e falta no card'}`);
   }
 }
-const inicio = paginas['index.html'];
-const chips = todos(inicio, /<a class="chip[^"]*" href="projects\.html#busca=([^"]+)">([^<]+) <small>(\d+)/g);
+// "SOAP em 3 cases" leva à busca; tecnologia de um case só leva direto a ele, com o nome do case
+const chips = todos(inicio, /<a class="chip" href="([\w-]+)\.html(?:#busca=([^"]+))?">([^<]+) <small>em ([^<]+)<\/small><\/a>/g);
 // link escrito de outro jeito escaparia das contas abaixo
 const naStack = todos(inicio.match(/id="stack"[\s\S]*?<\/section>/)?.[0] ?? '', /<a\b/g).length;
-if (!naStack || chips.length !== naStack) erro('index.html', `stack: ${naStack} links, mas só ${chips.length} no formato projects.html#busca=<termo> com contagem`);
-for (const [, busca, rotulo, n] of chips) {
-  if (decodeURIComponent(busca) !== rotulo) erro('index.html', `stack: "${rotulo}" busca por "${decodeURIComponent(busca)}"`);
-  const real = cards.filter((c) => c.tec.includes(rotulo)).length;
-  if (real !== +n) erro('index.html', `stack: "${rotulo}" diz ${n} cases, mas são ${real}`);
+if (!base.length || chips.length + base.length !== naStack) erro('index.html', `stack: ${naStack} links, mas só ${chips.length + base.length} no formato esperado`);
+for (const [, busca, rotulo] of base) if (decodeURIComponent(busca) !== rotulo) erro('index.html', `stack: o link de "${rotulo}", da base, busca outro termo`);
+// a busca da lista acha a base em todos os cards, porque a plataforma inteira roda nela; lá, o PHP leva a versão
+const naLista = lista.match(/data-projects data-base="([^"]+)"/)?.[1];
+if (naLista?.replace(/ \d[\d.]*/g, '') !== base.map((b) => b[2]).join(', ')) erro('projects.html', `data-base é "${naLista}", e a stack da home diz que a plataforma roda em "${base.map((b) => b[2]).join(', ')}"`);
+for (const [, pagina, busca, rotulo, nota] of chips) {
+  const citam = cards.filter((c) => c.tec.includes(rotulo));
+  const certo = citam.length === 1
+    ? pagina === citam[0].slug && !busca && citam[0].nome.startsWith(nota)
+    : pagina === 'projects' && decodeURIComponent(busca ?? '') === rotulo && nota === `${citam.length} cases`;
+  if (!certo) erro('index.html', `stack: "${rotulo} ${nota}" não confere; ${citam.length === 1 ? `só ${citam[0].slug} usa` : `são ${citam.length} cases`}`);
+}
+
+/* ---------------------------------------------------- cenas da home --- */
+// em cima do título, a cena diz de que projeto é: o nome é o do card do primeiro case que ela liga
+const cenas = todos(inicio, /<article class="cena [\s\S]*?<\/article>/g).map((m) => m[0]);
+if (!cenas.length) erro('index.html', 'nenhuma cena encontrada no percurso');
+for (const cena of cenas) {
+  const id = cena.match(/data-cena="([^"]+)"/)?.[1], slug = cena.match(/class="cena__mais"[\s\S]*?href="([\w-]+)\.html"/)?.[1];
+  const dito = texto(cena.match(/<span class="cena__projeto">([\s\S]*?)<span class="visually-hidden">:<\/span><\/span>/)?.[1] ?? '');
+  const nome = cards.find((c) => c.slug === slug)?.nome;
+  if (!nome || dito !== nome) erro('index.html', `cena ${id}: diz que o projeto é "${dito}", e o case ligado é "${nome}"`);
 }
 
 /* --------------------------------------------- índice da plataforma --- */
 const COLUNA = { Colaborador: 0, 'Gestão': 1, Gestor: 1, 'Liderança': 1, 'Gestão do atendimento': 1, RH: 2 };
-const linhas = todos(inicio, /<tr data-previa="([^"]+)"[^>]*><th scope="row"><a href="([^"]+)\.html">([^<]+)<\/a>[\s\S]*?<\/th>([\s\S]*?)<\/tr>/g);
-if (linhas.map((l) => l[2]).join() !== cards.map((c) => c.slug).join()) erro('index.html', 'índice da plataforma fora da ordem dos cards de projects.html');
-for (const [tudo, capa, slug, nome, celulas] of linhas) {
-  const perfis = (paginas[`${slug}.html`]?.match(/<dt>Perfis<\/dt><dd>([^<]*)/)?.[1] ?? '').replace(/&nbsp;/g, ' ').split(' · ');
+const linhas = todos(inicio, /<tr data-previa><th scope="row">(?:<img class="indice__capa"[^>]*>)?<a href="([^"]+)\.html">([^<]+)<\/a>[\s\S]*?<\/th>([\s\S]*?)<\/tr>/g);
+if (linhas.map((l) => l[1]).join() !== cards.map((c) => c.slug).join()) erro('index.html', 'índice da plataforma fora da ordem dos cards de projects.html');
+const usam = { todos: linhas.length };
+for (const [tudo, slug, nome, celulas] of linhas) {
+  const perfis = (paginas[`${slug}.html`]?.match(/<dt>Perfis<\/dt><dd>([^<]*)/)?.[1] ?? '').replace(/&nbsp;/g, ' ').replace(/ \([^)]*\)/g, '').split(' · ');
   const tds = todos(celulas, /<td>([\s\S]*?)<\/td>/g).map((m) => texto(m[1]));
   // cases da base do produto valem para todo mundo que usa o sistema
   const geral = perfis.join() === 'Todos os perfis';
   const outras = geral ? 'Demais áreas' : perfis.filter((p) => !(p in COLUNA)).join(', ') || 'Não';
   const esperado = [0, 1, 2].map((i) => (geral || perfis.some((p) => COLUNA[p] === i) ? 'Sim' : 'Não')).concat(outras);
   if (tds.join('|') !== esperado.join('|')) erro('index.html', `índice: ${slug} mostra ${tds.join('/')}, o case diz ${esperado.join('/')}`);
-  // no celular a última coluna some e a área aparece junto da categoria
-  const junto = tudo.match(/<span class="indice__outra">outros perfis: ([^<]+)<\/span>/)?.[1] ?? 'Não';
-  if (junto !== outras) erro('index.html', `índice: ${slug} mostra "${junto}" no celular e "${outras}" no computador`);
-  if (nome !== cards.find((c) => c.slug === slug)?.nome) erro('index.html', `índice: nome de ${slug} difere do card`);
-  if (!existsSync(join(raiz, `assets/projetos/${capa}-960.webp`))) erro('index.html', `índice: prévia inexistente ${capa}`);
+  esperado.forEach((v, i) => { usam[i] = (usam[i] ?? 0) + (v !== 'Não'); });
+  const card = cards.find((c) => c.slug === slug);
+  if (nome !== card?.nome) erro('index.html', `índice: nome de ${slug} difere do card`);
+  // as primeiras linhas trazem, no celular, a capa do próprio projeto
+  const capa = tudo.match(/<img class="indice__capa"[^>]*>/)?.[0];
+  if (capa && !(capa.includes(`src="assets/capas/${slug}-celular.webp"`) && capa.includes(`--capa: capa-${slug}"`))) erro('index.html', `índice: a capa de ${slug} é de outro projeto`);
+  // a frase, que o celular mostra no lugar das colunas, é a do cartão
+  if (texto(tudo.match(/<span class="indice__frase">([\s\S]*?)<\/span><\/small>/)?.[1] ?? '') !== card?.frase) erro('index.html', `índice: frase de ${slug} difere do card`);
 }
 
+const botoes = todos(inicio, /data-perfil="(\w+)" [^>]*>([^<]+) <small>(\d*)<\/small>/g);
+if (botoes.length !== 5) erro('index.html', 'a fachada tem cinco botões de perfil, cada um com a contagem em <small>');
+for (const [, perfil, nome, conta] of botoes) if (+conta !== usam[perfil]) erro('index.html', `perfil ${nome}: o botão diz ${conta || 'nada'}, a tabela tem ${usam[perfil]}`);
+
 /* ----------------------------------------------- currículo e seu PDF --- */
+// mesma conta de scripts/gerar-pdf.ps1: a folha, o CSS que a imprime e a fonte
 const trecho = paginas['curriculo.html'].match(/<!-- cv:inicio[\s\S]*?<!-- cv:fim -->/)?.[0] ?? '';
+const cssFolha = todos(ler('assets/css/main.css'), /\/\* folha:inicio \*\/[\s\S]*?\/\* folha:fim \*\//g).map((m) => m[0]);
+if (cssFolha.length !== 2) erro('main.css', 'marcadores folha:inicio / folha:fim ausentes (currículo e impressão)');
+// o contato que só aparece no papel, escrito no CSS, é o mesmo do currículo
+const noPapel = ler('assets/css/main.css').match(/\.cta__lead::after \{ content: "([^"]+)"/)?.[1] ?? '';
+if (!noPapel) erro('main.css', 'os cases impressos ficaram sem o contato por extenso (.cta__lead::after)');
+for (const parte of noPapel.split(' · ')) if (!texto(trecho).includes(parte)) erro('main.css', `contato impresso "${parte}" difere do currículo`);
+const hashFolha = createHash('sha256').update(trecho + cssFolha.join('')).update(readFileSync(join(raiz, 'assets/fontes/special-gothic.woff2'))).digest('hex');
 const pdf = join(raiz, 'assets/docs/curriculumDaniel.pdf');
 const origem = existsSync(pdf) && readFileSync(pdf, 'latin1').slice(-120).match(/%origem:([0-9a-f]{64})/)?.[1];
 if (!existsSync(pdf)) erro('curriculumDaniel.pdf', 'não existe (rode scripts/gerar-pdf.ps1)');
-else if (origem !== createHash('sha256').update(trecho).digest('hex')) erro('curriculumDaniel.pdf', 'desatualizado em relação a curriculo.html (rode scripts/gerar-pdf.ps1)');
+else if (origem !== hashFolha) erro('curriculumDaniel.pdf', 'desatualizado em relação a curriculo.html ou ao CSS da folha (rode scripts/gerar-pdf.ps1)');
 
 /* ------------------------------------------------------------ sitemap --- */
 const sitemap = ler('sitemap.xml');
@@ -304,25 +458,80 @@ else {
 }
 
 /* ------------------------------------------------------------ imagens --- */
+const paginasJuntas = nomes.map(ler).join('');
 for (const arq of listar('assets/projetos')) {
   if (!statSync(join(raiz, arq)).isFile()) continue;
   if (!arq.endsWith('.webp')) erro(arq, 'só WebP tarjado entra em assets/projetos (captura crua não pode ir para o repositório)');
   else if (!arq.endsWith('-960.webp') && !existsSync(join(raiz, arq.replace('.webp', '-960.webp')))) erro(arq, 'falta a versão -960');
+  else if (!paginasJuntas.includes(arq)) erro(arq, 'nenhuma página usa esta tela, mas ela fica pública: apague ou ponha na galeria');
+}
+
+// capas, cenas, fachada e parede saem de telas tarjadas: tela com tarja nova pede recorte novo
+const feitos = JSON.parse(ler('scripts/recortes.lock.json'));
+const plano = planejar();
+for (const { saida, hash } of plano) {
+  if (!existsSync(join(raiz, saida))) erro(saida, 'não existe (rode node scripts/gerar-recortes.mjs)');
+  else if (feitos[saida] !== hash) erro(saida, 'desatualizada em relação à tela de origem (rode node scripts/gerar-recortes.mjs)');
+}
+for (const arq of [...listar('assets/capas'), ...listar('assets/cenas')]) if (!plano.some((p) => p.saida === arq)) erro(arq, 'não está em scripts/recortes.json');
+// tarja acesa cai sempre sobre um retângulo de tarjas.json: o trecho é gerado, nunca escrito à mão
+if (inicio.match(/<!-- parede:inicio -->([\s\S]*?)<!-- parede:fim -->/)?.[1] !== htmlDaParede()) erro('index.html', 'tarjas da parede diferentes de scripts/tarjas.json (rode node scripts/gerar-recortes.mjs)');
+
+// as texturas do retrato têm o mesmo enquadramento das fotos: a troca não pode dar salto
+const proporcao = ([l, a]) => l / a;
+const fotos = ['escuro', 'luz', 'cor'].flatMap((n) => [`${n}.webp`, `${n}-640.webp`]).map((n) => `assets/img/retrato/${n}`);
+for (const f of fotos) if (!existsSync(join(raiz, f))) erro(f, 'não existe');
+if (!/var VERT = [^]+var FRAG = [^]+\/\* === o desenho/.test(ler('assets/js/retrato.js'))) erro('retrato.js', 'scripts/gerar-retrato.mjs lê VERT e FRAG daqui, até o comentário "/* === o desenho"');
+const mapas = todos(ler('assets/js/retrato-mapas.js'), /^\s+(cor|mapas): 'data:image\/webp;base64,([\w+/=]+)'/gm);
+if (mapas.length !== 2) erro('retrato-mapas.js', 'deveria trazer as texturas cor e mapas em data:');
+for (const [, nome, corpo] of mapas) {
+  const medida = dimensoesWebp(Buffer.from(corpo, 'base64'));
+  if (!medida || Math.abs(proporcao(medida) - proporcao(dimensoesWebp(fotos[0]))) > 0.005) erro('retrato-mapas.js', `textura "${nome}" com proporção diferente das fotos de assets/img/retrato`);
 }
 
 /* ------------------------------------------------- tokens de cor e CSS --- */
 const css = ler('assets/css/main.css');
-const bloco = (sel) => css.match(new RegExp(`${sel.replace(/[[\]]/g, '\\$&')} \\{([\\s\\S]*?)\\n  \\}`))?.[1] ?? '';
+const bloco = (sel) => css.match(new RegExp(`(?:^|[,\\n])\\s*${sel.replace(/[[\]]/g, '\\$&')}\\s*(?:,[^{}]*)?\\{([\\s\\S]*?)\\n  \\}`))?.[1] ?? '';
 const tokens = (b) => new Set(todos(b, /(--[\w-]+):/g).map((m) => m[1]));
-const [escuro, claro] = [tokens(bloco('[data-theme="dark"]')), tokens(bloco('[data-theme="light"]'))];
-if (!escuro.size || !claro.size) erro('main.css', 'blocos de tema não encontrados');
+const [escuro, claro, palco] = ['[data-theme="dark"]', '[data-theme="light"]', '.palco'].map((s) => tokens(bloco(s)));
+if (!escuro.size || !claro.size || !palco.size) erro('main.css', 'blocos de tema não encontrados');
 for (const t of escuro) if (!claro.has(t)) erro('main.css', `${t} sem valor no tema claro`);
 for (const t of claro) if (!escuro.has(t)) erro('main.css', `${t} sem valor no tema escuro`);
-for (const m of todos(css, /url\("?((?!data:|%23)[^")]+)"?\)/g)) if (!existsSync(join(raiz, 'assets/css', m[1]))) erro('main.css', `arquivo inexistente: ${m[1]}`);
+// o palco é escuro nos dois temas; só as cores do papel vêm de fora
+for (const t of claro) if (!palco.has(t) && !t.startsWith('--papel')) erro('main.css', `${t} sem valor no palco`);
+const corDoPalco = bloco('.palco').match(/--bg:\s*(#\w+)/)?.[1];
+for (const arq of ['partials/head.html', '404.html']) if (!ler(arq).includes(`<meta name="theme-color" content="${corDoPalco}">`)) erro(arq, `theme-color deveria ser o fundo do palco (${corDoPalco})`);
+
+const folhas = listar('assets/css').filter((f) => f.endsWith('.css')), roteiros = listar('assets/js').filter((f) => f.endsWith('.js'));
+const citados = new Set();
+for (const f of folhas) {
+  for (const m of todos(ler(f), /url\("?((?!data:|%23)[^")]+)"?\)/g)) {
+    const alvo = posix.join('assets/css', m[1]);
+    citados.add(alvo);
+    if (!existsSync(join(raiz, alvo))) erro(f, `arquivo inexistente: ${m[1]}`);
+  }
+}
+// o Safari até o 26.1 descarta text-decoration com cor, espessura ou traço no mesmo valor, e o sublinhado some
+for (const f of [...folhas, ...nomes])
+  for (const [, valor] of todos(ler(f), /text-decoration:\s*([^;}]+)/g)) if (/\s/.test(valor.trim())) erro(f, `"text-decoration: ${valor.trim()}" some no Safari: deixe só "underline" e ponha cor, espessura e traço em text-decoration-color, -thickness e -style`);
+// "ch" é o zero da fonte que está na tela: com a reserva a coluna encolhe, e a página pula quando a fonte chega
+for (const f of folhas)
+  for (const [medida] of todos(ler(f).replace(/\/\*[\s\S]*?\*\//g, ''), /\b[\d.]+ch\b/g)) erro(f, `${medida}: use em, que não muda com a fonte`);
+// toda fonte é usada e leva a licença ao lado
+const licencas = listar('assets/fontes').filter((f) => /LICENCA-.+\.txt$/.test(f)).map((f) => f.match(/LICENCA-(.+)\.txt$/)[1]);
+const fontes = listar('assets/fontes').filter((f) => f.endsWith('.woff2'));
+for (const f of fontes) {
+  if (!citados.has(f)) erro(f, 'fonte sem uso no CSS');
+  if (!licencas.some((l) => posix.basename(f).startsWith(l))) erro(f, 'falta LICENCA-<fonte>.txt');
+}
+for (const l of licencas) if (!fontes.some((f) => posix.basename(f).startsWith(l))) erro(`LICENCA-${l}.txt`, 'licença de fonte que não está mais no site');
+
+const pesoJs = roteiros.filter((f) => !f.endsWith('retrato-mapas.js')).reduce((n, f) => n + statSync(join(raiz, f)).size, 0);
+if (pesoJs > 60 * 1024) erro('assets/js', `${Math.round(pesoJs / 1024)} KB de JavaScript, fora as texturas; o limite é 60`);
 
 /* ----------------------------------------------------------- codificação --- */
 const temBom = (rel) => ler(rel).charCodeAt(0) === 0xfeff;
-for (const rel of [...nomes, ...listar('partials'), 'assets/css/main.css', 'assets/js/main.js']) if (temBom(rel)) erro(rel, 'tem BOM (use UTF-8 sem BOM)');
+for (const rel of [...nomes, ...listar('partials'), ...folhas, ...roteiros, ...listar('scripts').filter((f) => /\.(mjs|json|html)$/.test(f))]) if (temBom(rel)) erro(rel, 'tem BOM (use UTF-8 sem BOM)');
 for (const rel of listar('scripts').filter((f) => f.endsWith('.ps1'))) if (!temBom(rel)) erro(rel, 'sem BOM (o PowerShell 5.1 precisa dele para ler acentos)');
 
 /* ----------------------------------------------------------- resultado --- */
