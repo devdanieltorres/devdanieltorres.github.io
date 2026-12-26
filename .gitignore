@@ -1,0 +1,12 @@
+# dependências e saídas dos testes
+node_modules/
+test-results/
+playwright-report/
+previas/
+
+# material bruto do autor: capturas sem tarja e dados pessoais, nunca publicar
+documentos/
+
+# configuração pessoal
+CLAUDE.local.md
+.claude/settings.local.json

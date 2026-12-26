@@ -1,0 +1,1432 @@
+/* =============================================================================
+   Daniel Torres — portfólio
+   CSS nativo, sem build. Direção "Ficha": palco escuro, papel claro e uma luz de
+   marca-texto. A tarja (retângulo de raio 6 px, como nas capturas do sistema) é
+   botão, destaque, item atual e revelação. Todo movimento é o mesmo gesto: a luz
+   varre da esquerda para a direita. Uma família só, Special Gothic variável.
+   Camadas: reset → tokens → base → layout → components → utilities
+   O que é só da home está em home.css.
+   ========================================================================== */
+
+@layer reset, tokens, base, layout, components, utilities;
+
+/* registradas para poderem ser animadas */
+@property --varre { syntax: "<percentage>"; inherits: true; initial-value: 130%; }
+@property --f1 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --f2 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --f3 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --f4 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --f5 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --f6 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --f7 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --f8 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
+/* ---------------------------------------------------------------- reset --- */
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  body { min-height: 100dvh; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  img, picture, svg, video, canvas { display: block; max-width: 100%; }
+  img { height: auto; }
+  input, button, textarea, select { font: inherit; font-stretch: inherit; letter-spacing: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; }
+  a { color: inherit; text-decoration: none; }
+  ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+  dd { margin: 0; }
+  p, h1, h2, h3, h4 { overflow-wrap: break-word; }
+  [hidden] { display: none !important; }
+}
+
+/* ---------------------------------------------------------------- fonte ---
+   Hospedada no site (OFL 1.1, licença em assets/fontes). Subconjunto latino.
+   A reserva é a Arial ajustada para ocupar o mesmo espaço: quase nada se mexe na troca. */
+@font-face { font-family: "Special Gothic"; src: url("../fontes/special-gothic.woff2") format("woff2"); font-weight: 400 700; font-stretch: 75% 125%; font-display: swap; }
+/* uma face por peso, cada uma com a sua medida. Larguras de texto, no site todo, ficam em "em": "ch" é o zero
+   da fonte que está na tela, e com a reserva as colunas encolhiam 22% */
+@font-face { font-family: "Reserva"; font-weight: 400; src: local("Arial"), local("Liberation Sans"), local("Arimo"); size-adjust: 100%; ascent-override: 100%; descent-override: 29%; line-gap-override: 0%; }
+@font-face { font-family: "Reserva"; font-weight: 500; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"); size-adjust: 90.8%; ascent-override: 110%; descent-override: 32%; line-gap-override: 0%; }
+@font-face { font-family: "Reserva"; font-weight: 600 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"); size-adjust: 98.5%; ascent-override: 101.5%; descent-override: 29.4%; line-gap-override: 0%; }
+
+/* --------------------------------------------------------------- tokens ---
+   Três superfícies: papel (claro), papel noturno (escuro) e palco, que é sempre
+   escuro. --papel e --papel-apoio são lidos de dentro do palco e só mudam com o tema. */
+@layer tokens {
+  :root,
+  [data-theme="light"] {
+    color-scheme: light;
+    color-scheme: only light; /* "only": o escurecimento automático do navegador apagava os títulos, cuja letra é um degradê */
+    --papel: #ffffff;
+    --papel-apoio: #55555b;
+    --bg: #ffffff;
+    --surface: #f4f4f3;
+    --surface-2: #e8e8e6;
+    --text: #0b0b0c;
+    --text-muted: #55555b;
+    --text-subtle: #6b6b71;
+    --field: #8a8a90;
+    --border: rgb(11 11 12 / 0.16);
+    --border-strong: rgb(11 11 12 / 0.5);
+    --apagado: #929297;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    color-scheme: only dark;
+    --papel: #17171a;
+    --papel-apoio: #a8a8ad;
+    --bg: #17171a;
+    --surface: #212125;
+    --surface-2: #2e2e33;
+    --text: #ededeb;
+    --text-muted: #a8a8ad;
+    --text-subtle: #8f8f95;
+    --field: #6a6a70;
+    --border: rgb(237 237 235 / 0.17);
+    --border-strong: rgb(237 237 235 / 0.5);
+    --apagado: #68686e;
+  }
+
+  .palco, .case-hero, .site-header, .site-footer, .mobile-nav, .lightbox, .toast[data-alto] {
+    color-scheme: dark;
+    color-scheme: only dark;
+    --bg: #0b0b0c;
+    --surface: #1c1c1f;
+    --surface-2: #2a2a2e;
+    --text: #f5f5f3;
+    --text-muted: #a8a8ad;
+    --text-subtle: #8a8a90;
+    --field: #6a6a70;
+    --border: rgb(245 245 243 / 0.19);
+    --border-strong: rgb(245 245 243 / 0.5);
+    --apagado: #626268;
+  }
+
+  /* a luz não muda com o tema; texto sobre ela é sempre --tinta */
+  :root {
+    --luz: #ffe45c;
+    --luz-centro: #fff3c4;
+    --tinta: #0b0b0c;
+
+    --fonte: "Special Gothic", "Reserva", ui-sans-serif, system-ui, sans-serif;
+    --t-apoio: 0.9375rem;
+    --t-corpo: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem);
+    --t-entrada: clamp(1.25rem, 1.064rem + 0.762vw, 1.75rem);
+    --t-titulo: clamp(1.75rem, 1.38rem + 1.52vw, 2.75rem);
+    --t-cena: clamp(2.125rem, 1.414rem + 3.43vw, 4.5rem);
+    --t-case: clamp(2.375rem, 1.543rem + 4.95vw, 6rem);
+    --t-virada: clamp(2.375rem, 0.985rem + 7.24vw, 7.5rem);
+
+    --raio: 6px;
+    --container: min(100vw, 101rem); /* a margem do conteúdo é a do cabeçalho até 1920 px; daí em diante, coluna centrada */
+    --gutter: clamp(1rem, 0.63rem + 1.52vw, 2rem);
+    --vao: clamp(0.75rem, 0.55rem + 0.8vw, 1.5rem);
+    --respiro: clamp(5rem, 3rem + 8.2vw, 10.5rem);
+    --header-h: max(52px, 3.25rem); /* cresce com a letra de quem a aumenta: o botão Currículo não pode sobrar para fora */
+
+    --entra: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --viaja: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  @media (min-width: 50em) and (min-height: 31.25em) { :root { --header-h: max(64px, 4rem - 12px); } }
+}
+
+/* ----------------------------------------------------------------- base --- */
+@layer base {
+  html {
+    /* em monitor grande, letra, espaço e largura crescem juntos (até 3px por rem): a página não encolhe no meio da tela */
+    font-size: calc(100% + clamp(0px, (100vw - 1500px) * 0.0055, 3px));
+    background: #0b0b0c; /* aparece só ao puxar a página além do fim: topo e rodapé são palco */
+    scroll-padding-block: calc(var(--header-h) + 1.25rem) 1.25rem;
+    scrollbar-color: #6a6a70 #0b0b0c; /* o site abre e fecha no escuro: a barra clara cortava o palco */
+  }
+  html[data-suave] { scroll-behavior: smooth; } /* só durante o clique em uma âncora próxima (main.js) */
+  /* a barra de ação do celular não pode cobrir o que recebe foco */
+  @media (max-width: 43.6875em) and (min-height: 25em) { html { scroll-padding-bottom: 6rem; } }
+  /* com o menu ou uma imagem abertos, o dedo não rola a página que está atrás */
+  @media (pointer: coarse) { html:has(dialog[open]) { overflow: hidden; } }
+  :is(section.palco[id], #sobre) { scroll-margin-top: -1.25rem; } /* a borda da seção encosta no cabeçalho, sem tira da anterior */
+
+  body {
+    font: 400 var(--t-corpo) / 1.55 var(--fonte);
+    font-stretch: 106%;
+    color: var(--text);
+    background: var(--bg);
+    overflow-x: clip;
+  }
+  .palco, .case-hero, .site-header, .site-footer, .mobile-nav, .lightbox { color: var(--text); background-color: var(--bg); }
+
+  h1, h2, h3, h4 {
+    font-weight: 500;
+    font-stretch: 100%;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    word-spacing: 0.07em; /* a fonte aperta o espaço antes de J, T, V */
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  strong, b { font-weight: 600; }
+  small { font-size: var(--t-apoio); }
+
+  ::selection { background: var(--luz); color: var(--tinta); }
+
+  /* anel duplo: preto por dentro e luz por fora, visível em qualquer fundo */
+  :focus-visible {
+    outline: 3px solid var(--luz);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--tinta);
+    border-radius: var(--raio);
+  }
+
+  code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: var(--surface-2);
+    font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 0.86em;
+    white-space: nowrap;
+  }
+
+  abbr[title] { text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 1px; text-decoration-color: var(--field); text-underline-offset: 0.25em; cursor: help; }
+
+  /* link no meio de um texto: sublinhado grosso que vira marca-texto. Cor, estilo e espessura vão
+     em propriedades próprias: até o 26.1, o Safari ignora "underline 1px red" inteiro */
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.2em;
+    background: linear-gradient(var(--luz), var(--luz)) 0 0 / 0 100% no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-size 0.24s var(--entra), color 0.12s;
+  }
+  .link:is(:hover, :focus-visible) { background-size: 100% 100%; color: var(--tinta); }
+}
+
+/* --------------------------------------------------------------- layout --- */
+@layer layout {
+  main { display: block; padding-top: var(--header-h); }
+
+  .container { width: 100%; padding-inline: max(var(--gutter), calc(50% - var(--container) / 2)); }
+  .section { padding-block: var(--respiro); }
+
+  /* doze colunas com sangria: "corpo" é a área de texto; "tela", de borda a borda */
+  .case-hero, .pager {
+    display: grid;
+    column-gap: var(--vao);
+    grid-template-columns:
+      [tela-start] minmax(calc(var(--gutter) - var(--vao)), 1fr)
+      [corpo-start] repeat(12, minmax(0, calc((var(--container) - 11 * var(--vao)) / 12))) [corpo-end]
+      minmax(calc(var(--gutter) - var(--vao)), 1fr) [tela-end];
+  }
+  .case-hero > *, .case-hero__copy > *, .pager > * { grid-column: corpo; }
+}
+
+/* ----------------------------------------------------------- components --- */
+@layer components {
+
+  .skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    border-radius: var(--raio);
+    background: var(--luz);
+    color: var(--tinta);
+    font-weight: 600;
+    translate: 0 -200%;
+    transition: translate 0.2s var(--entra);
+  }
+  .skip-link:focus { translate: 0 0; }
+
+  /* ---------- cabeçalho ---------- */
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--header-h);
+    font-size: var(--t-apoio);
+    transition: translate 0.24s var(--entra), background-color 0.24s;
+    view-transition-name: site-header;
+  }
+  :root[data-salto] .site-header { transition: none; }
+  .site-header__inner { height: 100%; padding-inline: var(--gutter); display: flex; align-items: center; gap: 1.75rem; }
+  :root:not([data-page="home"]) .site-header__inner { padding-inline: max(var(--gutter), 50% - var(--container) / 2); } /* a margem do conteúdo, também acima de 1920 px */
+
+  .brand { display: inline-flex; align-items: center; gap: 0.65rem; margin-right: auto; font-weight: 500; white-space: nowrap; }
+  .brand__mark {
+    display: grid;
+    place-items: center;
+    height: 1.75rem;
+    padding-inline: 0.55rem;
+    border-radius: var(--raio);
+    background: linear-gradient(var(--luz-centro), var(--luz-centro)) 0 0 / 0 100% no-repeat var(--luz);
+    color: var(--tinta);
+    font-weight: 600;
+    transition: background-size 0.24s var(--entra);
+  }
+  .brand:is(:hover, :focus-visible) .brand__mark { background-size: 100% 100%; }
+  /* quem abre um case pelo link direto precisa saber de quem ele é; na home, a abertura já diz */
+  .brand__funcao { display: none; font-weight: 400; color: var(--text-muted); }
+  :root:not([data-page="home"]) .brand__funcao { display: inline; }
+  @media (max-width: 74.9375em) {
+    :root:not([data-page="home"]) .site-header .brand { display: inline-grid; grid-template-columns: auto auto; gap: 0 0.65rem; line-height: 1.2; }
+    .site-header .brand__mark { grid-row: 1 / 3; }
+    .site-header .brand__funcao { grid-column: 2; font-size: 0.8125rem; }
+    .site-header .brand__funcao::first-letter { text-transform: uppercase; } /* no celular fica só "full-stack PHP" */
+  }
+
+  .nav { display: none; flex: 0 1 24rem; }
+  .nav ul { display: flex; justify-content: space-between; gap: 0.75rem; } /* 24rem são os cinco nomes com 1,75rem entre eles; com o texto espaçado pelo leitor, o vão cede */
+  .nav a { position: relative; display: block; padding-block: 0.6rem; }
+  /* a página ou seção atual leva uma tarja fina */
+  .nav a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0.25rem;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--luz);
+    scale: 0 1;
+    transform-origin: 0 50%;
+    transition: scale 0.24s var(--entra);
+  }
+  .nav a:is(:hover, [aria-current])::after { scale: 1 1; }
+  .nav a:not([aria-current])::after { background: currentColor; }
+
+  .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+  .header-actions .theme-toggle { display: none; }
+  .header-actions [aria-current] { border-color: var(--luz); }
+
+  @media (max-width: 49.9375em), (max-height: 31.24875em) {
+    .site-header[data-oculto]:not(:focus-within) { translate: 0 -100%; }
+  }
+  @media (min-width: 50em) {
+    .nav { display: block; }
+    .header-actions { margin-left: 0.25rem; }
+    .header-actions .theme-toggle { display: inline-grid; }
+    .header-actions .menu-button { display: none; }
+  }
+  @media (min-width: 50em) and (max-width: 59.9375em) { .site-header .brand__funcao .so-largo { display: none; } } /* no tablet em pé, os cinco links pedem esse espaço */
+  @media (max-width: 22.4375em) { :root .site-header .brand :is(.brand__text, .brand__funcao) { display: none; } }
+
+  .icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--raio);
+    background: linear-gradient(var(--luz), var(--luz)) 0 0 / 0 100% no-repeat;
+    transition: background-size 0.24s var(--entra), color 0.12s, scale 0.09s;
+  }
+  /* no toque, ":hover" ficaria preso depois que o dedo sai: ali a luz acende só durante ele, em ":active" */
+  @media (hover: hover) { .icon-button:hover { background-size: 100% 100%; color: var(--tinta); } }
+  .icon-button:active { background-size: 100% 100%; color: var(--tinta); scale: 0.94; }
+  .icon-button svg { width: 1.25rem; height: 1.25rem; }
+
+  .theme-toggle .icon-sun { display: none; }
+  [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+  [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+  /* ---------- menu do celular: tela cheia, a luz acompanha o dedo ---------- */
+  .mobile-nav {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow-y: auto;
+  }
+  .mobile-nav::backdrop { background: transparent; }
+  .mobile-nav[open] { animation: abre 0.36s var(--viaja); }
+  .mobile-nav > .container { min-height: 100%; display: flex; flex-direction: column; padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+  .mobile-nav__top { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; font-size: var(--t-apoio); }
+  .mobile-nav ul { display: grid; align-content: center; flex: 1; padding-block: 1rem; }
+  .mobile-nav li a {
+    display: block;
+    width: fit-content;
+    margin-left: -0.14em;
+    padding: 0.13em 0.18em 0.15em 0.14em;
+    border-radius: var(--raio);
+    font-size: clamp(2.25rem, 11.5vw, 3.5rem);
+    font-weight: 500;
+    font-stretch: 100%;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    background: linear-gradient(var(--luz), var(--luz)) 0 0 / 0 100% no-repeat;
+    transition: background-size 0.24s var(--entra), color 0.12s;
+  }
+  .mobile-nav li a:is(:hover, :active, :focus-visible) { background-size: 100% 100%; color: var(--tinta); }
+  .mobile-nav li a[aria-current] { text-decoration: underline; text-decoration-thickness: 0.08em; text-decoration-color: var(--luz); text-underline-offset: 0.16em; }
+  .mobile-nav__contatos { display: flex; flex-wrap: wrap; column-gap: 1.75rem; margin-bottom: 0.5rem; }
+  .mobile-nav__contatos a { padding-block: 0.6rem; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--field); text-underline-offset: 0.25em; }
+  .mobile-nav__cta { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  .mobile-nav__cta .btn { flex: 1 1 5.5rem; padding-inline: 0.5rem; }
+  .mobile-nav__cta .icon-button { width: 3rem; height: 3rem; border: 1px solid var(--field); }
+  /* celular deitado: em duas colunas, o menu inteiro cabe na tela */
+  @media (min-width: 35em) and (max-height: 31.24em) {
+    .mobile-nav ul { grid-template-columns: repeat(2, max-content); column-gap: 3.5rem; padding-block: 0; }
+    .mobile-nav li a { font-size: clamp(1.75rem, 10.5svh, 3.5rem); }
+  }
+  @keyframes abre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+  /* ---------- botões: a tarja acesa ---------- */
+  .btn {
+    --btn-luz: var(--luz);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    padding: 0.6rem 1.15rem;
+    border: 1px solid var(--field);
+    border-radius: var(--raio);
+    background: linear-gradient(var(--btn-luz), var(--btn-luz)) 0 0 / 0 100% no-repeat;
+    font-size: 1rem;
+    font-weight: 600;
+    font-stretch: 104%;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: background-size 0.24s var(--entra), color 0.12s, border-color 0.24s, scale 0.09s;
+  }
+  .btn svg { flex: none; width: 1.15em; height: 1.15em; }
+  .btn--primary { --btn-luz: var(--luz-centro); border-color: var(--luz); background-color: var(--luz); color: var(--tinta); }
+  .btn:active { scale: 0.97; background-size: calc(100% + 2px) 100%; background-position: -1px 0; border-color: var(--btn-luz); color: var(--tinta); }
+  @media (hover: hover) { .btn:hover { background-size: calc(100% + 2px) 100%; background-position: -1px 0; border-color: var(--btn-luz); color: var(--tinta); } }
+  .btn--sm { min-height: 2.5rem; padding: 0.4rem 0.9rem; font-size: var(--t-apoio); }
+  .btn--lg { min-height: 3.5rem; padding: 0.8rem 1.5rem; font-size: 1.125rem; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  @media (max-width: 29.9375em) {
+    .acoes .btn { flex: 1 1 auto; }
+    :is(.contato, .cta) .acoes .btn { flex: 1; min-width: max-content; padding-inline: 0.5rem; } /* os dois contatos lado a lado */
+  }
+
+  /* ---------- tecnologias: texto corrido, separado por vírgula ---------- */
+  .chips { display: block; }
+  .facts .chip { white-space: nowrap; } /* na ficha do case, a linha só quebra depois da vírgula */
+
+  /* ---------- telas do sistema ----------
+     A captura inteira seria ilegível em tela pequena. Quem tem --x --y --w mostra só
+     aquele pedaço no celular; quem tem --X --Y --W, outro pedaço, maior, no computador;
+     quem tem --mx --my --mw, um intermediário no tablet em pé, onde sobra altura e falta largura.
+     São frações da imagem; --r, --R e --mr dão a proporção do quadro. O clique amplia tudo. */
+  .browser {
+    position: relative;
+    isolation: isolate; /* com a imagem em -1, o contorno fica por cima dela */
+    border-radius: var(--raio);
+    overflow: clip;
+    background: #f4f5f7;
+    outline: 1px solid var(--border);
+    outline-offset: -1px;
+  }
+  .browser img { width: 100%; }
+  .browser--celular, .browser--estreita { padding: clamp(1.25rem, 4vw, 3rem); background: var(--surface-2); }
+  .browser--celular img { width: min(100%, 19rem); margin-inline: auto; border-radius: var(--raio); aspect-ratio: var(--razao, 3 / 4); object-fit: cover; object-position: top; }
+  .browser--estreita img { width: min(100%, 46rem); margin-inline: auto; border-radius: 0.9rem; } /* o canto da própria janela */
+  /* na tela ela está dentro de um aparelho, como na primeira cena da home, que sai por baixo da moldura */
+  @media screen {
+    .browser--celular { padding-bottom: 0; }
+    .browser--celular img { padding-top: var(--topo, 0); background: #fff; border-radius: 34px 34px 0 0; box-shadow: 0 0 0 10px #1c1c1f, 0 0 0 11px #45454c; } /* --topo: respiro para a barra branca da página, que encostava na curva */
+  }
+  @media (max-width: 43.6875em) {
+    .browser[style*="--w"] { aspect-ratio: var(--r, 4 / 3); }
+    .browser[style*="--w"] img {
+      position: absolute;
+      z-index: -1;
+      inset: 0 auto auto 0;
+      width: calc(100% / var(--w));
+      max-width: none;
+      translate: calc(var(--x) * -100%) calc(var(--y) * -100%);
+    }
+  }
+  @media (min-width: 43.75em) {
+    .browser[style*="--W"] { aspect-ratio: var(--R, 3 / 2); }
+    .browser[style*="--W"] img {
+      position: absolute;
+      z-index: -1;
+      inset: 0 auto auto 0;
+      width: calc(100% / var(--W));
+      max-width: none;
+      translate: calc(var(--X) * -100%) calc(var(--Y) * -100%);
+    }
+  }
+  @media screen and (min-width: 43.75em) and (max-width: 63.9375em) {
+    .browser[style*="--mw"] { aspect-ratio: var(--mr); }
+    .browser[style*="--mw"] img {
+      position: absolute;
+      z-index: -1;
+      inset: 0 auto auto 0;
+      width: calc(100% / var(--mw));
+      max-width: none;
+      translate: calc(var(--mx) * -100%) calc(var(--my) * -100%);
+    }
+  }
+  /* o rótulo fica embaixo da moldura: dentro dela, cobria o botão ou a última linha da tela */
+  [data-lightbox] { position: relative; }
+  [data-lightbox]::after {
+    content: "Ampliar";
+    position: absolute;
+    top: calc(100% + 0.7rem);
+    right: 0;
+    padding: 0.05rem 0.55rem 0.1rem;
+    border: 1px solid var(--field);
+    border-radius: 4px;
+    background: linear-gradient(var(--luz), var(--luz)) 0 0 / 0 100% no-repeat;
+    color: var(--text);
+    font-size: var(--t-apoio);
+    line-height: 1.4;
+    transition: background-size 0.24s var(--entra), color 0.12s, border-color 0.24s;
+  }
+  [data-lightbox]:focus-visible::after { background-size: 100% 100%; border-color: var(--luz); color: var(--tinta); }
+  @media (hover: hover) { [data-lightbox]:hover::after { background-size: 100% 100%; border-color: var(--luz); color: var(--tinta); } }
+  @media print { [data-lightbox]::after { content: none; } }
+
+  /* ---------- case: palco ---------- */
+  .case-hero { padding-top: clamp(0.75rem, 2vw, 1.75rem); }
+  /* o preto passa por baixo do cabeçalho: sem isso, um fio de papel aparece quando ele volta à tela */
+  @media screen { .case-hero { margin-top: calc(-1 * var(--header-h)); padding-top: calc(var(--header-h) + clamp(0.75rem, 2vw, 1.75rem)); } }
+  .case-hero__copy { display: contents; }
+
+  .breadcrumb, .eyebrow { font-size: var(--t-apoio); color: var(--text-muted); }
+  .breadcrumb ol { display: flex; flex-wrap: wrap; padding: 0; list-style: none; }
+  .breadcrumb li + li::before { content: "/"; margin-inline: 0.5rem; color: var(--text-subtle); }
+  .breadcrumb a { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: transparent; text-underline-offset: 0.25em; transition: color 0.2s, text-decoration-color 0.2s; }
+  .breadcrumb a:hover { color: var(--text); text-decoration-color: var(--luz); }
+
+  .case-hero h1 { margin-top: clamp(1.1rem, 3vw, 2.5rem); font-size: var(--t-case); line-height: 0.98; letter-spacing: -0.025em; }
+  .case-hero__lead { max-width: 34.03em; font-size: var(--t-entrada); line-height: 1.28; letter-spacing: -0.008em; }
+  .case-hero__atalhos { display: flex; flex-wrap: wrap; column-gap: 1rem; margin-top: 0.25rem; }
+  @media (max-width: 21.25em) { .case-hero__atalho + .case-hero__atalho { display: none; } } /* uma segunda linha tiraria a capa da tela */
+  .case-hero__atalho { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--field); text-underline-offset: 0.3em; transition: text-decoration-color 0.2s; }
+  .case-hero__atalho svg { width: 1.1em; height: 1.1em; rotate: 90deg; }
+  .case-hero__atalho:hover { text-decoration-color: var(--luz); }
+
+  /* a ficha do case */
+  .facts { display: grid; align-content: start; }
+  .facts > div { padding-block: 0.8rem 0.9rem; border-top: 1px solid var(--border); }
+  .facts dt { font-size: var(--t-apoio); color: var(--text-muted); }
+  .facts dd { line-height: 1.4; text-wrap: pretty; }
+
+  /* a capa sai pela direita e avança sobre o papel, pintado no próprio elemento
+     porque a altura depende da proporção de cada captura */
+  .case-hero__cover { display: grid; grid-template-columns: subgrid; }
+  .case-hero > .case-hero__cover { grid-column: tela; }
+  .case-hero__cover > a { grid-column: 2 / -1; display: block; }
+  .case-hero__cover .browser { border-radius: var(--raio) 0 0 var(--raio); outline: 0; background: var(--surface) var(--chegada, none) 0 0 / cover no-repeat; } /* --chegada: a capa que viajou da outra página, enquanto esta carrega */
+  /* quem sai pela direita não tem contorno na beira da tela: ele passa 1 px e o quadro corta */
+  .case-hero__cover .browser::before { content: ""; position: absolute; inset: 0 -1px 0 0; border: 1px solid rgb(11 11 12 / 0.2); border-radius: inherit; }
+  .case-hero__cover > a::after { top: calc(100% + 0.5rem); right: max(var(--gutter), 0.6rem); }
+  .case-hero__cover figcaption { grid-column: 2 / -2; margin-top: 0.6rem; font-size: var(--t-apoio); line-height: 1.45; color: var(--text-muted); text-wrap: pretty; }
+
+  @media (max-width: 63.9375em) {
+    .case-hero { padding-bottom: 2.5rem; }
+    :is(.case-hero, .cv-topo) .breadcrumb [aria-current] { display: none; }
+    :is(.case-hero, .cv-topo) .breadcrumb li:nth-last-child(2)::before { content: ""; display: inline-block; width: 1.15em; height: 1.15em; margin: 0 0.4em 0 0; vertical-align: -0.22em; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 18l-6-6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; }
+    :is(.case-hero, .cv-topo) .breadcrumb a { text-decoration-color: var(--field); }
+    :is(.case-hero, .cv-topo) .breadcrumb li:nth-last-child(2) { position: relative; }
+    :is(.case-hero, .cv-topo) .breadcrumb li:nth-last-child(2) a::after { content: ""; position: absolute; inset: -0.7rem -0.6rem; }
+    .case-hero .breadcrumb li:first-child:not(:nth-last-child(2)) { display: none; }
+    .case-hero__copy > .eyebrow { margin-top: 0.15rem; }
+    .case-hero__cover { order: 1; margin-top: 0.75rem; }
+    .case-hero__lead { margin-top: 1rem; } /* texto e atalho antes da capa: no telefone, a tela sozinha não diz o que o projeto é */
+    .facts { order: 3; margin-top: 1.75rem; }
+    :is(.case-hero__cover, .gallery) figcaption { padding-right: 5.5rem; } /* legenda e rótulo dividem a linha */
+  }
+  @media (43.75em <= width < 64em) { .facts { grid-template-columns: 1fr 1fr; column-gap: var(--vao); } }
+
+  @media (min-width: 64em) {
+    .case-hero .breadcrumb { grid-column: 2 / span 7; }
+    .case-hero__copy > .eyebrow { grid-column: 9 / span 5; justify-self: end; }
+    .case-hero__lead { grid-column: 2 / span 7; margin-top: clamp(1.5rem, 2.6vw, 2.5rem); padding-right: 2rem; }
+    .facts { grid-column: 9 / span 5; grid-template-columns: 1fr 1fr; column-gap: var(--vao); margin-top: clamp(1.5rem, 2.6vw, 2.5rem); }
+    .facts > div:nth-child(n+3) { margin-top: 0.4rem; }
+    /* os atalhos ficam embaixo do texto, ao lado da ficha */
+    .case-hero:not(.projects-hero) { grid-template-rows: auto auto auto 1fr auto; }
+    .case-hero:not(.projects-hero) :is(.case-hero__lead, .facts) { grid-row-start: 3; }
+    .case-hero .facts { grid-row-end: span 2; }
+    .case-hero__atalhos { grid-area: 4 / 2 / auto / span 7; align-self: start; margin-top: 0.75rem; }
+    .case-hero__cover { margin-top: clamp(2.25rem, 4vw, 4rem); background: linear-gradient(transparent 62%, var(--papel) 62%); }
+    .case-hero__cover > a { grid-column: 5 / -1; }
+    .case-hero__cover > a::after { color: var(--papel-apoio); }
+    .case-hero__cover figcaption { grid-column: 2 / span 3; grid-row: 1; align-self: end; margin-top: 0; padding-right: 1rem; color: var(--papel-apoio); }
+  }
+  /* notebook: os vãos apertam, e a capa já aparece na primeira janela */
+  @media (min-width: 64em) and (max-height: 47em) {
+    .case-hero:not(.projects-hero) h1 { margin-top: 1rem; }
+    .case-hero:not(.projects-hero) :is(.case-hero__lead, .facts) { margin-top: 1.25rem; }
+    .case-hero .facts > div { margin-top: 0; padding-block: 0.5rem; }
+    .case-hero__cover { margin-top: 1.5rem; }
+  }
+
+  /* a capa acende na chegada; vindo de outra página, ela já veio acesa. Quem anda é a
+     sombra por cima dela: deslocar uma camada não repinta a captura a cada quadro */
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-chegou]) .case-hero__cover .browser::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 -30%;
+      background: linear-gradient(90deg, transparent, rgb(11 11 12 / 0.82) 23%);
+      pointer-events: none;
+      animation: leva-sombra 0.9s 0.1s var(--viaja) both;
+    }
+  }
+  @keyframes leva-sombra { to { transform: translateX(100%); } }
+  @keyframes varre { from { --varre: 0%; } to { --varre: 130%; } }
+
+  /* ---------- case: papel ---------- */
+  .highlights { display: grid; margin-top: clamp(3.5rem, 7vw, 6.5rem); }
+  .highlights .card { padding-block: 1.1rem 1.4rem; border-top: 1px solid var(--border); }
+  .highlights h3 { font-size: var(--t-entrada); line-height: 1.12; letter-spacing: -0.012em; }
+  .highlights p { max-width: 24.11em; margin-top: 0.5rem; color: var(--text-muted); }
+  @media (min-width: 43.75em) {
+    .highlights { grid-template-columns: 1fr 1fr; column-gap: var(--vao); }
+  }
+  @media (min-width: 64em) {
+    .highlights { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); column-gap: 0; }
+    .highlights { grid-template-rows: auto 1fr; }
+    .highlights .card { display: grid; grid-row: span 2; grid-template-rows: subgrid; padding: 0.2rem 1.5rem 0.4rem 0; border-top: 0; }
+    .highlights .card + .card { padding-left: 1.5rem; border-left: 1px solid var(--border); }
+  }
+
+  .case-layout { display: grid; column-gap: var(--vao); grid-template-columns: repeat(12, minmax(0, 1fr)); padding-top: clamp(4rem, 8vw, 8rem); }
+  .case-body { grid-column: 1 / -1; display: grid; gap: clamp(4rem, 8vw, 8rem); min-width: 0; }
+  .toc { display: none; }
+  @media (min-width: 64em) {
+    .case-body { grid-column: 4 / -1; }
+    .toc { grid-column: 1 / span 3; align-self: start; position: sticky; top: calc(var(--header-h) + 2.5rem); display: block; font-size: var(--t-apoio); }
+  }
+  .toc p { padding-left: 1.1rem; color: var(--text-subtle); }
+  .toc ol { position: relative; margin-top: 0.6rem; }
+  /* trilho: a tarja fica ao lado da seção em que a leitura está */
+  .toc ol::before, .toc a::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; border-radius: 2px; background: var(--surface-2); }
+  .toc a::before { background: var(--text); opacity: 0; }
+  .toc a[aria-current]::before { opacity: 1; }
+  .toc a { position: relative; display: block; padding: 0.42rem 0 0.42rem 1.1rem; color: var(--text-muted); transition: color 0.2s; }
+  .toc a:is(:hover, [aria-current]) { color: var(--text); }
+  .toc a[aria-current] { font-weight: 600; }
+
+  .case-section { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--vao); align-items: start; }
+  .case-section > * { grid-column: 1 / -1; }
+  .case-section > * + * { margin-top: 1.5rem; }
+  .case-section > h2 { font-size: var(--t-titulo); }
+  .case-section > :is(p, .list) { max-width: 40rem; }
+  /* na Solução e nos Resultados, a primeira frase já diz tudo: ela é o título, e o h2 vira rótulo */
+  :is(#solucao, #resultados) > h2 { font-size: 1rem; font-stretch: 106%; line-height: 1.5; letter-spacing: 0; color: var(--text-muted); }
+  :is(#solucao, #resultados) > h2 + p { max-width: 18.48em; margin-top: 0.35rem; font-size: var(--t-titulo); font-weight: 500; font-stretch: 100%; line-height: 1.08; letter-spacing: -0.02em; word-spacing: 0.07em; text-wrap: balance; }
+  @media (min-width: 64em) { #resultados > h2 + p { max-width: 15em; font-size: clamp(2.75rem, 4vw, 4.25rem); line-height: 1.04; } } /* maior que o título das seções e menor que a chamada final */
+  :is(#solucao, #resultados) > h2 + p + * { margin-top: clamp(2rem, 3.4vw, 3rem); }
+
+  /* o marcador é uma tarja fechada em miniatura */
+  .case-section > .fluxo + * { margin-top: 3rem; }
+  .list { display: grid; gap: 0.7rem; padding: 0; list-style: none; }
+  .list li { position: relative; padding-left: 1.75rem; text-wrap: pretty; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 1rem; height: 0.5em; border-radius: 2px; background: var(--text); }
+
+  /* caminho de um processo: a luz passa por uma etapa de cada vez, conforme a página rola, e fica na última */
+  .fluxo { display: grid; padding: 0; list-style: none; }
+  .fluxo li { position: relative; padding: 0 0 1.75rem 1.75rem; }
+  .fluxo li:last-child { padding-bottom: 0; }
+  .fluxo li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 1rem; height: 0.5em; border-radius: 2px; background: var(--text); }
+  .fluxo li:not(:last-child)::after { content: ""; position: absolute; left: calc(0.5rem - 1px); top: 1.5em; bottom: 0; width: 2px; background: var(--field); }
+  .fluxo strong {
+    display: block;
+    width: fit-content;
+    margin-left: -0.3em;
+    padding: 0.05em 0.3em;
+    border-radius: 4px;
+    line-height: 1.35;
+  }
+  .fluxo li:last-child strong { color: var(--tinta); background: var(--luz); }
+  .fluxo li > span { display: block; margin-top: 0.25rem; color: var(--text-muted); text-wrap: pretty; }
+  @media (min-width: 64em) {
+    .fluxo { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--vao); padding-top: 0.5rem; }
+    .fluxo li { padding: 1.9rem 0 0; }
+    .fluxo li::before { top: 0; width: 2.25rem; height: 0.75rem; border-radius: 3px; }
+    .fluxo li:not(:last-child)::after { left: 2.25rem; right: calc(-1 * var(--vao)); top: calc(0.375rem - 1px); bottom: auto; width: auto; height: 2px; }
+    .fluxo strong { font-size: 1.0625rem; }
+    .fluxo li > span { font-size: 1rem; line-height: 1.45; }
+  }
+  @media (min-width: 64em) and (max-width: 74.9375em) { .fluxo strong { font-size: 0.9375rem; } } /* cinco etiquetas lado a lado se encostavam */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .fluxo { view-timeline: --fluxo block; }
+      .fluxo :is(strong, li:last-child strong) {
+        color: var(--text);
+        background: linear-gradient(var(--luz), var(--luz)) 0 0 / 0 100% no-repeat;
+        animation: marca linear both;
+        animation-timeline: --fluxo;
+        animation-range: cover calc(22% + var(--n, 0) * 6%) cover calc(34% + var(--n, 0) * 6%);
+      }
+      .fluxo li:last-child strong { animation-name: marca-fica; animation-range-end: cover calc(28% + var(--n, 0) * 6%); }
+      .fluxo li:nth-child(2) { --n: 1; }
+      .fluxo li:nth-child(3) { --n: 2; }
+      .fluxo li:nth-child(4) { --n: 3; }
+      .fluxo li:nth-child(5) { --n: 4; }
+      .fluxo li:nth-child(n+6) { --n: 5; }
+    }
+  }
+  @keyframes marca {
+    10%, 50% { background-size: 100% 100%; background-position: 0 0; color: var(--tinta); }
+    50.01% { background-position: 100% 0; }
+    60%, to { background-size: 0 100%; background-position: 100% 0; color: var(--text); }
+  }
+  @keyframes marca-fica { 20%, to { background-size: 100% 100%; color: var(--tinta); } }
+
+  .privacy-note { display: flex; gap: 0.6rem; font-size: var(--t-apoio); color: var(--text-muted); }
+  .privacy-note svg { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.15rem; }
+
+  /* telas: a primeira inteira, as outras em dois terços, alternando o lado da legenda */
+  .gallery { display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); }
+  .case-section > .gallery { margin-top: 2.5rem; }
+  .gallery figure { display: grid; gap: 0.9rem var(--vao); grid-template-columns: minmax(0, 1fr); }
+  .gallery a { display: block; border-radius: var(--raio); cursor: zoom-in; }
+  .gallery figcaption { max-width: 32.61em; font-size: var(--t-apoio); line-height: 1.5; color: var(--text-muted); text-wrap: pretty; }
+  .gallery figcaption b { display: block; width: fit-content; color: var(--text); background: linear-gradient(var(--luz), var(--luz)) 0 0 / 0 100% no-repeat; transition: background-size 0.24s var(--entra), color 0.12s; }
+  .gallery figure:has(a:is(:hover, :focus-visible)) figcaption b { background-size: 100% 100%; color: var(--tinta); }
+  @media (min-width: 64em) {
+    .gallery { gap: clamp(4.5rem, 6vw, 5.5rem); }
+    .gallery:not(.gallery--pares) > figure:not(:first-child, .is-wide) { grid-template-columns: repeat(9, minmax(0, 1fr)); align-items: end; }
+    /* com a legenda ao lado, o rótulo "Ampliar" ocuparia o vão até a próxima tela */
+    .gallery:not(.gallery--pares) > figure:not(:first-child, .is-wide, :last-child) { margin-bottom: 2.25rem; }
+    .gallery:not(.gallery--pares) > figure:not(:first-child, .is-wide) > a { grid-column: 1 / span 6; }
+    .gallery:not(.gallery--pares) > figure:not(:first-child, .is-wide) > figcaption { grid-column: 7 / -1; }
+    .gallery:not(.gallery--pares) > figure:nth-child(odd):not(:first-child, .is-wide) > a { grid-column: 4 / -1; }
+    .gallery:not(.gallery--pares) > figure:nth-child(odd):not(:first-child, .is-wide) > figcaption { grid-column: 1 / span 3; grid-row: 1; }
+  }
+
+  /* as telas do case voltam ao palco: capturas claras somem no papel. Sem galeria, vão os desafios.
+     O preto vai de borda a borda e passa por cima do índice, que volta com o papel. Ele é uma camada só, a
+     border-image: com fundo e sombra, a borda que caísse no meio de um pixel saía em dois cinzas. O fundo do
+     palco fica por baixo, longe das bordas: é por ele que os leitores automáticos medem o contraste */
+  .case-section.palco { position: relative; z-index: 2; padding-block: clamp(4rem, 8vw, 8rem); background-clip: content-box; border-image: linear-gradient(var(--bg), var(--bg)) fill 0 / 0 / 0 100vmax; }
+  .toc:focus-within { z-index: 3; background: var(--bg); box-shadow: 0 0 0 1rem var(--bg); }
+  @media (min-width: 64em) {
+    /* a primeira captura começa na margem e sai pela direita, como a capa; recorte pequeno fica na coluna */
+    .sangra > a { --sangra: max(var(--gutter), 50vw - var(--container) / 2); margin-inline: calc((100% + var(--vao)) / -3) calc(-1 * var(--sangra)); }
+    .sangra .browser { border-radius: var(--raio) 0 0 var(--raio); outline: 0; }
+    .sangra .browser::before { content: ""; position: absolute; inset: 0 -1px 0 0; border: 1px solid var(--border); border-radius: inherit; }
+    .sangra > a::after { right: var(--sangra); }
+  }
+  /* galeria longa (sete telas ou mais): duas por linha, a segunda mais baixa. A que sobra sozinha,
+     no fim ou antes de uma larga, leva a legenda ao lado. O fundo é próprio porque a coluna da esquerda
+     sai da caixa da seção, onde o preto é sombra: sem ele, quem mede contraste lê a legenda sobre o papel */
+  @media screen and (min-width: 64em) {
+    .gallery--pares { grid-template-columns: 1fr 1fr; column-gap: var(--vao); align-items: start; margin-inline-start: calc((100% + var(--vao)) / -3); background: var(--bg); }
+    .gallery--pares .sangra > a { margin-inline-start: 0; }
+    .gallery--pares > figure:nth-child(odd) { margin-top: 6rem; }
+    .gallery--pares > figure:not(:first-child, .is-wide) figcaption { padding-right: 5.5rem; }
+    .gallery--pares > figure:is(:first-child, .is-wide) { grid-column: 1 / -1; margin-top: 0; }
+    .gallery--pares > figure:nth-child(even):is(:last-child, :has(+ .is-wide)) { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: inherit; align-items: end; }
+    .gallery--pares > figure:nth-child(even):has(+ .is-wide) { margin-bottom: 2.25rem; }
+  }
+  /* antes e depois no mesmo quadro: a versão escolhida entra por cima, da esquerda para a direita, com a luz na borda,
+     e a outra só some quando a luz termina de passar. No papel e sem :has(), ficam uma embaixo da outra */
+  .compara__versoes { display: none; }
+  @supports selector(:has(a)) {
+    @media screen {
+      .compara { gap: 1rem; }
+      .compara__versoes { display: flex; gap: 0.4rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+      .compara__versoes .filter { position: relative; align-items: center; min-height: 2.75rem; padding-inline: 0.9rem; cursor: pointer; }
+      .compara__versoes .filter:has(:checked) { background: var(--luz); color: var(--tinta); }
+      .compara__versoes .filter:has(:focus-visible) { outline: 3px solid var(--text); outline-offset: 3px; }
+      .compara__versoes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+      .compara > figure { grid-area: 2 / 1; align-content: start; visibility: hidden; }
+      .compara > figure .browser { transition: visibility 0s 0.7s; }
+      .compara:has([value="antes"]:checked) > .compara__antes, .compara:has([value="depois"]:checked) > .compara__depois { z-index: 1; visibility: visible; }
+      .compara:has([value="antes"]:checked) > .compara__antes .browser, .compara:has([value="depois"]:checked) > .compara__depois .browser { transition: none; animation: abre 0.7s var(--entra); }
+      .compara .browser::after { content: ""; position: absolute; inset: 0; border-right: 0.4rem solid var(--luz); transform: translateX(0.4rem); pointer-events: none; }
+      .compara:has([value="antes"]:checked) > .compara__antes .browser::after, .compara:has([value="depois"]:checked) > .compara__depois .browser::after { animation: borda 0.7s var(--entra); }
+    }
+    @keyframes borda { from { transform: translateX(-100%); } }
+  }
+
+  /* monitor grande: o espaço a mais vai para a legenda e para o vão; a captura não passa muito do tamanho do arquivo */
+  @media screen and (min-width: 100em) {
+    .gallery--pares { column-gap: 7rem; }
+    .palco > .gallery:not(.gallery--pares) > figure:not(.sangra) { grid-template-columns: repeat(9, minmax(0, 1fr)); align-items: end; }
+    .palco > .gallery:not(.gallery--pares) > figure:not(.sangra, :last-child) { margin-bottom: 2.25rem; }
+    .palco > .gallery:not(.gallery--pares) > figure:not(.sangra) > a { grid-column: 1 / span 5; }
+    .palco > .gallery:not(.gallery--pares) > figure:not(.sangra) > figcaption { grid-column: 6 / -1; }
+    .palco > .gallery:not(.gallery--pares) > figure:nth-child(odd):not(:first-child, .is-wide) > a { grid-column: 5 / -1; }
+    .palco > .gallery:not(.gallery--pares) > figure:nth-child(odd):not(:first-child, .is-wide) > figcaption { grid-column: 1 / span 4; }
+    /* a larga vai até a margem direita, sem passar muito do tamanho do arquivo nem da altura da janela; a legenda fica na coluna que
+       o índice deixou, com fundo próprio pelo mesmo motivo da galeria longa */
+    .palco > .gallery:not(.gallery--pares) > figure:is(.is-wide, :first-child):not(.sangra) { grid-template-columns: repeat(12, minmax(0, 1fr)); margin-inline-start: calc((100% + var(--vao)) / -3); background: var(--bg); }
+    .palco > .gallery:not(.gallery--pares) > figure:is(.is-wide, :first-child):not(.sangra) > a { grid-column: 4 / -1; justify-self: start; min-width: 0; max-width: 100%; }
+    .palco > .gallery:not(.gallery--pares) > figure:is(.is-wide, :first-child):not(.sangra) .browser { width: min(100vw, 2090px * var(--W, 1), 84svh * var(--R, 9)); max-width: 100%; }
+    .gallery .browser--estreita { --R: 1.32; max-width: min(100%, 62rem); }
+    .palco > .gallery:not(.gallery--pares) > figure:is(.is-wide, :first-child):not(.sangra) > figcaption { grid-area: 1 / 1 / auto / span 3; padding-right: 1rem; }
+  }
+
+  /* uma tela no meio da Solução fica ao lado da lista, onde sobra espaço */
+  @media screen and (min-width: 64em) {
+    #solucao > .list:has(+ .gallery) { grid-column: 1 / span 5; }
+    #solucao > .list + .gallery { grid-column: 6 / -1; margin-top: 3rem; }
+    #solucao > .list + .gallery figcaption { padding-right: 5.5rem; }
+  }
+
+  /* desafios: o problema à esquerda, a decisão à direita */
+  .challenges { display: grid; }
+  .challenge { display: grid; gap: 0.6rem var(--vao); padding-block: 1.5rem 1.9rem; border-top: 1px solid var(--border); }
+  .challenge h3 { font-size: var(--t-entrada); line-height: 1.12; letter-spacing: -0.012em; }
+  .challenge p { max-width: 38.29em; }
+  @media (min-width: 47.5em) { .challenge { grid-template-columns: 4fr 5fr; align-items: baseline; } }
+
+  /* monitor grande: contexto e tecnologias ficam na grade dos desafios, com o título à esquerda */
+  @media (min-width: 100em) {
+    :is(#contexto, #tecnologias) { align-items: baseline; }
+    :is(#contexto, #tecnologias) > h2 { grid-area: 1 / 1 / span 9 / span 4; }
+    :is(#contexto, #tecnologias) > :not(h2) { grid-column: 5 / -1; }
+    :is(#contexto, #tecnologias) > h2 + * { margin-top: 0; }
+  }
+
+  .results { display: grid; column-gap: var(--vao); }
+  .result { padding-block: 0.9rem 1.75rem; border-top: 1px solid var(--border); }
+  .result h3 { font-size: var(--t-apoio); font-weight: 400; font-stretch: 106%; line-height: 1.5; letter-spacing: 0; word-spacing: 0; color: var(--text-muted); }
+  .result p { max-width: min(15.84em, 100% - 1.25rem); margin-top: 0.35rem; font-size: var(--t-entrada); font-weight: 500; font-stretch: 100%; line-height: 1.2; letter-spacing: -0.012em; text-wrap: balance; }
+  @media (min-width: 37.5em) { .results { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+  @media (max-width: 74.9375em) { .results:has(> :nth-child(3)) { grid-auto-flow: row; } .results:has(> :nth-child(3)) .result p { max-width: 22.44em; } } /* três colunas ali dariam linhas de doze letras */
+
+  /* ---------- próximo projeto: de volta ao palco ---------- */
+  .pager { position: relative; }
+  .pager a { position: relative; }
+  .pager small { display: block; font-size: var(--t-apoio); color: var(--text-muted); }
+  .pager strong { font-weight: 500; font-stretch: 100%; }
+  .pager :is(.pager__anterior, .pager__tema) { grid-row: 3; justify-self: start; padding-block: 1.25rem 2.5rem; font-size: var(--t-apoio); }
+  .pager .pager__tema { justify-self: end; }
+  .pager :is(.pager__anterior, .pager__tema) small { display: inline; }
+  .pager :is(.pager__anterior, .pager__tema) strong { margin-left: 0.4rem; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--field); text-underline-offset: 0.25em; transition: text-decoration-color 0.2s; }
+  .pager :is(.pager__anterior, .pager__tema):hover strong { text-decoration-color: var(--luz); }
+  .pager .next { grid-column: tela; grid-row: 1; display: grid; grid-template-columns: subgrid; align-items: end; }
+  .pager .next::before { content: ""; grid-area: 1 / 1 / 2 / -1; align-self: stretch; } /* reserva a linha da imagem */
+  .pager .next picture { display: contents; }
+  .pager .next img {
+    grid-area: 1 / 2 / 2 / -1;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: 0 0;
+    border-radius: var(--raio) 0 0 var(--raio);
+    filter: brightness(0.32);
+    transition: filter 0.4s var(--entra);
+  }
+  .pager .next > span { grid-area: 1 / 2 / 2 / -2; position: relative; padding: clamp(1rem, 3vw, 2.5rem) 0; text-wrap: balance; }
+  .pager .next strong {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0.02em 0.14em 0.06em;
+    border-radius: var(--raio);
+    font-size: min(var(--t-case), 11.8vw); /* "de atendimentos" não quebra, e a letra pode ser grande */
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    word-spacing: 0.07em;
+    color: var(--tinta);
+    background: linear-gradient(var(--luz-centro), var(--luz-centro)) 0 0 / 0 100% no-repeat var(--luz);
+    transition: background-size 0.36s var(--entra);
+  }
+  .pager .next strong span { position: relative; } /* acima das faixas: em duas linhas, a de baixo cobriria a cedilha da de cima */
+  .pager .next small { width: fit-content; margin-bottom: 0.5rem; padding: 0.15rem 0.7rem 0.2rem 0; border-radius: 4px; background: #0b0b0c; color: var(--text); }
+  .pager .pager__frase { grid-row: 2; max-width: 31.2em; padding-top: 0.75rem; line-height: 1.4; color: var(--text-muted); text-wrap: pretty; } /* a do cartão dele */
+  .pager .next:is(:hover, :focus-visible) img { filter: brightness(1); }
+  .pager .next:is(:hover, :focus-visible) strong { background-size: 100% 100%; }
+  /* sem largura para os dois, o título sai de cima da imagem */
+  @media (max-width: 63.9375em) {
+    .pager .next img { filter: brightness(0.75); }
+    .pager .next > span { grid-area: 2 / 2 / 3 / -2; padding: 0.75rem 0 0; }
+  }
+  @media (max-width: 43.6875em) {
+    .pager .pager__anterior { padding-bottom: 0.75rem; }
+    .pager .pager__tema { grid-row: 4; justify-self: start; padding-top: 0.75rem; }
+  }
+  @media (min-width: 64em) {
+    .pager { padding-top: 0; }
+    .pager .next img { grid-column: 6 / -1; justify-self: end; max-width: max(1040px, 47vw); } /* em px: é o arquivo que manda, e o menor tem 760 */
+    .pager .pager__frase { padding-top: 1.25rem; font-size: 1.125rem; }
+    .pager .next small { margin-bottom: 1rem; } /* a tarja do título sobe além da própria linha */
+  }
+
+  /* ---------- lista de projetos ---------- */
+  @media (max-width: 63.9375em) { .projects-hero { padding-bottom: 0; } }
+  .projects-hero h1 { max-width: 12em; font-size: var(--t-virada); line-height: 0.94; }
+  /* em janela baixa o título e a frase cabem em uma linha cada, e quem filtra vê os cartões mudarem */
+  @media screen and (min-width: 64em) and (max-height: 62em) {
+    .projects-hero h1 { max-width: none; font-size: 5.7vw; }
+    .projects-hero .case-hero__lead { grid-column: corpo; max-width: none; padding-right: 0; }
+  }
+
+  .toolbar { display: grid; gap: 0.9rem 2.5rem; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-left: -0.7rem; } /* o texto na margem; a caixa acesa fica pendurada */
+  .filter {
+    flex: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: var(--raio);
+    font-size: 1.1875rem;
+    background: linear-gradient(var(--luz), var(--luz)) 0 0 / 0 100% no-repeat;
+    transition: background-size 0.24s var(--entra), color 0.12s;
+  }
+  .filter small { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  @media (hover: hover) { .filter:hover { background-size: 100% 100%; background-image: linear-gradient(var(--surface-2), var(--surface-2)); } }
+  .filter[aria-pressed="true"] { background: var(--luz); color: var(--tinta); } /* cor lisa: o degradê, aqui, trava a rolagem na primeira vez que aparece */
+  .filter[aria-pressed="true"] small { color: inherit; }
+  /* no celular a faixa desliza com o dedo; com mouse, que não a arrasta, e no tablet, onde cabem, os temas quebram em linhas */
+  @media (max-width: 37.49875em), (max-width: 43.74875em) and (hover: none), (max-width: 68.6875em) and (max-height: 31.24875em) and (hover: none) {
+    .filters { flex-wrap: nowrap; margin-inline: calc(-1 * var(--gutter)); padding: 0.4rem 3.5rem 0.4rem var(--gutter); overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent); }
+    .filters::-webkit-scrollbar { display: none; }
+  }
+  /* na largura do tablet, a busca ocupa o que sobra da última linha dos temas */
+  @media (min-width: 43.75em) and (max-width: 68.74875em) and (min-height: 31.25em) {
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; margin-left: -0.7rem; }
+    .toolbar .filters { display: contents; }
+    .search { flex: 1 1 18rem; margin-left: 0.7rem; }
+  }
+  @media (min-width: 68.75em) { .toolbar { grid-template-columns: minmax(0, 1fr) 22rem; align-items: end; } }
+  @media (min-width: 75em) and (max-width: 85em) { .toolbar { grid-template-columns: minmax(0, 1fr) 17.5rem; column-gap: 1.4rem; } .toolbar .filter { font-size: 1.0625rem; } .toolbar input { font-size: 1rem; } } /* os nove temas em duas linhas */
+
+  .search { position: relative; display: block; }
+  .search svg { position: absolute; left: 0.9rem; top: 50%; width: 1.15rem; height: 1.15rem; translate: 0 -50%; color: var(--text-muted); pointer-events: none; }
+  .search input { width: 100%; min-height: 3rem; padding: 0.5rem 0.9rem 0.5rem 2.75rem; border: 1px solid var(--field); border-radius: var(--raio); background: transparent; }
+  .search input::placeholder { color: var(--text-muted); opacity: 1; }
+  @media (forced-colors: none) { .search input::-webkit-search-cancel-button { appearance: none; width: 1.5rem; height: 1.5rem; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center / 1.15rem no-repeat; cursor: pointer; } }
+  .results-count { margin-top: 1.5rem; font-size: var(--t-apoio); color: var(--text-muted); }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(3rem, 5.5vw, 5.5rem) var(--vao); margin-top: 1.5rem; }
+  .project-card { position: relative; grid-column: 1 / -1; }
+  .project-card__media { border-radius: var(--raio); overflow: clip; background: var(--surface); }
+  .project-card__media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .project-card__body { display: grid; justify-items: start; margin-top: 1.1rem; }
+  .project-card h3 { font-size: clamp(1.625rem, 1.45rem + 0.75vw, 2.125rem); line-height: 1.2; }
+  .project-card h3 a {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    margin-left: -0.16em;
+    padding: 0 0.16em 0.12em;
+    border-radius: 4px;
+    background: linear-gradient(var(--luz), var(--luz)) 0 0 / 0 100% no-repeat;
+    transition: background-size 0.24s var(--entra), color 0.12s;
+  }
+  .project-card h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .project-card h3 a:focus-visible { outline: 0; box-shadow: none; }
+  .project-card h3 a:focus-visible::after { border-radius: var(--raio); outline: 3px solid var(--luz); outline-offset: 4px; }
+  .project-card p { max-width: 31.2em; margin-top: 0.35rem; color: var(--text-muted); }
+  .project-card .project-card__cat { margin-top: 0.75rem; font-size: var(--t-apoio); }
+  .project-card .chips { display: inline; }
+  .project-card:is(:hover, :focus-within) h3 a { background-size: 100% 100%; color: var(--tinta); }
+  @media (hover: none) { .project-card:is(:hover, :active) .project-card__media { outline: 3px solid var(--luz); outline-offset: 3px; } } /* o título pode estar abaixo da dobra: a capa tocada responde junto */
+  .project-card__frase { display: none; }
+  /* no celular, os cinco primeiros dizem o nome antes da capa, para ele aparecer na primeira tela; do sexto em diante a lista fica compacta */
+  @media (max-width: 43.6875em) {
+    .projects-grid:not([data-filtrada]) {
+      .project-card:nth-child(-n + 5) { display: grid; gap: 1.1rem; }
+      .project-card:nth-child(-n + 5) .project-card__media { order: 1; }
+      .project-card:nth-child(-n + 5) .project-card__body { margin: 0; }
+      .project-card:nth-child(n + 6) { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: start; gap: 0 1rem; margin-top: -1.25rem; }
+      .project-card:nth-child(n + 6) .project-card__body { margin: -0.2rem 0 0; }
+      .project-card:nth-child(n + 6) h3 { font-size: 1.25rem; line-height: 1.15; }
+      .project-card:nth-child(n + 6) p { font-size: var(--t-apoio); line-height: 1.4; }
+      .project-card:nth-child(n + 6) .project-card__cat { display: none; }
+    }
+  }
+  @media (min-width: 43.75em) {
+    .project-card { grid-column: span 6; }
+    .projects-grid:not([data-filtrada]) .project-card:first-child { grid-column: 1 / -1; }
+  }
+  /* no tablet, o último que sobraria sozinho ocupa a linha, com o texto ao lado */
+  @media (min-width: 43.75em) and (max-width: 56.1875em) {
+    .projects-grid:not([data-filtrada]) .project-card:last-child:nth-child(even) {
+      display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center;
+      .project-card__media { grid-column: 1 / span 6; }
+      .project-card__body { grid-column: 7 / -1; margin: 0; }
+    }
+  }
+  @media (min-width: 56.25em) {
+    .project-card:nth-child(4n + 1 of :not([hidden])), .project-card:nth-child(4n of :not([hidden])) { grid-column: span 7; }
+    .project-card:nth-child(4n + 2 of :not([hidden])), .project-card:nth-child(4n + 3 of :not([hidden])) { grid-column: span 5; }
+    /* sem filtro, a lista tem hierarquia: um projeto abre, seis vêm grandes, os outros em três por linha.
+       Os que restam precisam fechar fileiras de três, o que o verificador confere: mudou o total, reveja quantos vêm grandes */
+    .projects-grid:not([data-filtrada]) {
+      .project-card:first-child { display: grid; grid-template-columns: subgrid; }
+      .project-card:first-child .project-card__media { grid-column: 1 / span 8; align-self: start; }
+      .project-card:first-child .project-card__body { grid-column: 9 / -1; grid-template-rows: auto auto auto 1fr; margin: 0; }
+      .project-card:first-child .project-card__frase { display: block; align-self: end; max-width: 11em; margin: 1.5rem 0 0; font-size: clamp(2.125rem, 3.5vw, 3.5rem); font-weight: 500; font-stretch: 100%; line-height: 1; letter-spacing: -0.025em; word-spacing: 0.06em; color: var(--text); text-wrap: balance; }
+      .project-card:is(:nth-child(2), :nth-child(5), :nth-child(6)) { grid-column: span 7; }
+      .project-card:is(:nth-child(3), :nth-child(4), :nth-child(7)) { grid-column: span 5; }
+      .project-card:nth-child(n + 8) { grid-column: span 4; }
+      .project-card:nth-child(n + 8) h3 { font-size: clamp(1.25rem, 1.55vw, 1.5rem); }
+      .project-card:nth-child(n + 8) p:not(.project-card__cat) { font-size: 1rem; font-stretch: 100%; line-height: 1.42; }
+    }
+  }
+  /* com filtro ou busca, a resposta é o nome do projeto: ele vem antes da capa, para aparecer na primeira tela */
+  @media (max-width: 37.49875em), (min-height: 31.25em) {
+    .projects-grid[data-filtrada] .project-card { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 1.1rem; }
+    .projects-grid[data-filtrada] .project-card__media { order: 1; align-self: start; }
+    .projects-grid[data-filtrada] .project-card__body { margin: 0; align-content: start; }
+  }
+  /* a faixa de luz fica parada no meio da tela: cada projeto acende ao passar por ela */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .project-card { view-timeline: --cartao block; }
+      .project-card__media img { animation: passa-luz linear both; animation-timeline: --cartao; }
+      /* os dois primeiros já chegam acesos: abrem a página */
+      .project-card:is(:hover, :focus-within, :nth-child(-n + 2)) .project-card__media img { animation: none; }
+    }
+  }
+  @keyframes passa-luz {
+    0%, 100% { filter: brightness(0.7); }
+    32%, 66% { filter: brightness(1); }
+  }
+
+  /* celular deitado: uma capa grande tomaria a janela inteira */
+  @media (min-width: 37.5em) and (max-height: 31.24875em) {
+    :is(.projects-grid[data-filtrada] .project-card, .projects-grid .project-card:first-child) { display: grid; grid-column: 1 / -1; grid-template-columns: 2fr 3fr; align-items: center; column-gap: calc(2 * var(--vao)); }
+    :is(.projects-grid[data-filtrada] .project-card, .projects-grid .project-card:first-child) .project-card__body { margin: 0; }
+    .projects-grid[data-filtrada] { row-gap: 1.5rem; }
+  }
+
+  .empty { padding-bottom: 4rem; font-size: var(--t-entrada); }
+  .empty .acoes { align-items: center; margin-top: 1.25rem; font-size: 1rem; }
+
+  /* ---------- chamada final ---------- */
+  .cta h2 { max-width: 9em; font-size: var(--t-virada); line-height: 0.94; }
+  .cta__lead { max-width: 52rem; margin-top: 1.5rem; font-size: var(--t-entrada); line-height: 1.28; color: var(--text-muted); }
+  .cta .acoes { margin-top: 2.25rem; }
+  div + .cta--case { padding-top: 0; } /* nos cases; na lista ela vem depois da grade */
+  :is(.cta--case, .cta--folha) h2 { max-width: none; font-size: var(--t-cena); line-height: 1; }
+  .cta--folha { padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4.5rem) clamp(2rem, 3vw, 3rem); }
+  @media (min-width: 64em) {
+    .cta--case { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--vao); }
+    .cta--case > * { grid-column: 4 / -1; }
+  }
+  /* quem chega direto a um case também vê quem fez: os olhos na mesma faixa de luz, acesa junto com o título */
+  .cta__retrato { position: relative; aspect-ratio: 3; margin-bottom: 1.5rem; border-radius: var(--raio); overflow: clip; background: #0b0b0c; }
+  .cta__retrato img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 21%; }
+  @media (min-width: 64em) {
+    .cta__retrato { grid-area: 1 / 1 / span 3 / span 3; aspect-ratio: auto; margin: 0 1.25rem 0 0; }
+    .cta__retrato img { object-position: 55% 0; scale: 1.7; transform-origin: 56% 12%; }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .cta__retrato img + img { animation: abre linear both; animation-timeline: view(); animation-range: entry 40% cover 38%; }
+    }
+  }
+
+  /* ---------- currículo (folha) ----------
+     data-theme="light" no próprio elemento: é papel branco nos dois temas e na
+     impressão. O PDF sai desta página: mudou algo entre os marcadores folha,
+     rode scripts/gerar-pdf.ps1. */
+  /* folha:inicio */
+  [data-page="curriculo"] body { background: var(--surface); }
+  .cv { max-width: 66rem; margin-inline: auto; padding-bottom: clamp(2rem, 6vw, 5rem); }
+  .cv-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: clamp(1rem, 3vw, 2rem); }
+  .folha { padding: clamp(1.25rem, 5vw, 4.5rem); border-radius: var(--raio); background: var(--bg); color: var(--text); outline: 1px solid var(--border); }
+  .folha h1 { margin-left: -0.04em; font-size: var(--t-case); line-height: 0.95; letter-spacing: -0.025em; }
+  .folha__cargo { margin-top: 0.75rem; font-size: var(--t-entrada); line-height: 1.2; }
+  .folha__contato { display: flex; flex-wrap: wrap; gap: 0.2rem 1.5rem; margin-top: 1.5rem; font-size: var(--t-apoio); }
+  .folha__contato li { min-width: 0; overflow-wrap: anywhere; }
+  @media (min-width: 56.25em) { .folha__contato { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 2.5rem; } }
+  .folha a { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--field); text-underline-offset: 0.22em; background: linear-gradient(var(--luz), var(--luz)) 0 0 / 0 100% no-repeat; transition: background-size 0.24s var(--entra); }
+  .folha a:hover { background-size: 100% 100%; }
+  .folha section { margin-top: 2.25rem; padding-top: 1.1rem; border-top: 1px solid var(--border-strong); }
+  .folha h2 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; }
+  .folha section > * + * { margin-top: 0.9rem; }
+  .cv-item + .cv-item { margin-top: 1.75rem; }
+  .cv-item__topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.5rem; }
+  .cv-item h3 { font-size: 1.125rem; font-weight: 600; font-stretch: 104%; line-height: 1.35; letter-spacing: 0; }
+  .cv-item__data { font-size: var(--t-apoio); font-variant-numeric: tabular-nums; }
+  .cv-item__empresa { color: var(--text-muted); }
+  .cv-lista { display: grid; gap: 0.4rem; margin-top: 0.6rem; padding-left: 1.1rem; font-size: 1rem; }
+  .cv-lista li, .cv-pares dd { text-wrap: pretty; }
+  .cv-lista li::marker { content: "–  "; }
+  .cv-pares { display: grid; gap: 0.55rem; font-size: 1rem; }
+  .cv-pares > div { display: grid; gap: 0 1.5rem; }
+  .cv-pares dt:not(.cv-item__data) { font-weight: 600; }
+  @media (min-width: 40em) { .cv-pares > div { grid-template-columns: 13.25rem minmax(0, 1fr); } }
+  @media (min-width: 60em) {
+    .folha section { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); column-gap: 1.5rem; }
+    .folha section > * { grid-column: 2; }
+    .folha section > h2 { grid-column: 1; grid-row: 1; }
+    .folha section > h2 + * { grid-row: 1; margin-top: 0; }
+  }
+  /* folha:fim */
+  @media screen { .folha section > p, .cv-lista li { max-width: 36em; } } /* no papel a linha é a da folha */
+
+  /* ---------- rodapé ---------- */
+  .site-footer { margin-top: -1px; font-size: var(--t-apoio); } /* com o zoom do sistema em 125 ou 150%, um fio de papel aparecia na emenda */
+  .site-footer__inner { display: grid; gap: 1.75rem 2rem; padding-block: clamp(2.5rem, 5vw, 4.5rem) 1.75rem; }
+  .site-footer__inner::before { content: ""; border-top: 1px solid var(--border); }
+  .site-footer__nome { font-size: var(--t-cena); font-weight: 500; font-stretch: 100%; line-height: 1; letter-spacing: -0.025em; word-spacing: 0.07em; }
+  .site-footer__nome small { display: block; margin-top: 0.75rem; font-size: var(--t-apoio); font-weight: 400; font-stretch: 106%; letter-spacing: 0; word-spacing: 0; color: var(--text-muted); }
+  .site-footer nav ul { display: flex; flex-wrap: wrap; gap: 0.2rem 1.5rem; }
+  @media (max-width: 29.9375em) { .site-footer nav ul { display: grid; grid-template-columns: repeat(3, 1fr); } }
+  .site-footer :is(nav a, .to-top) { display: inline-flex; align-items: center; gap: 0.4rem; padding-block: 0.45rem; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: transparent; text-underline-offset: 0.3em; transition: text-decoration-color 0.2s; }
+  .site-footer :is(nav a, .to-top):hover { text-decoration-color: var(--luz); }
+  .site-footer__note { display: flex; flex-wrap: wrap; gap: 0.2rem 1.5rem; color: var(--text-muted); }
+  .to-top { justify-self: start; }
+  @media (min-width: 60em) {
+    .site-footer__inner { grid-template-columns: 1fr auto; align-items: last baseline; }
+    .site-footer__inner::before { grid-column: 1 / -1; }
+    .site-footer__note { align-items: center; }
+    .to-top { justify-self: end; }
+  }
+
+  /* ---------- barra de ação do celular ----------
+     Aparece depois da abertura e some quando os mesmos links já estão na tela. Em janela
+     muito baixa (celular pequeno deitado, zoom de 400%) tomaria um quarto da altura: não existe. */
+  .barra { display: none; }
+  @media (max-width: 43.6875em) and (min-height: 25em) {
+    .js .barra {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      padding: 0.6rem var(--gutter) max(0.6rem, env(safe-area-inset-bottom));
+      background: #0b0b0c;
+      border-top: 1px solid var(--border);
+      translate: 0 110%;
+      visibility: hidden;
+      transition: translate 0.24s var(--entra), visibility 0s 0.24s;
+    }
+    .js .barra[data-visivel] { translate: 0 0; visibility: visible; transition-delay: 0s; }
+    .barra .btn--primary { border-color: #f5f5f3; background-color: #f5f5f3; } /* o amarelo da tela é o da página */
+    .js:has(.barra[data-visivel]) .header-actions .btn:not([aria-current]) { visibility: hidden; } /* o currículo já está na barra */
+    .site-footer { padding-bottom: 4.5rem; }
+  }
+
+  /* ---------- letra grande em celular ----------
+     Até 21em de largura (360 px com a letra em 130%, 390 px com 150%, 277 px de zoom) nada sai pela borda. */
+  @media screen and (max-width: 39.9375em) {
+    .cv-pares, .cv-pares > div { grid-template-columns: minmax(0, 1fr); }
+    .cv-pares dd { overflow-wrap: anywhere; }
+  }
+  @media (max-width: 21em) {
+    .js .barra { grid-template-columns: minmax(0, 1fr) auto; }
+    .btn { text-align: center; white-space: normal; }
+    .barra .btn { padding-inline: 0.4rem; font-size: var(--t-apoio); line-height: 1.1; }
+    .projects-grid:not([data-filtrada]) .project-card:nth-child(n + 6) { grid-template-columns: 5.5rem minmax(0, 1fr); }
+    .project-card :is(h3, p) { overflow-wrap: anywhere; }
+    main code { white-space: normal; overflow-wrap: anywhere; }
+  }
+  @media (max-width: 16em) { .site-footer nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 14em) { .header-actions .btn { display: none; } } /* o currículo está no menu */
+
+  /* ---------- aviso ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    z-index: 90;
+    translate: -50% calc(100% + 2rem); /* a caixa vazia também sai da tela */
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    padding: 0.7rem 1.1rem;
+    border-radius: var(--raio);
+    background: var(--luz);
+    color: var(--tinta);
+    font-weight: 600;
+    pointer-events: none;
+    opacity: 0; /* e nem assim é pintada: continua na árvore de acessibilidade, à espera da mensagem */
+    transition: translate 0.36s var(--entra), opacity 0s 0.36s;
+  }
+  .toast.is-visible { translate: -50% 0; opacity: 1; transition-delay: 0s; }
+  /* o do tema é uma dica do botão que o acende: embaixo, cobria os botões da abertura; amarelo, se confundia com o campo do nome */
+  @media (min-width: 50em) {
+    .toast[data-alto] { inset: calc(var(--header-h) - 2px) var(--gutter) auto auto; translate: 0; padding: 0.45rem 0.85rem; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-size: var(--t-apoio); font-weight: 400; transition: none; }
+    .toast[data-alto].is-visible { animation: desce 0.36s var(--entra); }
+  }
+  @keyframes desce { from { translate: 0 -0.75rem; } }
+  .mobile-nav .toast { top: calc(var(--header-h) + 0.5rem); bottom: auto; } /* embaixo ficam o currículo e o WhatsApp */
+
+  /* ---------- ampliação ---------- */
+  .lightbox { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; }
+  .lightbox::backdrop { background: #0b0b0c; }
+  .lightbox[open] { display: grid; grid-template-rows: auto 1fr auto; animation: abre 0.3s var(--viaja); }
+  @media (prefers-reduced-motion: no-preference) { .lightbox::backdrop { animation: abre 0.3s cubic-bezier(0.65, 0, 0.35, 1); } } /* sem isso a página some antes de a tela abrir */
+  .lightbox__top, .lightbox__bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem var(--gutter); }
+  .lightbox__count { font-size: var(--t-apoio); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-muted); }
+  .lightbox__stage { position: relative; display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; min-height: 0; }
+  .lightbox__stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--raio); background: #fff 0 0 / 100% 100%; }
+  .lightbox__folha { display: contents; }
+  .lightbox__zoom { margin-left: auto; background-color: var(--bg); }
+  .lightbox:has(.lightbox__zoom:not([hidden])) img { cursor: zoom-in; }
+  /* de perto: tamanho real, na largura toda da janela. Um clique ou toque alterna com a tela inteira */
+  .lightbox[data-perto] .lightbox__folha { display: grid; width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; }
+  /* a imagem vai de borda a borda: por fora dela, o anel de foco sairia da janela */
+  .lightbox__folha:focus-visible { outline: 0; box-shadow: none; }
+  .lightbox__stage:has(.lightbox__folha:focus-visible)::after { content: ""; position: absolute; inset: 0; z-index: 1; border: 3px solid var(--luz); outline: 2px solid var(--tinta); outline-offset: -5px; pointer-events: none; }
+  .lightbox[data-perto] .lightbox__folha img { width: var(--perto); max-width: none; max-height: none; margin: auto; cursor: zoom-out; }
+  /* cabe inteira na janela: o dedo de lado fica livre para trocar de imagem */
+  .lightbox[data-cabe] :is(.lightbox__stage, .lightbox__folha) { touch-action: pan-y pinch-zoom; }
+  .lightbox__bottom { min-height: 4.2rem; padding-inline: calc(var(--gutter) + 4rem); } /* as setas ficam dos lados da legenda, fora da imagem */
+  .lightbox__caption { max-width: 46rem; margin-inline: auto; padding-bottom: 0.4rem; text-align: center; font-size: var(--t-apoio); }
+  .lightbox .icon-button { width: 3rem; height: 3rem; border: 1px solid var(--field); background-color: var(--bg); }
+  .lightbox__nav { position: absolute; top: calc(100% + 0.6rem); z-index: 1; }
+  .lightbox__nav::after { content: ""; position: absolute; inset: -1rem; } /* errar a seta por pouco não fecha a tela */
+  .lightbox__nav--prev { left: var(--gutter); }
+  .lightbox__nav--prev svg { rotate: 180deg; }
+  .lightbox__nav--next { right: var(--gutter); }
+  @media (max-width: 43.6875em) and (min-height: 30.0625em) {
+    .lightbox__stage:has(.lightbox__nav:not([hidden])) { padding-bottom: 4rem; } /* o lugar das setas */
+    .lightbox__nav { top: auto; bottom: 0; }
+    .lightbox__bottom { min-height: 5.5rem; padding-inline: var(--gutter); align-items: start; }
+  }
+  /* janela baixa (telefone deitado, zoom de 400%, letra grande): a imagem fica com a altura toda, e a legenda vem depois, rolando */
+  @media (max-height: 25em), (max-width: 43.6875em) and (max-height: 30em) {
+    .lightbox { overflow-y: auto; }
+    .lightbox[open] { grid-template-rows: 100dvh auto; }
+    .lightbox__top { position: fixed; inset: 0 0 auto auto; z-index: 2; }
+    .lightbox__count { padding: 0.15rem 0.5rem; border-radius: var(--raio); background: var(--bg); }
+    .lightbox[data-perto] .lightbox__folha { overscroll-behavior-y: auto; }
+    .lightbox__bottom { min-height: auto; padding-inline: var(--gutter); }
+    .lightbox__nav { top: 60%; translate: 0 -50%; }
+  }
+
+  /* ---------- 404 ---------- */
+  .not-found { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto auto; justify-items: start; gap: 1.75rem; padding-block: 1.1rem clamp(1.5rem, 5vw, 4rem); }
+  .not-found > .brand { font-size: var(--t-apoio); }
+  .not-found h1 { align-self: end; font-size: clamp(min(3rem, 15vw), min(13.5vw, 18vh), 13rem); line-height: 0.9; letter-spacing: -0.03em; }
+  /* a primeira linha do título está coberta, como um nome nas telas do sistema */
+  .not-found__tarja { display: block; width: 4.35em; max-width: 100%; height: 0.76em; margin-bottom: 0.14em; border-radius: var(--raio); background: var(--text); }
+  .not-found > p { max-width: 40rem; font-size: var(--t-entrada); line-height: 1.28; }
+}
+
+/* ------------------------------------------------------------ utilities --- */
+@layer utilities {
+  .inteiro { white-space: nowrap; }
+  /* parte da legenda que descreve o que o recorte do celular deixa de fora */
+  @media (max-width: 43.6875em) { .so-largo { display: none; } }
+  @media (min-width: 43.75em) { .so-celular { display: none; } }
+
+  /* título que a luz varre ao entrar na tela; sem suporte, já nasce aceso */
+  @supports (animation-timeline: view()) and (background-clip: text) {
+    @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+      .case-section:not(#solucao, #resultados) > h2, :is(#solucao, #resultados) > h2 + p, .cta h2 {
+        animation: varre linear both;
+        animation-timeline: view();
+        animation-range: entry 40% cover 38%;
+      }
+      /* em duas linhas ou mais, a luz corre num <span>: assim ela lê uma linha e depois a outra */
+      .case-section:not(#solucao, #resultados) > h2, :is(#solucao, #resultados) > h2 + p > span, .cta h2 > span {
+        color: transparent;
+        background: linear-gradient(90deg, var(--text) calc(var(--varre) - 22%), var(--apagado) var(--varre));
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+      /* o fundo só pinta dentro da caixa: folga para as pernas de g, j e p */
+      .case-section:not(#solucao, #resultados) > h2 { padding-block: 0.12em 0.24em; margin-block: -0.12em -0.24em; }
+    }
+  }
+
+  /* sem o main.js estes controles não fazem nada */
+  :root:not(.js) :is([data-theme-toggle], [data-menu-open], [data-copy], [data-print], .toolbar) { display: none; }
+  /* e o cabeçalho rola junto com a página */
+  :root:not(.js) .site-header { position: absolute; }
+
+  /* dedo no lugar do mouse: área de toque maior, sem mudar o desenho */
+  @media (pointer: coarse) {
+    .filter, .icon-button, .btn--sm { min-height: 2.75rem; }
+    .icon-button { min-width: 2.75rem; }
+    .filter { align-items: center; }
+    .folha__contato { row-gap: 1.35rem; }
+    :is(.breadcrumb, .folha__contato) a { padding-block: 0.65rem; }
+    .cv-pares dt a { display: inline-block; margin-block: -0.35rem; padding-block: 0.5rem; }
+    .site-footer :is(nav a, .to-top) { padding-block: 0.7rem; }
+  }
+
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%);
+    white-space: nowrap; border: 0;
+  }
+}
+
+/* ------------------------------------------------- transições de página ---
+   Oito faixas abrem da esquerda para a direita, uma depois da outra, como quem destaca linhas de um
+   documento. Na frente de cada uma vai um fio de luz: a página que sai é cortada um pouco adiante da que
+   chega, e o amarelo do fundo aparece no vão. A capa do projeto viaja entre as páginas. */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+::view-transition-group(root) { background: var(--luz); }
+::view-transition-old(root) { --dentro: transparent; --fora: #000; --luzir: clamp(8px, 1vw, 16px); }
+::view-transition-new(root) { --dentro: #000; --fora: transparent; --luzir: 0px; }
+::view-transition-old(root), ::view-transition-new(root) {
+  mix-blend-mode: normal;
+  mask:
+    linear-gradient(90deg, var(--dentro) calc(var(--f1) + var(--luzir)), var(--fora) 0) 0 0 / 100% 12.6% no-repeat,
+    linear-gradient(90deg, var(--dentro) calc(var(--f2) + var(--luzir)), var(--fora) 0) 0 14.286% / 100% 12.6% no-repeat,
+    linear-gradient(90deg, var(--dentro) calc(var(--f3) + var(--luzir)), var(--fora) 0) 0 28.572% / 100% 12.6% no-repeat,
+    linear-gradient(90deg, var(--dentro) calc(var(--f4) + var(--luzir)), var(--fora) 0) 0 42.858% / 100% 12.6% no-repeat,
+    linear-gradient(90deg, var(--dentro) calc(var(--f5) + var(--luzir)), var(--fora) 0) 0 57.144% / 100% 12.6% no-repeat,
+    linear-gradient(90deg, var(--dentro) calc(var(--f6) + var(--luzir)), var(--fora) 0) 0 71.43% / 100% 12.6% no-repeat,
+    linear-gradient(90deg, var(--dentro) calc(var(--f7) + var(--luzir)), var(--fora) 0) 0 85.716% / 100% 12.6% no-repeat,
+    linear-gradient(90deg, var(--dentro) calc(var(--f8) + var(--luzir)), var(--fora) 0) 0 100% / 100% 12.6% no-repeat;
+  animation: faixas 0.52s linear both;
+}
+@keyframes faixas {
+  0% { --f1: -4%; --f2: -4%; --f3: -4%; --f4: -4%; --f5: -4%; --f6: -4%; --f7: -4%; --f8: -4%; } /* o fio começa fora da tela */
+  25% { --f1: 78%; --f2: 60%; --f3: 42%; --f4: 26%; --f5: 13%; --f6: 5%; --f7: -4%; --f8: -4%; }
+  50% { --f1: 100%; --f2: 97%; --f3: 89%; --f4: 76%; --f5: 60%; --f6: 43%; --f7: 27%; --f8: 14%; }
+  75% { --f1: 100%; --f2: 100%; --f3: 100%; --f4: 99%; --f5: 94%; --f6: 85%; --f7: 73%; --f8: 58%; }
+  100% { --f1: 100%; --f2: 100%; --f3: 100%; --f4: 100%; --f5: 100%; --f6: 100%; --f7: 100%; --f8: 100%; }
+}
+/* o cabeçalho não se funde: do transparente ao preto, o papel de baixo apareceria como um clarão */
+::view-transition-old(site-header) { display: none; }
+::view-transition-old(site-header):only-child { display: block; }
+::view-transition-new(site-header) { animation: none; }
+:root:has(.mobile-nav[open]) .site-header { view-transition-name: none; } /* o menu aberto o cobre: separado, ele piscaria por cima */
+/* só viaja a capa do projeto que liga as duas páginas (main.js e o script do <head>
+   dizem qual); as outras apareceriam como fantasmas por cima das faixas */
+.case-hero__cover .browser, .project-card__media img, .pager .next img, [data-viaja] { view-transition-class: capa; }
+:root[data-troca] [style*="capa-"]:not([data-viaja]), :root[data-salto] [style*="capa-"] { view-transition-name: none !important; }
+[style*="--capa:"][data-viaja] { view-transition-name: var(--capa); }
+:root[data-troca] .case-hero__cover a::after { content: none; }
+/* a capa que sai fica embaixo da que chega, que vem sem fundo: em rede lenta, ela voaria em branco */
+:root[data-troca] :is(.case-hero__cover .browser, .project-card__media, .project-card__media *) { background: none; }
+:root[data-troca]::view-transition-old(*.capa), :root[data-troca]::view-transition-new(*.capa) { animation: none; mix-blend-mode: normal; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; overflow: clip; /* sem isto, a imagem passa da moldura e cobre o texto do cartão */ }
+:root[data-troca]::view-transition-old(*.capa):only-child { animation: some-capa 0.15s both; }
+@keyframes some-capa { to { opacity: 0; } }
+/* filtrar troca só a lista, com a mesma luz: a página não vira foto, e o clique seguinte chega ao botão */
+:root[data-filtrando] { view-transition-name: none; }
+:root[data-filtrando] .projects-grid { view-transition-name: lista; }
+:root[data-filtrando] .projects-grid img { view-transition-name: none !important; }
+::view-transition-old(lista) { animation: recolhe 0.42s cubic-bezier(0.65, 0, 0.35, 1) both; mix-blend-mode: normal; }
+::view-transition-new(lista) { animation: abre 0.42s cubic-bezier(0.65, 0, 0.35, 1) both; mix-blend-mode: normal; }
+@keyframes recolhe { from { clip-path: inset(0); } to { clip-path: inset(0 0 0 100%); } }
+::view-transition { pointer-events: none; }
+
+/* ------------------------------------------------------------ impressão --- */
+/* folha:inicio */
+@media print {
+  /* papel é claro em qualquer tema, inclusive o que na tela é palco */
+  :root, [data-theme], .palco, .case-hero, .site-header, .site-footer {
+    color-scheme: light;
+    --papel: #fff; --papel-apoio: #44444a; --bg: #fff; --surface: #f4f4f3; --surface-2: #e8e8e6; --text: #0b0b0c; --text-muted: #44444a; --text-subtle: #55555b; --field: #8a8a90;
+    --border: rgb(11 11 12 / 0.22); --border-strong: rgb(11 11 12 / 0.5); --apagado: #0b0b0c;
+  }
+  html { background: #fff; }
+  .skip-link, .site-header, .site-footer, .to-top, .mobile-nav, .toolbar, .pager, .toc, .toast, .barra, [data-copy] { display: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  main { padding-top: 0; }
+  .case-section > h2, .cta h2 > span { color: inherit; background: none; }
+  .browser, .project-card__media img { mask: none !important; filter: none !important; }
+
+  /* grades aninhadas se sobrepõem na quebra de página; blocos, não */
+  .case-layout, .case-layout > *, .case-section, .gallery, .challenges, .list { display: block; }
+  .list > * + * { margin-top: 0.5rem; }
+  .case-layout .case-section + .case-section { margin-top: 2.2rem; }
+  .gallery > * + * { margin-top: 1.2rem; }
+  .gallery figure { display: block; }
+  .gallery figcaption { margin-top: 0.4rem; }
+  .section { padding-block: 1.5rem; }
+  .case-hero__cover { background: none; }
+  .case-hero__cover > a { grid-column: 2 / -2; }
+  :is(h2, h3) { break-after: avoid; }
+  .browser, .gallery figure, .highlights > *, .challenge, .result, .fluxo li, .project-card, .list li { break-inside: avoid; }
+
+  /* a fonte aproxima o espaço de T, A e V; o espaço a mais evita que leitores de
+     currículo juntem as palavras ("DanielTorres") */
+  .cv-topo { display: none; }
+  [data-page="curriculo"] body { background: none; }
+  .container:has(.folha) { padding: 0; }
+  .cv { max-width: none; padding: 0; }
+  .folha { padding: 0; outline: 0; font-size: 9.2pt; line-height: 1.36; word-spacing: 0.07em; }
+  .folha h1 { font-size: 34pt; word-spacing: 0.1em; }
+  .folha__cargo { margin-top: 4pt; font-size: 12pt; }
+  .folha__contato { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 1.5pt 20pt; margin-top: 7pt; font-size: 8.4pt; }
+  .folha section { display: block; margin-top: 11pt; padding-top: 8pt; }
+  .folha section:not(:has(.cv-item)) { break-inside: avoid; }
+  .folha h2 { font-size: 14pt; break-after: avoid; }
+  .folha section > * + * { margin-top: 4pt; }
+  .folha section > h2 + * { margin-top: 7pt; }
+  .cv-item { break-inside: avoid; }
+  .cv-item + .cv-item { margin-top: 7pt; }
+  .cv-item h3 { font-size: 10pt; }
+  .cv-item__data { font-size: 8.4pt; }
+  .cv-item__empresa, .cv-lista, .cv-pares { font-size: 9.2pt; }
+  .cv-lista { gap: 1.2pt; margin-top: 2.5pt; padding-left: 11pt; }
+  .cv-pares { gap: 1.8pt; }
+  .cv-pares > div { display: block; break-inside: avoid; text-wrap: pretty; }
+  .cv-pares > div + div { margin-top: 1mm; }
+  .cv-pares :is(dt, dd, dt a) { display: inline; }
+  .cv-pares dt::after { content: ": "; }
+}
+@page { size: A4; margin: 13mm 16mm 12mm; @bottom-right { content: "Daniel Torres · " counter(page) "/" counter(pages); font: 7.5pt "Special Gothic", sans-serif; color: #44444a; } }
+@page :first { @bottom-right { content: none; } }
+/* folha:fim */
+
+/* o que não muda a folha do currículo fica fora da conta do PDF */
+@media print {
+  *, *::before, *::after { transition: none !important; } /* a folha sai no estado final, e não no meio dele */
+  :is(h2, h3) { break-inside: avoid; }
+  .cta--folha, .cta__retrato { display: none; }
+  .case-section.palco { padding: 0; border-image: none; }
+  :is(#solucao, #resultados) > h2 + p > span { color: inherit; background: none; }
+  .case-hero__atalhos, .breadcrumb { display: none; }
+  /* sem fundos, o navegador imprime branco no lugar deles: a sombra da capa taparia a captura */
+  .case-hero__cover .browser::after { content: none !important; }
+  .case-hero__cover .browser { border-radius: var(--raio); } /* na folha a capa não sangra */
+  .case-hero__cover .browser::before { inset: 0; }
+  code { padding: 0; } /* sem o fundo, a folga pareceria um espaço a mais */
+  .list li::before, .fluxo li::before, .fluxo li::after { print-color-adjust: exact; }
+  .fluxo strong { color: inherit; background: none; }
+  .fluxo li:last-child strong { color: var(--tinta); background: var(--luz); }
+  .privacy-note { break-after: avoid; }
+  .challenge h3 { break-after: auto; } /* ao lado do texto, o título prenderia um desafio no outro, e todos em uma folha só */
+  /* em colunas, a frase quebraria a cada duas palavras: na folha é um resultado por linha */
+  .results { grid-auto-flow: row; }
+  .result { padding-bottom: 1.1rem; }
+  .result p { max-width: none; }
+  .cta { break-inside: avoid; }
+  /* no papel não há link para seguir: saem os botões e o rodapé, e o contato vai por extenso, igual ao do currículo (na home ele já está na tabela) */
+  .acoes { display: none; }
+  .cta__lead::after { content: "(61) 99184-8154 · danieltorres2706@hotmail.com · devdanieltorres.github.io"; display: block; margin-top: 0.5rem; font-size: 1rem; font-weight: 600; color: var(--text); }
+  /* a chamada final em tamanho de texto: grande como na tela, ela gastava uma folha só para si */
+  .cta h2 { max-width: none; font-size: 1.75rem; }
+  .cta__lead { margin-top: 0.5rem; font-size: 1rem; line-height: 1.45; }
+  /* a lista vira catálogo: três projetos por linha, em poucas folhas */
+  .projects-grid { gap: 1.75rem 1rem; }
+  .projects-grid .project-card:nth-child(n) { display: block; grid-column: span 4; }
+  .projects-grid .project-card__frase { display: none !important; }
+  .projects-grid .project-card h3 { font-size: 1.05rem; }
+  .projects-grid .project-card p { font-size: 0.8125rem; line-height: 1.4; }
+  .project-card .project-card__body { margin-top: 0.6rem; }
+  .project-card .project-card__cat { margin-top: 0.35rem; }
+  .case-hero__cover figcaption, .gallery figcaption { padding-right: 0; }
+  /* duas capturas por linha, com o recorte do celular: no papel elas ficam do tamanho que têm nele */
+  .gallery { orphans: 1; widows: 1; } /* cada linha de capturas pode virar a folha sozinha */
+  .gallery figure:not(:only-child) { display: inline-block; width: 48.5%; margin: 0 0 1.25rem; vertical-align: top; }
+  .gallery figure:nth-child(odd):not(:only-child) { margin-right: 2%; }
+  .gallery figure:not(:only-child) .so-largo { display: none; }
+  .gallery figure:not(:only-child) .so-celular { display: inline; } /* a folha conta como tela larga, mas o recorte é o do celular */
+  .gallery figure:not(:only-child) .browser[style*="--w"] { aspect-ratio: var(--r, 4 / 3); }
+  .gallery figure:not(:only-child) .browser[style*="--w"] img { position: absolute; z-index: -1; inset: 0 auto auto 0; width: calc(100% / var(--w)); max-width: none; translate: calc(var(--x) * -100%) calc(var(--y) * -100%); }
+}
+
+/* alto contraste do sistema: sem isto, o filtro ligado e a página atual ficariam iguais aos outros */
+@media (forced-colors: active) {
+  .filter[aria-pressed="true"], .fluxo li:last-child strong { forced-color-adjust: none; }
+  .case-section.palco { border-image: none; } /* o sistema troca a cor do texto, e não a deste fundo */
+  .fluxo strong { animation: none; background: none; }
+  .fluxo li:last-child strong { color: var(--tinta); background: var(--luz); }
+  .filter:has(:checked) { forced-color-adjust: none; }
+  .nav a::after, .list li::before, .fluxo li::before { forced-color-adjust: none; background: CanvasText; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important; /* nem 0.01ms: quem muda um estilo e mede em seguida leria o valor antigo */
+  }
+  @view-transition { navigation: none; }
+}

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-page="projects">
+<head>
+    <meta charset="utf-8">
+    <title>Central de atendimentos — Case | Daniel Torres</title>
+    <meta name="description" content="Central de atendimentos interna: abertura de solicitações, chat por chamado, painel operacional e gráficos com os mesmos filtros e acesso por perfil.">
+    <link rel="canonical" href="https://devdanieltorres.github.io/central-atendimentos.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Daniel Torres">
+    <meta property="og:title" content="Central de atendimentos — case de Daniel Torres">
+    <meta property="og:description" content="A lista e os gráficos usam os mesmos filtros, para os números baterem. Chat em cada chamado.">
+    <meta property="og:url" content="https://devdanieltorres.github.io/central-atendimentos.html">
+    <meta property="og:image" content="https://devdanieltorres.github.io/assets/img/og/central-atendimentos.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Central de atendimentos: título do case ao lado da captura principal do módulo">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- layout:head -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6GHUnYQ/IS7u2gEQjhFIfERMiw2rgxNocNvVe7xl10M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta name="color-scheme" content="light dark">
+    <meta name="author" content="Daniel Torres">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <link rel="preload" href="assets/fontes/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}addEventListener('pagereveal',function(e){var v=e.viewTransition,s,c,r;d.removeAttribute('data-troca');if(!v)return;try{s=sessionStorage.getItem('capa')}catch(x){}document.querySelectorAll('[data-viaja]').forEach(function(a){a.removeAttribute('data-viaja')});c=s&&document.querySelector('[style$="capa-'+s+'"]');r=c&&c.getBoundingClientRect();if(r&&r.bottom>0&&r.top<innerHeight){c.setAttribute('data-viaja','');d.style.setProperty('--chegada','url("'+new URL('assets/capas/'+s+(innerWidth<700?'-celular':'')+'.webp',location)+'")')}d.setAttribute('data-chegou','');d.setAttribute('data-troca','');var f=function(){d.removeAttribute('data-troca')};v.finished.then(f,f)});addEventListener('load',function(){if(!d.hasAttribute('data-pronto'))d.classList.remove('js')})})();</script>
+    <script src="assets/js/main.js" defer></script>
+    <!-- /layout:head -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://devdanieltorres.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://devdanieltorres.github.io/projects.html" },
+        { "@type": "ListItem", "position": 3, "name": "Central de atendimentos", "item": "https://devdanieltorres.github.io/central-atendimentos.html" }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <!-- layout:header -->
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 21h14"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+        <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5A8.4 8.4 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+        <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+      </defs>
+    </svg>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span> <span class="brand__funcao"><span class="so-largo">Desenvolvedor </span><span class="inteiro">full-stack</span> PHP</span><span class="visually-hidden">: página inicial</span></a>
+        <nav class="nav" aria-label="Principal">
+          <ul role="list">
+            <li><a href="projects.html" data-nav="projects">Projetos</a></li>
+            <li><a href="index.html#sobre">Sobre</a></li>
+            <li><a href="index.html#experiencia">Experiência</a></li>
+            <li><a href="index.html#stack">Stack</a></li>
+            <li><a href="index.html#contato">Contato</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema">
+            <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          </button>
+          <a class="btn btn--sm" href="curriculo.html" data-nav="curriculo">Currículo</a>
+          <button class="icon-button menu-button" type="button" data-menu-open aria-controls="mobile-nav" aria-expanded="false" aria-label="Abrir menu">
+            <svg aria-hidden="true"><use href="#i-menu"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <dialog class="mobile-nav" id="mobile-nav" aria-label="Menu">
+      <div class="container">
+        <div class="mobile-nav__top">
+          <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">DT</span><span class="brand__text">Daniel Torres</span><span class="visually-hidden">: página inicial</span></a>
+          <button class="icon-button" type="button" data-menu-close aria-label="Fechar menu"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <ul role="list">
+          <li><a href="projects.html" data-nav="projects">Projetos</a></li>
+          <li><a href="index.html#sobre">Sobre</a></li>
+          <li><a href="index.html#experiencia">Experiência</a></li>
+          <li><a href="index.html#stack">Stack</a></li>
+          <li><a href="index.html#contato">Contato</a></li>
+          <li><a href="curriculo.html" data-nav="curriculo">Currículo</a></li>
+        </ul>
+        <p class="mobile-nav__contatos">
+          <a href="https://www.linkedin.com/in/danieltorres-dev" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/devdanieltorres" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:danieltorres2706@hotmail.com">E-mail</a>
+        </p>
+        <div class="mobile-nav__cta">
+          <a class="btn btn--primary" href="https://wa.me/5561991848154" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+          <a class="btn" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg>PDF<span class="visually-hidden"> do currículo</span></a>
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema">
+            <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <!-- /layout:header -->
+
+    <main id="conteudo">
+        <header class="case-hero">
+            <nav class="breadcrumb" aria-label="Você está em"><ol><li><a href="index.html">Início</a></li><li><a href="projects.html">Projetos<span class="so-celular"> de um SaaS de RH</span></a></li><li aria-current="page">Central de atendimentos</li></ol></nav>
+            <div class="case-hero__copy">
+                <span class="eyebrow">Atendimento · Chat e indicadores</span>
+                <h1>Central de&nbsp;atendimentos</h1>
+                <p class="case-hero__lead"><span class="inteiro">Help desk</span> interno de RH: o colaborador abre a solicitação por formulário e acompanha por chat. O time de atendimento opera tudo em um painel com filtros, ações por linha e indicadores.</p>
+                <p class="case-hero__atalhos"><a class="case-hero__atalho" href="#desafios">Ir para os desafios técnicos<svg aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="case-hero__atalho" href="#telas">Telas<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+                <dl class="facts">
+                    <div><dt>Contexto</dt><dd>Módulo de atendimento interno de um SaaS de RH <span class="inteiro">multi-tenant</span> em CodeIgniter e <span class="inteiro">SQL Server</span></dd></div>
+                    <div><dt>Perfis</dt><dd>Colaborador&nbsp;· Atendimento&nbsp;· RH&nbsp;· Gestão</dd></div>
+                    <div><dt>Meu papel</dt><dd>Desenvolvimento <span class="inteiro">full-stack</span>: <span class="inteiro">back-end</span>, banco de dados e interface</dd></div>
+                    <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP MVC</span>, <span class="chip">jQuery</span>, <span class="chip">Bootstrap</span>, <span class="chip">AJAX</span>, <span class="chip">gráficos em canvas</span></dd></div>
+                </dl>
+            </div>
+            <figure class="case-hero__cover" data-gallery>
+                <a href="assets/projetos/central-atendimentos/05.webp" data-lightbox data-caption="Gráficos de prioridade e de volume por dia, com status, presença de anexo e distribuição por empresa.">
+                    <div class="browser" style="--x: .5655; --y: .02; --w: .32; --r: 1.08; --X: .13; --Y: 0; --W: .87; --R: 2.8; --mx: .56; --my: 0; --mw: .44; --mr: 1.42; view-transition-name: capa-central-atendimentos"><img src="assets/projetos/central-atendimentos/05.webp" srcset="assets/projetos/central-atendimentos/05-960.webp 960w, assets/projetos/central-atendimentos/05.webp 1900w" sizes="(min-width: 1024px) 90vw, (min-width: 700px) 227vw, 300vw" width="1900" height="908" fetchpriority="high" alt="Painel analítico com gráficos de status, prioridade, anexos, volume por dia e distribuição por empresa (dados ocultados)"></div>
+                </a>
+                <figcaption>Gráficos de prioridade e de volume por dia<span class="so-largo">, com status e presença de anexo</span>.</figcaption>
+            </figure>
+        </header>
+
+        <div class="section container case-layout">
+            <aside class="toc" aria-label="Nesta página">
+                <p>Nesta página</p>
+                <ol role="list">
+                    <li><a href="#contexto">Contexto e problema</a></li>
+                    <li><a href="#solucao">Solução</a></li>
+                    <li><a href="#desafios">Desafios</a></li>
+                    <li><a href="#telas">Telas</a></li>
+                    <li><a href="#resultados">Resultados</a></li>
+                    <li><a href="#tecnologias">Tecnologias</a></li>
+                </ol>
+            </aside>
+
+            <div class="case-body">
+                <section class="case-section" id="contexto">
+                    <h2>Contexto e problema</h2>
+                    <p>Sem um módulo próprio, a abertura, o acompanhamento e a gestão de chamados ficam em lugares diferentes.</p>
+                    <ul class="list" role="list">
+                        <li>Tempo de resposta maior e pouco controle sobre prazos.</li>
+                        <li>Poucos números para decidir o que atender primeiro.</li>
+                    </ul>
+                </section>
+
+                <section class="case-section" id="solucao">
+                    <h2>Solução</h2>
+                    <p><span>Coloquei o&nbsp;pedido do&nbsp;colaborador e&nbsp;a&nbsp;resposta do&nbsp;atendimento no&nbsp;mesmo chamado.</span></p>
+                    <ul class="list" role="list">
+                        <li><strong>Colaborador:</strong> atalho na tela inicial e modal com duas abas (novo atendimento e meus atendimentos), com acesso rápido ao chat.</li>
+                        <li><strong>Formulário:</strong> tipo, subtipo, prioridade, contato, descrição e anexo.</li>
+                        <li><strong>Painel do atendimento:</strong> filtros por empresa, filial, status, tipo, prioridade, responsável, período, texto e chat pendente.</li>
+                        <li><strong>Ações por linha:</strong> detalhes, chat, atualização de status e exclusão, com paginação.</li>
+                        <li><strong>Painel analítico:</strong> gráficos por status, prioridade, anexo, empresa, filial e tipo, além do volume por dia.</li>
+                    </ul>
+                </section>
+
+                <section class="case-section" id="desafios">
+                    <h2>Desafios técnicos</h2>
+                    <div class="challenges">
+                        <div class="challenge"><h3>Números que não batem</h3><p>Se a lista e os gráficos filtrassem cada um do seu jeito, os números divergiriam. Os dois usam o mesmo conjunto de filtros.</p></div>
+                        <div class="challenge"><h3>Chamados de várias empresas</h3><p>O painel reúne chamados de várias empresas e filiais, e o acesso muda conforme o perfil. Antes de qualquer consulta, o sistema calcula as empresas permitidas pelo vínculo entre perfil e usuário.</p></div>
+                        <div class="challenge"><h3>Formulário que muda por tipo</h3><p>O subtipo depende do tipo de atendimento, então o formulário não pode ser fixo. A estrutura é padronizada, e a lista de subtipos se atualiza quando o colaborador escolhe o tipo.</p></div>
+                        <div class="challenge"><h3>Pendências difíceis de rastrear</h3><p>O time de atendimento precisa saber o que está pendente e quais mensagens ninguém leu. No painel, ele filtra os chats pendentes, responde e atualiza o status sem trocar de tela.</p></div>
+                    </div>
+                </section>
+
+                <section class="case-section palco" id="telas">
+                    <h2>Telas</h2>
+                    <p class="privacy-note"><svg aria-hidden="true"><use href="#i-shield"/></svg>Telas reais do sistema. O que identifica pessoas e clientes foi ocultado (LGPD).</p>
+                    <div class="gallery gallery--pares" data-gallery>
+                        <figure class="sangra">
+                            <a href="assets/projetos/central-atendimentos/08.webp" data-lightbox data-caption="Painel do atendimento. Filtros por empresa, tipo e status; na lista, chat e ações por linha.">
+                                <div class="browser" style="--x: .1335; --y: .1335; --w: .24; --r: 1.27; --X: .13; --Y: .13; --W: .87; --R: 2.1;"><img src="assets/projetos/central-atendimentos/08-960.webp" srcset="assets/projetos/central-atendimentos/08-960.webp 960w, assets/projetos/central-atendimentos/08.webp 1900w" sizes="(min-width: 1024px) 113vw, (min-width: 700px) 108vw, 383vw" width="960" height="459" loading="lazy" decoding="async" alt="Painel administrativo de atendimentos com filtros e listagem (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Painel do atendimento.</b> Filtros por empresa<span class="so-largo">, tipo</span> e status<span class="so-largo">; na lista, chat e ações por linha</span>.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="assets/projetos/central-atendimentos/07.webp" data-lightbox data-caption="Novo atendimento. Tipo, subtipo, anexo, contato e descrição, com a prioridade.">
+                                <div class="browser" style="--x: .279; --y: .118; --w: .28; --r: .98; --X: .279; --Y: .118; --W: .442; --R: 1.2;"><img src="assets/projetos/central-atendimentos/07-960.webp" srcset="assets/projetos/central-atendimentos/07-960.webp 960w, assets/projetos/central-atendimentos/07.webp 1900w" sizes="(min-width: 1024px) 109vw, (min-width: 700px) 213vw, 329vw" width="960" height="459" loading="lazy" decoding="async" alt="Formulário de novo atendimento (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Novo atendimento.</b> Tipo, subtipo, anexo, contato e descrição<span class="so-largo">, com a prioridade</span>.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="assets/projetos/central-atendimentos/06.webp" data-lightbox data-caption="Meus atendimentos. Acompanhamento dos próprios chamados com acesso ao chat.">
+                                <div class="browser" style="--x: .4475; --y: .176; --w: .275; --r: 2.7; --X: .2813; --Y: .0325; --W: .4437; --R: 2.08;"><img src="assets/projetos/central-atendimentos/06-960.webp" srcset="assets/projetos/central-atendimentos/06-960.webp 960w, assets/projetos/central-atendimentos/06.webp 1900w" sizes="(min-width: 1024px) 108vw, (min-width: 700px) 212vw, 335vw" width="960" height="459" loading="lazy" decoding="async" alt="Lista de atendimentos do colaborador (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Meus atendimentos.</b> Acompanhamento dos próprios chamados com acesso ao chat.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="assets/projetos/central-atendimentos/03.webp" data-lightbox data-caption="Chat do colaborador. Histórico de mensagens e campo de resposta, com envio de anexo.">
+                                <div class="browser" style="--x: .3125; --y: .037; --w: .25; --r: .95; --X: .268; --Y: .026; --W: .468; --R: 1.35;"><img src="assets/projetos/central-atendimentos/03-960.webp" srcset="assets/projetos/central-atendimentos/03-960.webp 960w, assets/projetos/central-atendimentos/03.webp 1900w" sizes="(min-width: 1024px) 103vw, (min-width: 700px) 201vw, 368vw" width="960" height="459" loading="lazy" decoding="async" alt="Chat do atendimento na visão do colaborador (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Chat do colaborador.</b> Histórico de mensagens e campo de resposta<span class="so-largo">, com envio de anexo</span>.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="assets/projetos/central-atendimentos/02.webp" data-lightbox data-caption="Chat do atendimento. O lado de quem responde, sem sair do painel.">
+                                <div class="browser" style="--x: .135; --y: 0; --w: .31; --r: 1.42; --X: .13; --Y: 0; --W: .47; --R: 1.49;"><img src="assets/projetos/central-atendimentos/02-960.webp" srcset="assets/projetos/central-atendimentos/02-960.webp 960w, assets/projetos/central-atendimentos/02.webp 1900w" sizes="(min-width: 1024px) 102vw, (min-width: 700px) 200vw, 297vw" width="960" height="459" loading="lazy" decoding="async" alt="Chat do atendimento na visão administrativa (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Chat do atendimento.</b> O lado de quem responde, sem sair do painel.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="assets/projetos/central-atendimentos/04.webp" data-lightbox data-caption="Detalhes do chamado. Dados operacionais, status e prioridade.">
+                                <div class="browser" style="--x: .247; --y: .05; --w: .25; --r: 1.395; --X: .247; --Y: .031; --W: .435; --R: 1.75;"><img src="assets/projetos/central-atendimentos/04-960.webp" srcset="assets/projetos/central-atendimentos/04-960.webp 960w, assets/projetos/central-atendimentos/04.webp 1900w" sizes="(min-width: 1024px) 110vw, (min-width: 700px) 217vw, 368vw" width="960" height="459" loading="lazy" decoding="async" alt="Detalhes de um atendimento (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Detalhes do chamado.</b> Dados operacionais, status e prioridade.</figcaption>
+                        </figure>
+                        <figure>
+                            <a href="assets/projetos/central-atendimentos/01.webp" data-lightbox data-caption="Entrada do fluxo. Atalho para o módulo direto na tela inicial do colaborador.">
+                                <div class="browser" style="--x: .128; --y: .418; --w: .2245; --r: 1.23; --X: .13; --Y: .415; --W: .355; --R: 2.6;"><img src="assets/projetos/central-atendimentos/01-960.webp" srcset="assets/projetos/central-atendimentos/01-960.webp 960w, assets/projetos/central-atendimentos/01.webp 1900w" sizes="(min-width: 1024px) 135vw, (min-width: 700px) 265vw, 410vw" width="960" height="459" loading="lazy" decoding="async" alt="Tela inicial do colaborador com atalho para iniciar um atendimento (dados ocultados)"></div>
+                            </a>
+                            <figcaption><b>Entrada do fluxo.</b> Atalho para o módulo direto na tela inicial do colaborador.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <section class="case-section" id="resultados">
+                    <h2>Resultados</h2>
+                    <p><span>Abrir e&nbsp;acompanhar um&nbsp;chamado ficou mais simples: o&nbsp;colaborador faz as&nbsp;duas coisas sem&nbsp;sair da&nbsp;tela inicial.</span></p>
+                </section>
+
+                <section class="case-section" id="tecnologias">
+                    <h2>Tecnologias</h2>
+                    <ul class="list" role="list">
+                        <li><strong><span class="inteiro">Back-end</span>:</strong> PHP em arquitetura MVC, com banco relacional acessado via Query Builder.</li>
+                        <li><strong><span class="inteiro">Front-end</span>:</strong> HTML, CSS, JavaScript, jQuery e Bootstrap, com filtros, alertas e ações em componentes reutilizáveis.</li>
+                        <li><strong>Assíncrono:</strong> AJAX para listagem, chat, status e métricas.</li>
+                        <li><strong>Gráficos:</strong> biblioteca em canvas carregada sob demanda, só quando o painel analítico é aberto.</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+        <section class="section container cta cta--case" aria-labelledby="conversa">
+            <div class="cta__retrato"><img src="assets/img/retrato/escuro-640.webp" width="640" height="649" loading="lazy" decoding="async" alt=""><img src="assets/img/retrato/luz-640.webp" srcset="assets/img/retrato/luz-640.webp 640w, assets/img/retrato/luz.webp 1100w" sizes="(min-width: 1024px) 38vw, 94vw" width="640" height="649" loading="lazy" decoding="async" alt="Daniel Torres, com uma faixa de luz sobre os olhos"></div>
+            <h2 id="conversa"><span>Caiu a ficha? Vamos conversar.</span></h2>
+            <p class="cta__lead">Sou Daniel Torres, desenvolvedor <span class="inteiro">full-stack</span> PHP em Brasília e principal desenvolvedor deste SaaS de RH, no&nbsp;qual trabalho desde nov&nbsp;2023. Posso apresentar este projeto em uma conversa técnica: arquitetura, decisões e trade-offs.</p>
+            <p class="acoes">
+                <a class="btn btn--primary btn--lg" href="https://wa.me/5561991848154" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+                <a class="btn btn--lg" href="mailto:danieltorres2706@hotmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Enviar e-mail</a>
+            </p>
+        </section>
+
+        <nav class="pager palco" aria-label="Outros projetos">
+            <a class="pager__anterior" href="psicosocial.html"><small>Anterior:</small> <strong>Psicossocial</strong></a>
+            <a class="pager__tema" href="projects.html#cat=atendimento"><small>Mais em</small> <strong>Atendimento</strong></a>
+            <a class="next" href="gestao-atestados.html">
+                <picture><source media="(max-width: 699px)" srcset="assets/capas/gestao-atestados-celular.webp" width="720" height="450"><img src="assets/capas/gestao-atestados.webp" width="1120" height="700" loading="lazy" decoding="async" alt="" style="view-transition-name: capa-gestao-atestados"></picture>
+                <span><small>Próximo projeto</small> <strong><span>Gestão de&nbsp;atestados</span></strong></span>
+            </a>
+            <p class="pager__frase">A conversa e a decisão, com justificativa, ficam no próprio atestado. O CID, código da doença, é tratado como dado sensível.</p>
+        </nav>
+    </main>
+
+    <!-- layout:footer -->
+    <footer class="site-footer">
+      <div class="barra" data-barra>
+        <a class="btn" href="assets/docs/curriculumDaniel.pdf" download="Curriculo-Daniel-Torres.pdf">Currículo em PDF</a>
+        <a class="btn btn--primary" href="https://wa.me/5561991848154" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="container site-footer__inner">
+        <p class="site-footer__nome">Daniel Torres <small>Desenvolvedor full-stack em Brasília, DF</small></p>
+        <nav aria-label="Rodapé">
+          <ul role="list">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="projects.html">Projetos</a></li>
+            <li><a href="curriculo.html">Currículo</a></li>
+            <li><a href="https://github.com/devdanieltorres" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/danieltorres-dev" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="mailto:danieltorres2706@hotmail.com">E-mail</a></li>
+          </ul>
+        </nav>
+        <p class="site-footer__note"><span>© <span data-year>2026</span></span> <span>HTML, CSS e JS puros, sem framework nem build.</span> <span>Tipografia: Special Gothic.</span></p>
+        <a class="to-top" href="#conteudo"><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-up"/></svg>Voltar ao topo</a>
+      </div>
+    </footer>
+    <!-- /layout:footer -->
+</body>
+</html>

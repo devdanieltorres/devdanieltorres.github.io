@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-daniel-torres",
+  "private": true,
+  "description": "Só ferramentas de verificação. O site não tem build nem dependências.",
+  "type": "module",
+  "scripts": {
+    "verificar": "node testes/verificar.mjs",
+    "testar": "playwright test",
+    "previa": "node testes/servidor.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1"
+  }
+}
