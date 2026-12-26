@@ -1043,7 +1043,7 @@ test.describe('quem chega pelo menu', () => {
 });
 
 test('no notebook, o menu mostra logo o telefone, os três números e o começo da stack', async ({ page }) => {
-  const inteiros = { Contato: ['contato', '(61) 99184-8154', 'Enviar e-mail'], Experiência: ['experiencia', '5.6 ao 8.5', '608', /^cerca de 240$/], Stack: ['stack', /^MVC/, /^Google Gemini/] };
+  const inteiros = { Contato: ['contato', '(61) 99184-8154', 'Enviar e-mail'], Experiência: ['experiencia', '608', /^até 500$/, /^cerca de 240$/], Stack: ['stack', /^MVC/, /^Google Gemini/] };
   for (const [width, height] of [[1280, 720], [1440, 900], [1920, 950]]) {
     await page.goto('about:blank');
     await page.setViewportSize({ width, height });
