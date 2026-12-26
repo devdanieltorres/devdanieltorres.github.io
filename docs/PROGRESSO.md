@@ -99,6 +99,14 @@ Os quatro testes novos foram rodados também contra uma cópia com os defeitos a
 - **Medida:** Lighthouse no celular em 25/12/2026: 97 na home e de 99 a 100 na lista, em dois cases e no currículo; acessibilidade, boas práticas e SEO com 100. A suíte passou de 270 testes.
 - **Arquivos:** todas as páginas, `partials/`, `main.css`, `home.css`, `simulacoes.css`, `main.js`, `ficha.js`, `retrato.js`, `scripts/`, `testes/`, `assets/capas/`, `assets/cenas/`, `assets/img/`.
 
+## Fase 9: a home apresenta o autor (26/12/2026)
+
+- **Feito:** home reordenada para falar do profissional antes do produto em que ele trabalha: frase com a tese na abertura, Sobre na segunda tela, seção nova de competências com a prova de cada uma, Experiência por decisão e responsabilidade. Das cinco cenas ficaram três, depois da Experiência, cada uma com o problema de engenharia em cima. Saíram a tabela dos módulos, a fachada e a ficha do contato. Função igual em toda parte: "Desenvolvedor full-stack". Currículo, PDF, cartão de contato, lista, fim dos cases e imagens de compartilhamento no mesmo tom. O porquê está em [ARQUITETURA.md](ARQUITETURA.md), em "A home apresenta o autor".
+- **Mantido:** visual, URLs, conteúdo técnico dos cases e todos os fatos. Nada novo foi afirmado: o texto só usa o que o site e o currículo já diziam.
+- **Medida:** em 1440 × 900, o Sobre foi de 10,8 telas para 1 tela do topo, e as simulações começam depois da quinta.
+- **Entrou na verificação:** "RH" recusado no título, nas descrições, na abertura e nos títulos da home; a primeira tela com nome, função, frase e botões em 15 tamanhos de janela; a ordem das seções.
+- **Arquivos:** `index.html`, `curriculo.html`, `projects.html`, os 28 cases (frase final), `partials/header.html`, `home.css`, `ficha.js`, `scripts/`, `testes/`, `assets/docs/`, `assets/img/og/`.
+
 ## Pendências
 
 **Dependem do autor**

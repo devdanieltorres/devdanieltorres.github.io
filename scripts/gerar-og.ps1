@@ -80,9 +80,9 @@ function Cartao([string]$nome, [string]$tipo, [string]$titulo, [string]$categori
 }
 
 $retrato = 'assets/img/retrato/luz.webp'
-Cartao 'home' 'pessoa' 'Desenvolvedor full-stack PHP' '' '28 projetos reais de um SaaS de RH: integrações com ERP, APIs REST e IA' $retrato
+Cartao 'home' 'pessoa' 'Desenvolvedor full-stack' '' 'PHP, JavaScript e SQL Server: integrações, APIs, segurança e modernização' $retrato
 Cartao 'curriculo' 'pessoa' 'Currículo' '' 'Desenvolvedor full-stack em Brasília, DF' $retrato
-Cartao 'projects' 'pessoa' '28 projetos reais' '' 'Recrutamento com IA, integração com ERP, ponto e assinatura eletrônica' $retrato
+Cartao 'projects' 'pessoa' '28 projetos reais' '' 'Integrações, IA, concorrência, segurança e modernização' $retrato
 
 # cases: título e categoria vêm da página; a imagem é a capa do celular, recortada no assunto
 foreach ($arq in Get-ChildItem $raiz -Filter *.html) {

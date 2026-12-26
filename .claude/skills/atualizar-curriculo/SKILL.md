@@ -10,7 +10,8 @@ description: Altera experiência, competências, formação ou contato no currí
 1. **Só entram fatos que o usuário informou.** Não complete lacunas, não arredonde tempo de experiência, não promova conhecimento a domínio. Na dúvida, pergunte.
 2. Edite `curriculo.html` entre `<!-- cv:inicio -->` e `<!-- cv:fim -->`. É uma coluna só, com títulos comuns, para sistemas de triagem lerem na ordem certa.
 3. Leve a mesma mudança para onde o fato se repete:
-   - `index.html`: frase da abertura, resumo, registro de experiência (os números ficam dentro de cada emprego, em `.marcas`), stack, formação, contato e o `ProfilePage` em JSON-LD;
+   - `index.html`: frase da abertura, Sobre (texto e ficha), Competências (cada linha com o link da prova), registro de experiência (os números ficam dentro de cada emprego, em `.marcas`), stack, contato e o `ProfilePage` em JSON-LD. A home apresenta o autor, e não o produto da empresa: comece pelo que ele fez, e deixe o setor como contexto (o verificador recusa "RH" no título, na abertura e nos títulos);
+   - se mudar a função: também `partials/header.html`, `assets/daniel-torres.vcf`, a `cta__lead` dos cases e da lista, e os textos `home` e `curriculo` em `scripts/gerar-og.ps1`;
    - tempo de casa na home: `data-duration-from`/`data-duration-to` calculam sozinhos, contando o mês de entrada e o de saída, como o LinkedIn; corrija a data e o texto reserva dentro da tag;
    - contato: também `partials/footer.html` (depois rode `sync-layout.ps1`) e `assets/daniel-torres.vcf`.
 4. Tecnologia nova na stack: com case que a cita, vira link com contagem; sem case, leva o nome do empregador onde foi usada.

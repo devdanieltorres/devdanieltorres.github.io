@@ -48,7 +48,7 @@ test.describe('robustez', () => {
     const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 800 } });
     const page = await ctx.newPage();
     for (const [url, seletor] of [
-      ['/index.html', '[data-theme-toggle], [data-menu-open], [data-copy], [data-convite], [data-perfil], [data-assinar], [data-erp-botao]'],
+      ['/index.html', '[data-theme-toggle], [data-menu-open], [data-copy], [data-convite], [data-erp-botao]'],
       ['/projects.html', '.filters, [data-search]'],
       ['/estoque-epi.html', '[data-disputa-botao]'],
       ['/integracao-erp.html', '[data-erp-botao]'],
@@ -113,7 +113,7 @@ test.describe('interações', () => {
   });
 
   test('nas páginas internas, o cabeçalho diz a função embaixo do nome, sem crescer', async ({ page }) => {
-    for (const [largura, texto] of [[390, 'full-stack PHP'], [820, 'full-stack PHP'], [960, 'Desenvolvedor full-stack PHP'], [1024, 'Desenvolvedor full-stack PHP']]) {
+    for (const [largura, texto] of [[390, 'Dev full-stack'], [820, 'full-stack'], [960, 'Desenvolvedor full-stack'], [1024, 'Desenvolvedor full-stack']]) {
       await page.setViewportSize({ width: largura, height: 800 });
       await page.goto('/estoque-epi.html');
       const funcao = page.locator('.site-header .brand__funcao'), nome = page.locator('.site-header .brand__text');
@@ -142,7 +142,7 @@ test.describe('interações', () => {
     await page.getByRole('button', { name: 'Ativar tema claro' }).click();
     await expect(aviso).toHaveText('Tema claro ligado. Vale nas áreas claras.');
     await expect(aviso).toBeInViewport();
-    // é uma dica do botão: não cobre o campo, os botões nem os dados da abertura
+    // é uma dica do botão: não cobre o nome, a tarja acesa, os botões nem os dados da abertura; sobre o começo da frase ela passa, por 3 segundos
     for (const [width, height] of [[1440, 900], [1366, 650], [1024, 640], [820, 1180]]) {
       await page.setViewportSize({ width, height });
       await page.goto('/index.html');
@@ -150,7 +150,7 @@ test.describe('interações', () => {
       await expect(aviso).toBeInViewport({ ratio: 1 });
       const cobertos = await aviso.evaluate((el) => {
         const a = el.getBoundingClientRect();
-        return [...document.querySelectorAll('.abertura :is(h1, .campos, a, input, button), .site-header :is(a, button)')]
+        return [...document.querySelectorAll('.abertura :is(h1, .campos, .aceso, a), .site-header :is(a, button)')]
           .filter((e) => { const b = e.getBoundingClientRect(); return b.left < a.right && b.right > a.left && b.top < a.bottom - 2 && b.bottom > a.top + 2; }).map((e) => e.textContent.trim() || e.tagName);
       });
       expect(cobertos, `${width} × ${height}`).toEqual([]);
@@ -226,17 +226,10 @@ test.describe('interações', () => {
       const vao = await page.evaluate((i) => document.getElementById(i).getBoundingClientRect().top - document.querySelector('.site-header').getBoundingClientRect().bottom, id);
       expect(Math.abs(vao - respiro), `${id}: vão de ${vao} px`).toBeLessThan(1);
     };
-    // Sobre está longe do contato e abre em um salto; dela até Experiência é perto, e a página rola
-    for (const [secao, id, respiro] of [['Contato', 'contato', 0], ['Sobre', 'sobre', 356], ['Experiência', 'experiencia', 20]]) {
+    for (const [secao, id, respiro] of [['Contato', 'contato', 0], ['Sobre', 'sobre', 0], ['Experiência', 'experiencia', 20]]) {
       await page.getByRole('button', { name: 'Abrir menu' }).click();
       await page.getByRole('dialog').getByRole('link', { name: secao }).click();
-      await chegou(id, respiro); // área escura encosta; o papel deixa um respiro, e Sobre deixa à vista o rosto na luz, logo acima
-      if (id === 'sobre') {
-        expect(await page.locator('.virada__dia img').evaluate((img) => {
-          const r = img.getBoundingClientRect();
-          return Math.min(r.bottom, innerHeight) - Math.max(r.top, document.querySelector('.site-header').getBoundingClientRect().bottom);
-        }), 'altura do retrato à vista').toBeGreaterThan(300);
-      }
+      await chegou(id, respiro); // área escura encosta, e Sobre também, para não sobrar uma tira da abertura; o resto do papel deixa um respiro
     }
     // link no meio do texto, com o cabeçalho escondido pela rolagem
     await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
@@ -310,11 +303,11 @@ test.describe('interações', () => {
     }
   });
 
-  test('no computador, o Sobre, a Trajetória e a Stack dividem as mesmas duas colunas', async ({ page }) => {
+  test('no computador, o Sobre, as competências, a Trajetória e a Stack dividem as mesmas duas colunas', async ({ page }) => {
     for (const width of [1366, 1440, 1920, 2560]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/index.html');
-      for (const coluna of [['.job h3', '.pilha__areas .chips'], ['.registro', '.job .list', '.pilha__dica']]) {
+      for (const coluna of [['.job h3', '.pilha__areas .chips'], ['.registro', '.competencias li p', '.job .list', '.pilha__dica']]) {
         const x = await page.evaluate((alvos) => alvos.map((s) => Math.round(document.querySelector(s).getBoundingClientRect().left)), coluna);
         expect(Math.max(...x) - Math.min(...x), `${width} px, ${coluna}: ${x}`).toBeLessThan(3);
       }
@@ -892,7 +885,7 @@ test.describe('interações', () => {
   test('no toque, o filtro cortado na borda responde ao primeiro toque', async ({ browser, baseURL }) => {
     const ctx = await browser.newContext({ baseURL, viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true });
     const page = await ctx.newPage(), botoes = page.locator('.filters button');
-    for (const pagina of ['/projects.html', '/index.html']) {
+    for (const pagina of ['/projects.html']) {
       await page.goto(pagina);
       const [n, y] = await botoes.evaluateAll((l) => {
         scrollTo({ top: l[0].getBoundingClientRect().top + scrollY - 300, behavior: 'instant' });
@@ -1077,7 +1070,7 @@ test.describe('interações', () => {
     expect(await some('.filter[aria-pressed="false"]')).toBe(true);
     expect(await some('.filter[aria-pressed="true"]')).toBe(false);
     await page.goto('/index.html');
-    for (const alvo of ['.sua-ficha .tarja', '.indice__sim']) expect(await some(alvo), alvo).toBe(false);
+    for (const alvo of ['.aceso', '.corrida__chegada']) expect(await some(alvo), alvo).toBe(false);
     await expect(page.locator('.convite__campo')).not.toHaveCSS('border-top-width', '0px'); // sem o amarelo, é a borda que diz que ali se escreve
     await expect(page.locator('.parede')).toBeHidden(); // sem a sombra que a separa, ela passaria por trás do texto
   });
@@ -1218,13 +1211,13 @@ test.describe('interações', () => {
     await page.goto('/index.html');
     // com um case só, o link vai direto para ele e diz o nome no lugar do número
     const diretos = await page.locator('#stack a.chip:not([href^="projects.html"])').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), a.querySelector('small').textContent.replace(/^em /, '')]));
-    const cartoes = Object.fromEntries(await page.locator('tr[data-previa] th a').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), a.textContent])));
     expect(diretos.length).toBeGreaterThan(5);
-    for (const [href, nome] of diretos) expect(cartoes[href], href).toContain(nome);
     const links = await page.locator('#stack a[href^="projects.html"]').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), Number(a.querySelector('small')?.textContent.match(/\d+/)) || a.textContent]));
     expect(links.length).toBeGreaterThan(12);
     // a base da plataforma não traz número: vale para todos
     await page.goto('/projects.html');
+    const cartoes = Object.fromEntries(await page.locator('.project-card h3 a').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), a.textContent])));
+    for (const [href, nome] of diretos) expect(cartoes[href], href).toContain(nome);
     const base = (await page.locator('[data-projects]').getAttribute('data-base')).split(', ').map((t) => t.replace(/ \d.*/, '')), total = await page.locator('[data-tec]').count();
     expect(links.filter(([, n]) => typeof n === 'string').map(([, n]) => n)).toEqual(base);
     for (const link of links) if (typeof link[1] === 'string') link[1] = total;
@@ -1240,66 +1233,6 @@ test.describe('interações', () => {
         await expect(aba.locator('[data-projects] > article:not([hidden])'), href).toHaveCount(n);
       }
     }));
-  });
-
-  test('o índice da plataforma troca a prévia com o mouse e com o teclado', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/index.html');
-    const previa = page.locator('[data-previa-img]'), indice = page.locator('.indice');
-    await indice.locator('tr[data-previa]', { hasText: 'Modelos de documentos' }).hover();
-    await expect(previa).toHaveAttribute('src', /modelos-documentos/);
-    await indice.getByRole('link', { name: 'Segurança de aplicação' }).focus();
-    await expect(previa).toHaveAttribute('src', /seguranca-aplicacao/);
-  });
-
-  test('quem só rola o índice vê a prévia da linha que está no meio da janela', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/index.html');
-    const linhas = page.locator('tr[data-previa]');
-    for (const i of [3, 6]) {
-      const linha = linhas.nth(i), capa = (await linha.locator('a').first().getAttribute('href')).replace('.html', '');
-      await linha.evaluate((tr) => { const r = tr.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + r.height / 2 - innerHeight * 0.455, behavior: 'instant' }); });
-      await expect(linha).toHaveAttribute('data-atual', '');
-      await expect(page.locator('tr[data-atual]')).toHaveCount(1);
-      await expect(page.locator('[data-previa-img]')).toHaveAttribute('src', new RegExp(capa));
-    }
-  });
-
-  test('no índice, o que rola passa por baixo da linha fixa dos títulos', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/index.html');
-    const naFrente = await page.locator('.indice tbody abbr').first().evaluate((sigla) => {
-      const titulo = document.querySelector('.indice thead th:last-child'), meio = (e) => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; };
-      sigla.scrollIntoView({ block: 'center', behavior: 'instant' });
-      // na primeira volta a linha ainda sobe junto e prende; na segunda, a sigla a alcança
-      for (let i = 0; i < 3; i++) scrollBy({ top: meio(sigla)[1] - meio(titulo)[1], behavior: 'instant' });
-      const [x, y] = meio(sigla);
-      return [Math.abs(y - meio(titulo)[1]) < 2, document.elementFromPoint(x, y).tagName];
-    });
-    expect(naFrente).toEqual([true, 'TH']);
-  });
-
-  test('a linha inteira do índice é o link: abre o case, e com Ctrl ou o botão do meio, em outra aba', async ({ page, context }) => {
-    for (const [width, height] of [[1440, 900], [2560, 1300], [800, 900]]) {
-      await page.setViewportSize({ width, height });
-      await page.goto('/index.html');
-      const linha = page.locator('tr[data-previa]', { hasText: 'Modelos de documentos' });
-      await linha.scrollIntoViewIfNeeded();
-      const c = await linha.boundingBox(), y = c.y + c.height / 2, fim = c.x + c.width - 4;
-      // o mouse vai ao ponto, sem mirar um elemento: quem recebe o clique é o link que cobre a linha
-      for (const botao of ['ControlOrMeta', 'middle']) {
-        const aba = context.waitForEvent('page');
-        if (botao === 'middle') await page.mouse.click(fim, y, { button: 'middle' });
-        else { await page.keyboard.down(botao); await page.mouse.click(fim, y); await page.keyboard.up(botao); }
-        const nova = await aba;
-        await expect(nova, `${width} px, ${botao}`).toHaveURL(/\/modelos-documentos\.html$/);
-        await nova.close();
-      }
-      await expect(page).toHaveURL(/\/index\.html$/);
-      expect(await page.evaluate(([x, y]) => document.elementFromPoint(x, y).closest('a'), [c.x + c.width + 4, y]), 'fora da linha, nada').toBeNull();
-      await page.mouse.click(c.x + c.width / 2, y);
-      await expect(page).toHaveURL(/\/modelos-documentos\.html$/);
-    }
   });
 
   test('no celular, a barra de ação espera a primeira tela e sai na chamada final', async ({ page }) => {
@@ -1470,11 +1403,4 @@ test.describe('interações', () => {
     expect(erros).toEqual([]);
   });
 
-  test('a prévia do índice funciona em janela que começou estreita', async ({ page }) => {
-    await page.setViewportSize({ width: 800, height: 900 });
-    await page.goto('/index.html');
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.locator('tr[data-previa]', { hasText: 'Modelos de documentos' }).hover();
-    await expect(page.locator('[data-previa-img]')).toHaveAttribute('src', /modelos-documentos/);
-  });
 });

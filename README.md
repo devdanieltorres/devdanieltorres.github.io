@@ -18,14 +18,14 @@ curriculo.html             currículo; também é a origem do PDF
 404.html                   página de erro (caminhos absolutos, mantida à mão)
 favicon.ico                ícone para navegador que não lê o SVG; sai de scripts\gerar-og.ps1
 assets/css/main.css        tokens, componentes, temas claro/escuro, impressão
-assets/css/home.css        só da home: abertura, cenas, fachada dos módulos
+assets/css/home.css        só da home: abertura, competências, cenas, virada
 assets/css/simulacoes.css  home e seis cases: tarja com o nome, assinatura, estoque, ERP
 assets/js/main.js          tema, menu, telas ampliadas, filtros, busca, seção atual
 assets/js/ficha.js         home e seis cases: nome do visitante, cenas, simulações
 assets/js/retrato*.js      luz do retrato em WebGL e suas texturas (só na home, depois da carga)
 assets/fontes/             fonte local e sua licença
 assets/projetos/<slug>/    capturas em WebP: NN.webp (1900px) e NN-960.webp
-assets/capas/, cenas/      recortes gerados das capturas: cards, fachada e telas da home
+assets/capas/, cenas/      recortes gerados das capturas: cards e parede da abertura
 assets/img/og/             imagens de compartilhamento (1200x630)
 assets/img/retrato/        retrato recortado: escuro, com luz e natural
 partials/                  head, header e footer comuns a todas as páginas
@@ -63,7 +63,7 @@ O roteiro completo está em [.claude/skills/novo-case/SKILL.md](.claude/skills/n
 1. **Proteja os dados.** Antes de tudo, tarje nas capturas nomes, matrículas, CPF, telefones, assinaturas, valores e razão social ([roteiro](.claude/skills/tarjar-capturas/SKILL.md)).
 2. **Crie o case** a partir de um parecido e troque textos, imagens e metadados.
 3. **Recorte a capa**: posição em `scripts\recortes.json` e `node scripts/gerar-recortes.mjs`.
-4. **Liste o projeto** em `projects.html` e na tabela da home, e ligue os links "Anterior" e "Próximo".
+4. **Liste o projeto** em `projects.html`, atualize as contagens da home e ligue os links "Anterior" e "Próximo".
 5. **Gere** o cartão de compartilhamento e acrescente a URL em `sitemap.xml`.
 6. **Rode o verificador** até ele não acusar mais nada.
 

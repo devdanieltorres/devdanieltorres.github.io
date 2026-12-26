@@ -30,9 +30,6 @@
     "batidas-atrasadas": ["01", 1100, 400, 760]
   },
   "cenas": {
-    "vaga": { "de": "01_recrutamento_ia_api_whatsapp/04_pagina_publica_da_vaga.png", "x": 0, "y": 46, "l": 840, "a": 1734, "larg": 720 },
-    "kanban": { "de": "01_recrutamento_ia_api_whatsapp/01_kanban_processo_seletivo.png", "x": 0, "y": 279, "l": 2148, "a": 906, "larg": 1900 },
-    "contrato": { "de": "02_modelos_documentos_assinatura/01_editor_de_modelos.png", "x": 229, "y": 599, "l": 1271, "a": 950, "larg": 1271, "q": 0.62 },
     "identificacao": { "de": "09_canal_denuncias/02_formulario_de_relato.png", "x": 48, "y": 26, "l": 760, "a": 208, "larg": 760 }
   },
   "parede": {

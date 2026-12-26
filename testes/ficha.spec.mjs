@@ -1,11 +1,6 @@
-/* A home "Ficha": o nome do visitante, as cenas, a assinatura, as janelas e a luz do retrato. */
+/* A home "Ficha": a abertura, o nome do visitante, as cenas, a assinatura e a luz do retrato. */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-
-// os totais saem da lista: projeto novo não quebra os testes
-const LISTA = readFileSync('projects.html', 'utf8');
-const TOTAL = LISTA.match(/<article class="project-card/g).length;
 
 const NOME = 'Zoraide'; // todos os nomes destes testes são inventados
 const COMPUTADOR = { width: 1440, height: 900 };
@@ -22,7 +17,7 @@ const irPara = (page, cena, p) => page.evaluate(([nome, ponto]) => new Promise((
   requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(ok)));
 }), [cena, p]);
 
-// o da abertura; no celular o rótulo continua: "Seu nome percorre as telas. Nada é enviado."
+// o do percurso; o da assinatura, em um case, tem outro nome
 const campoDoNome = (page) => page.getByRole('textbox', { name: /^Seu nome(?!,)/ });
 const campoDaAssinatura = (page) => page.getByRole('textbox', { name: 'Seu nome, para assinar' });
 const LUZ = 'rgb(255, 228, 92)';
@@ -51,14 +46,10 @@ test.describe('o nome do visitante', () => {
     await page.goto('/index.html');
     const campo = campoDoNome(page);
     const nomes = () => page.locator('[data-nome]').evaluateAll((els) => [...new Set(els.map((e) => e.textContent))].sort());
-    expect(await nomes()).toEqual(['VOCÊ', 'Você']);
+    expect(await nomes()).toEqual(['Você']);
 
     await campo.fill(`  ${NOME}   Lima `);
-    expect(await nomes()).toEqual(['ZORAIDE LIMA', 'Zoraide Lima']);
-    // na parede, tarjas curtas: só o primeiro nome, uma depois da outra
-    const naParede = page.locator('.parede .n b');
-    await expect(naParede.filter({ hasText: /^Zoraide$/ })).toHaveCount(await naParede.count());
-    await expect(naParede.last()).toBeVisible();
+    expect(await nomes()).toEqual(['Zoraide Lima']);
 
     const rastros = await page.evaluate(() => [location.href, document.cookie, JSON.stringify(localStorage), JSON.stringify(history.state), ...[...document.links].map((a) => a.href)].join(' '));
     expect(rastros).not.toMatch(/zoraide/i);
@@ -73,7 +64,7 @@ test.describe('o nome do visitante', () => {
     await outra.close();
 
     await campo.fill('');
-    expect(await nomes()).toEqual(['VOCÊ', 'Você']);
+    expect(await nomes()).toEqual(['Você']);
     expect(await page.evaluate(() => sessionStorage.getItem('nome-na-ficha'))).toBeNull();
     expect(pedidos.join(' ')).not.toMatch(/zoraide/i);
   });
@@ -91,7 +82,7 @@ test.describe('o nome do visitante', () => {
     await expect(page.locator('html')).toHaveAttribute('data-com-nome', '');
     await expect(page.locator('html')).toHaveAttribute('data-pronto', '');
     await expect(campoDoNome(page)).toHaveValue(NOME);
-    await expect(page.locator('.celular [data-nome]')).toHaveText(NOME);
+    await expect(page.locator('.corrida__chegada [data-nome]')).toHaveText(NOME);
     await expect(page).toHaveURL(/\/index\.html$/);
     expect(erros).toEqual([]);
   });
@@ -102,7 +93,7 @@ test.describe('o nome do visitante', () => {
     // o navegador dos testes não guarda páginas: imita a volta de um case onde o nome mudou
     await page.evaluate((n) => { sessionStorage.setItem('nome-na-ficha', n); window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); }, NOME);
     await expect(campoDoNome(page)).toHaveValue(NOME);
-    await expect(page.locator('.celular [data-nome]')).toHaveText(NOME);
+    await expect(page.locator('.corrida__chegada [data-nome]')).toHaveText(NOME);
   });
 
   test('entra só como texto', async ({ page }) => {
@@ -111,8 +102,8 @@ test.describe('o nome do visitante', () => {
     await page.goto('/index.html');
     for (const codigo of ['<script>alert(1)</script>', '<img src=x onerror=alert(1)>']) {
       await campoDoNome(page).fill(codigo);
-      await expect(page.locator('.celular [data-nome]')).toHaveText(codigo);
-      await expect(page.locator('[data-nome] *, .parede .n b *')).toHaveCount(0);
+      await expect(page.locator('.cena--epi .visually-hidden [data-nome]')).toHaveText(codigo);
+      await expect(page.locator('[data-nome] *')).toHaveCount(0);
     }
     expect(dialogos).toBe(0);
   });
@@ -130,75 +121,73 @@ test.describe('o nome do visitante', () => {
     }
   });
 
-  test('com Enter, a página desce até o percurso, que responde ao nome, sem recarregar', async ({ page }) => {
+  test('com Enter, a página desce até a primeira simulação, já com o nome, sem recarregar', async ({ page }) => {
     const erros = ouvirErros(page);
     await page.goto('/index.html');
-    const campo = campoDoNome(page);
-    const titulo = page.locator('#proj-titulo'), original = await titulo.textContent();
+    const campo = campoDoNome(page), titulo = page.locator('#cena-epi'), raia = page.locator('.corrida__largada');
     await campo.fill(`${NOME} Lima`);
     await campo.press('Enter');
-    await expect(titulo).toBeInViewport();
-    await expect(titulo).toHaveText(`Siga ${NOME}`);
     await expect(titulo).toBeFocused(); // é o que o leitor de tela diz, e o próximo Tab segue daqui
-    await expect(titulo.locator('span span')).toHaveCSS('background-color', LUZ); // o nome pousou no título
-    // o campo viajou com a tarja e volta a existir na abertura
-    await page.waitForFunction(() => { const topo = (e) => Math.round(e.getBoundingClientRect().top); return topo(document.querySelector('#projetos')) <= Math.ceil(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0); });
-    await page.evaluate(() => { dispatchEvent(new WheelEvent('wheel')); scrollTo({ top: 0, behavior: 'instant' }); }); // a roda encerra os últimos quadros da descida
+    await expect(raia).toHaveCSS('visibility', 'visible'); // a tarja pousou na raia
+    await expect(raia).toHaveText(`${NOME} Lima`);
+    await expect(titulo).toBeInViewport({ ratio: 1 });
+    // o campo viajou com a tarja e volta a existir no lugar dele
+    await page.waitForTimeout(400);
+    await irPara(page, 'siga', 0);
     await campo.fill('');
-    await expect(titulo).toHaveText(original);
+    await expect(raia).toHaveText('Você');
     await campo.fill(NOME);
     await expect(campo).toHaveValue(NOME);
     expect(new URL(page.url()).search).toBe('');
     expect(erros).toEqual([]); // a política de segurança recusaria o envio do formulário
   });
 
-  for (const [onde, janela] of [['no celular', { viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true }], ['no computador', { viewport: COMPUTADOR }]]) test(`${onde}, o Enter leva a tarja do campo ao nome no título, ou a "Você" sem nome, e só uma aparece de cada vez`, async ({ browser, baseURL }) => {
-    const ctx = await browser.newContext({ baseURL, ...janela }), page = await ctx.newPage();
-    for (const [nome, alvo] of [['', '.percurso__regra b'], [`${NOME} Lima`, '#proj-titulo span span']]) {
+  test('no computador, o Enter leva a tarja do campo à raia, e só uma aparece de cada vez; no celular, só a página anda', async ({ browser, baseURL }) => {
+    const mesa = await browser.newContext({ baseURL, viewport: COMPUTADOR }), page = await mesa.newPage();
+    for (const nome of ['', `${NOME} Lima`]) {
       await page.goto('/index.html');
       await campoDoNome(page).fill(nome);
-      const filme = page.evaluate(([destino, luz]) => new Promise((ok) => {
-        const quadros = [], estado = (e) => { const c = getComputedStyle(e); return c.color === 'rgba(0, 0, 0, 0)' ? 'vazio' : c.backgroundColor === luz ? 'aceso' : 'apagado'; };
+      const filme = page.evaluate(() => new Promise((ok) => {
+        const quadros = [], olhar = () => ({ campo: getComputedStyle(document.querySelector('[data-parada="0"]')).opacity, raia: getComputedStyle(document.querySelector('.corrida__largada')).visibility });
         requestAnimationFrame(function olha() {
-          const v = document.querySelector('.viajante[data-visivel]'), campo = document.querySelector('[data-parada="0"]'), pouso = document.querySelector(destino), voce = document.querySelector('.percurso__regra b');
-          const agora = { pouso: estado(pouso), voce: estado(voce), campo: getComputedStyle(campo).opacity };
-          if (v) quadros.push({ topo: v.getBoundingClientRect().top, ...agora });
-          else if (quadros.length) return ok({ quadros, topo: pouso.getBoundingClientRect().top, ...agora });
+          if (document.querySelector('.viajante[data-visivel]')) quadros.push(olhar());
+          else if (quadros.length) return ok({ quadros, fim: olhar() });
           requestAnimationFrame(olha);
         });
-      }), [alvo, LUZ]);
-      const saida = (await page.locator('[data-parada="0"]').boundingBox()).y;
+      }));
       await campoDoNome(page).press('Enter');
-      const { quadros, ...fim } = await filme;
-      if (janela.isMobile) { // no computador quem a leva é a rolagem, e um quadro perdido a adianta
-        expect(Math.abs(quadros[0].topo - saida), nome).toBeLessThan(60); // sai de cima do campo
-        expect(Math.abs(quadros.at(-1).topo - fim.topo), nome).toBeLessThan(8); // e pousa em cima do lugar dela
-      }
-      expect(quadros.filter((q) => q.campo !== '0' || q.pouso !== 'vazio' || nome && q.voce !== 'apagado'), nome).toEqual([]); // no caminho, o campo e o lugar dela esperam vazios
-      if (nome && janela.isMobile) expect(quadros.slice(1).filter((q, i) => q.topo > quadros[i].topo + 3)).toEqual([]); // sobe sempre, sem voltar
-      expect(fim, nome).toMatchObject({ pouso: 'aceso', voce: nome ? 'apagado' : 'aceso', campo: janela.isMobile ? '1' : '0' }); // no computador, a tarja só volta ao campo com a página
-      await expect(page.locator('#proj-titulo')).toBeInViewport({ ratio: 1 });
+      const { quadros, fim } = await filme;
+      expect(quadros.filter((q) => q.campo !== '0' || q.raia !== 'hidden'), nome).toEqual([]); // no caminho, o campo e o lugar dela esperam vazios
+      expect(fim, nome).toEqual({ campo: '0', raia: 'visible' });
     }
-    // no toque, com um nome escrito, as tarjas das telas deixam de levar ao campo: o dedo que rola não as aperta sem querer
-    if (janela.isMobile) for (const rotulo of await page.locator('label.tarja').all()) await expect(rotulo).toHaveCSS('pointer-events', 'none');
-    await ctx.close();
+    await mesa.close();
+    const bolso = await browser.newContext({ baseURL, viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true }), aba = await bolso.newPage();
+    await aba.goto('/index.html');
+    await campoDoNome(aba).fill(NOME);
+    await campoDoNome(aba).press('Enter');
+    await aba.waitForTimeout(1300);
+    await expect(aba.locator('#cena-epi')).toBeInViewport({ ratio: 1 });
+    await expect(aba.locator('.viajante')).toHaveCSS('visibility', 'hidden');
+    await expect(aba.locator('[data-parada="0"]')).toHaveCSS('opacity', '1');
+    await bolso.close();
   });
 
   test('a descida do Enter para com a roda do mouse, o dedo que rola ou uma tecla, mas não com o próprio Enter ainda apertado', async ({ page }) => {
     await page.setViewportSize(COMPUTADOR);
     for (const [tipo, evento, opcoes, para] of [['WheelEvent', 'wheel', {}, true], ['PointerEvent', 'pointercancel', {}, true], ['KeyboardEvent', 'keydown', { key: 'Escape' }, true], ['KeyboardEvent', 'keydown', { key: 'Enter', repeat: true }, false]]) {
       await page.goto('/index.html');
-      const alvo = await page.evaluate(() => document.querySelector('#projetos').getBoundingClientRect().top + scrollY);
+      const alvo = await page.evaluate(() => document.querySelector('.cena--epi').getBoundingClientRect().top + scrollY);
       await campoDoNome(page).fill(NOME);
+      const de = await page.evaluate(() => scrollY);
       await campoDoNome(page).press('Enter');
       // o gesto chega como evento, sem deslocamento: quem para a página é o script
-      const ali = await page.evaluate(([nome, qual, com]) => new Promise((ok) => {
+      const ali = await page.evaluate(([nome, qual, com, partida]) => new Promise((ok) => {
         requestAnimationFrame(function olha() {
-          if (scrollY < 20) return requestAnimationFrame(olha);
+          if (scrollY < partida + 20) return requestAnimationFrame(olha);
           window.dispatchEvent(new window[nome](qual, com));
           requestAnimationFrame(() => ok(scrollY));
         });
-      }), [tipo, evento, opcoes]);
+      }), [tipo, evento, opcoes, de]);
       expect(ali).toBeLessThan(alvo - 100);
       await page.waitForTimeout(1200); // mais do que a descida inteira leva
       const fim = await page.evaluate(() => scrollY), onde = `${evento} ${opcoes.key ?? ''}`;
@@ -218,38 +207,16 @@ test.describe('o nome do visitante', () => {
         await page.keyboard.press('Enter');
       } else await clicarDuasVezes(page, seta.x + seta.width / 2, seta.y + seta.height / 2, 200);
       await page.waitForTimeout(1300); // a descida leva um segundo
-      await expect(page.locator('#proj-titulo'), como).toBeInViewport({ ratio: 1 });
-      await expect(page.locator('#proj-titulo span span'), como).toHaveCSS('background-color', LUZ);
+      await expect(page.locator('#cena-epi'), como).toBeInViewport({ ratio: 1 });
+      expect(await page.evaluate(() => Math.round(document.querySelector('.cena--epi').getBoundingClientRect().top)), como).toBeLessThanOrEqual(1);
       await ctx.close();
     }
   });
 
-  test('sem nome escrito, a tarja vazia pousa em "Você" e não cobre o link nem toma o clique dele', async ({ page }) => {
-    for (const tamanho of [COMPUTADOR, NOTEBOOK, { width: 1180, height: 820 }]) {
-      await page.setViewportSize(tamanho);
-      await page.goto('/index.html');
-      const r = await page.evaluate(async () => {
-        const viajante = document.querySelector('.viajante'), link = document.querySelector('.percurso__topo a'), voce = document.querySelector('.percurso__regra b');
-        const fim = document.querySelector('.cena--vaga').getBoundingClientRect().top + scrollY + 40, achado = { cobre: 0, toma: 0, pousa: 999 };
-        for (let y = 0; y <= fim; y += 20) {
-          scrollTo({ top: y, behavior: 'instant' });
-          for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame);
-          if (!viajante.hasAttribute('data-visivel')) continue;
-          const [v, l, b] = [viajante, link, voce].map((e) => e.getBoundingClientRect());
-          if (Math.min(v.right, l.right) - Math.max(v.left, l.left) > 2 && Math.min(v.bottom, l.bottom) - Math.max(v.top, l.top) > 2) achado.cobre += 20;
-          if (document.elementFromPoint(l.left + l.width / 2, l.top + l.height / 2)?.closest('.viajante')) achado.toma += 20;
-          achado.pousa = Math.min(achado.pousa, Math.hypot(v.left - b.left, v.top - b.top));
-        }
-        return achado;
-      });
-      expect(r, `${tamanho.width} × ${tamanho.height}`).toMatchObject({ cobre: 0, toma: 0 });
-      expect(r.pousa, `${tamanho.width} × ${tamanho.height}`).toBeLessThan(6);
-    }
-  });
-
   test('digitado o nome, o navegador deixa de guardá-lo no histórico de formulários', async ({ page }) => {
-    await page.goto('/index.html');
-    for (const campo of [campoDoNome(page), campoDaAssinatura(page)]) {
+    for (const [pagina, doNome] of [['/index.html', campoDoNome], ['/cadastro-assinatura.html', campoDaAssinatura]]) {
+      await page.goto(pagina);
+      const campo = doNome(page);
       await expect(campo).toHaveAttribute('autocomplete', 'given-name'); // antes de digitar, a sugestão do navegador ajuda
       await campo.pressSequentially('Zo');
       await expect(campo).toHaveAttribute('autocomplete', 'off');
@@ -257,86 +224,58 @@ test.describe('o nome do visitante', () => {
     }
   });
 
-  test('no título, o nome composto e curto vai inteiro, em uma linha; os outros, só o primeiro', async ({ page }) => {
-    const titulo = page.locator('#proj-titulo');
-    for (const width of [320, 390, 1024, 1440]) {
-      await page.setViewportSize({ width, height: 768 });
-      await page.goto('/index.html');
-      for (const [nome, chamado] of [['Ana Beatriz Moreira', 'Ana Beatriz'], ['João Pedro', 'João Pedro'], ['Maria da Silva', 'Maria'], ['Luiz Henrique Santana', 'Luiz'], [NOME, NOME]]) {
-        await campoDoNome(page).fill(nome);
-        await expect(titulo).toHaveText(`Siga ${chamado}`);
-        const [linhas, direita] = await titulo.locator('span span').evaluate((e) => [e.getClientRects().length, e.getBoundingClientRect().right]);
-        expect(linhas, `${chamado}, ${width} px`).toBe(1);
-        expect(direita, `${chamado}, ${width} px`).toBeLessThanOrEqual(width);
-      }
-    }
-  });
-
   test('um clique no menu durante a descida do Enter leva aonde o menu diz', async ({ page }) => {
     await page.setViewportSize(COMPUTADOR);
     await page.goto('/index.html');
     await campoDoNome(page).fill(NOME);
+    const de = await page.evaluate(() => scrollY);
     await campoDoNome(page).press('Enter');
-    await page.locator('.nav').getByRole('link', { name: 'Contato' }).evaluate((a) => new Promise((ok) => {
+    await page.locator('.nav').getByRole('link', { name: 'Contato' }).evaluate((a, partida) => new Promise((ok) => {
       requestAnimationFrame(function olha() {
-        if (scrollY < 20) return requestAnimationFrame(olha);
+        if (scrollY < partida + 20) return requestAnimationFrame(olha);
         a.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); // o que vem antes de todo clique
         a.click();
         ok();
       });
-    }));
+    }), de);
     await page.waitForTimeout(1200); // mais do que a descida inteira leva
     await expect(page.locator('#contato h2')).toBeInViewport();
   });
 
-  test('a tarja que viaja pela vaga também leva ao campo', async ({ page }) => {
+  test('no começo do caminho, a tarja que viaja leva de volta ao campo; o Tab também', async ({ page }) => {
     await page.setViewportSize(COMPUTADOR);
     await page.goto('/index.html');
-    const viajante = page.locator('.viajante');
-    for (const p of [0.29, 0.57]) { // do formulário ao Kanban e, nele, de uma coluna à outra
-      await irPara(page, 'vaga', p);
-      await expect(viajante).toHaveAttribute('data-visivel', '');
-      const r = await viajante.boundingBox();
-      await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
-      await expect(campoDoNome(page), `em ${p}`).toBeFocused();
-      await expect(page.locator('.convite__campo'), `em ${p}`).toBeInViewport({ ratio: 1 });
-    }
-    // nas outras cenas ela é só desenho, e o que está embaixo continua clicável
-    await irPara(page, 'epi', 0.35);
-    await expect(viajante).toHaveCSS('pointer-events', 'none');
-  });
-
-  test('as tarjas da vaga são rótulos do campo: um clique nelas, ou o Tab, o traz à vista', async ({ page }) => {
-    const campo = campoDoNome(page), caixa = page.locator('.convite__campo');
+    const viajante = page.locator('.viajante'), campo = campoDoNome(page), caixa = page.locator('.convite__campo');
     const aVista = async () => {
       await expect(campo).toBeFocused();
       await expect(caixa).toBeInViewport({ ratio: 1 });
       await expect(caixa).toHaveCSS('opacity', '1');
     };
-    for (const tamanho of [CELULAR, COMPUTADOR]) {
-      await page.setViewportSize(tamanho);
-      await page.goto('/index.html');
-      await irPara(page, 'vaga', 0.02);
-      await page.locator('.celular label').click();
-      await aVista();
-    }
-    // no computador ele fica sem tinta enquanto a tarja viaja, mas continua no caminho do Tab
-    await irPara(page, 'vaga', 0);
+    await irPara(page, 'siga', 260); // em px: a seção é mais baixa que a janela
+    await expect(viajante).toHaveAttribute('data-visivel', '');
+    const r = await viajante.boundingBox();
+    await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
+    await aVista();
+    // o campo fica sem tinta enquanto a tarja viaja, mas continua no caminho do Tab
+    await irPara(page, 'epi', 0);
     await expect(caixa).toHaveCSS('opacity', '0');
-    await page.getByRole('link', { name: `Pular para os ${TOTAL} projetos` }).evaluate((a) => a.focus({ preventScroll: true }));
+    await page.locator('.cena--epi a.link').evaluate((a) => a.focus({ preventScroll: true }));
     await page.keyboard.press('Shift+Tab');
     await expect(caixa.getByRole('button')).toBeFocused();
     await expect(caixa).toHaveCSS('opacity', '1');
     await page.keyboard.press('Shift+Tab');
     await aVista();
+    // nas cenas ela é só desenho, e o que está embaixo continua clicável
+    await irPara(page, 'epi', 0.35);
+    await expect(viajante).toHaveCSS('pointer-events', 'none');
   });
 
-  test('com o foco ainda no campo, rolar pelo teclado ou trocar de aba não devolve a página ao topo', async ({ page }) => {
+  test('com o foco ainda no campo, rolar pelo teclado ou trocar de aba não devolve a página ao campo', async ({ page }) => {
     await page.setViewportSize(COMPUTADOR);
     await page.goto('/index.html');
     const campo = campoDoNome(page), altura = () => page.evaluate(() => Math.round(scrollY));
     await campo.fill(NOME);
-    let antes = 0;
+    let antes = await altura();
     for (let i = 0; i < 3; i++) {
       // o navegador perde a tecla que chega junto com o fim da rolagem anterior, em qualquer página
       const fim = page.evaluate(() => new Promise((ok) => { addEventListener('scrollend', () => setTimeout(() => ok(Math.round(scrollY)), 150), { once: true }); }));
@@ -350,46 +289,12 @@ test.describe('o nome do visitante', () => {
     expect(await altura()).toBe(antes);
   });
 
-  test('quem ouve a página encontra o nome nas cinco cenas', async ({ page }) => {
+  test('quem ouve a página encontra o nome nas três cenas', async ({ page }) => {
     for (const tamanho of [CELULAR, COMPUTADOR]) {
       await page.setViewportSize(tamanho);
       await page.goto('/index.html');
       await campoDoNome(page).fill(NOME);
-      for (const cena of ['vaga', 'contrato', 'epi', 'ferias', 'denuncia']) expect(await page.locator(`[data-cena="${cena}"]`).ariaSnapshot(), `${cena}, ${tamanho.width} px`).toContain(NOME);
-    }
-  });
-
-  test('onde a tarja não viaja, o nome já está aceso no título', async ({ page }) => {
-    for (const [width, height, reducedMotion] of [[1440, 900, 'reduce'], [1280, 540, 'no-preference'], [390, 664, 'no-preference']]) {
-      await page.emulateMedia({ reducedMotion });
-      await page.setViewportSize({ width, height });
-      await page.goto('/index.html');
-      await campoDoNome(page).fill(NOME);
-      await expect(page.locator('#proj-titulo span span'), `${width} × ${height}, movimento ${reducedMotion}`).toHaveCSS('background-color', LUZ);
-    }
-  });
-
-  test('no título, acento e perna de letra ficam dentro da caixa acesa', async ({ page, context }) => {
-    const lupa = await context.newPage(); // em branco, sem a política de segurança do site
-    await page.bringToFront();
-    for (const tamanho of [CELULAR, COMPUTADOR]) {
-      await page.setViewportSize(tamanho);
-      for (const nome of ['Ítalo', 'Thiago', 'Jaqueline']) {
-        await page.goto('/index.html');
-        await campoDoNome(page).fill(nome);
-        const caixa = page.locator('#proj-titulo span span');
-        await caixa.evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY - 200, behavior: 'instant' }));
-        await expect.poll(() => caixa.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(LUZ);
-        await expect(page.locator('.viajante[data-visivel]')).toHaveCount(0);
-        // a primeira e a última linha de luz, sem os cantos: um ponto escuro nelas é letra cortada
-        const r = await caixa.boundingBox(), foto = await page.screenshot({ clip: { x: r.x + 8, y: Math.ceil(r.y), width: r.width - 16, height: Math.floor(r.height) - 1 } });
-        const cortadas = await lupa.evaluate(async (b64) => {
-          const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode();
-          const c = new OffscreenCanvas(im.width, im.height).getContext('2d'); c.drawImage(im, 0, 0);
-          return [1, im.height - 2].map((y) => { const d = c.getImageData(0, y, im.width, 1).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] < 150) n++; return n; });
-        }, foto.toString('base64'));
-        expect(cortadas, `${nome}, ${tamanho.width} px`).toEqual([0, 0]);
-      }
+      for (const cena of ['epi', 'ferias', 'denuncia']) expect(await page.locator(`[data-cena="${cena}"]`).ariaSnapshot(), `${cena}, ${tamanho.width} px`).toContain(NOME);
     }
   });
 
@@ -413,59 +318,31 @@ test.describe('o nome do visitante', () => {
     await campoDoNome(page).fill(NOME);
     const erradas = await page.evaluate(async () => {
       const quadro = () => new Promise(requestAnimationFrame);
-      const fim = document.querySelector('[data-cena="denuncia"]').getBoundingClientRect().bottom + scrollY - innerHeight;
+      const alto = (nome) => document.querySelector(`[data-cena="${nome}"]`).getBoundingClientRect();
+      const comeco = alto('siga').top + scrollY - 200, fim = alto('denuncia').bottom + scrollY - innerHeight;
       const fora = [];
       for (let i = 0; i <= 80; i++) {
-        scrollTo({ top: (fim * i) / 80, behavior: 'instant' });
+        scrollTo({ top: comeco + ((fim - comeco) * i) / 80, behavior: 'instant' });
         await quadro(); await quadro(); await quadro();
-        // no contrato terminado e com a camisa, o nome fica onde entrou: quem segue é a assinatura, ou o pedido seguinte
-        const vistas = [...document.querySelectorAll('[data-parada], .viajante, #proj-titulo [data-aqui]')].filter((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
-        const soltas = vistas.filter((e) => !e.closest('[data-cena="contrato"][data-passou], [data-cena="epi"][data-passou]'));
-        if (!vistas.length || soltas.length > 1) fora.push(`${Math.round(scrollY)} px: ${soltas.map((e) => e.getAttribute('data-parada') ?? (e.matches('.viajante') ? 'viajante' : 'título')).join(' e ') || 'nenhuma'}`);
+        // com a camisa, o nome fica onde entrou: quem segue é o pedido seguinte
+        const vistas = [...document.querySelectorAll('[data-parada], .viajante')].filter((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
+        const soltas = vistas.filter((e) => !e.closest('[data-cena="epi"][data-passou]'));
+        if (!vistas.length || soltas.length > 1) fora.push(`${Math.round(scrollY)} px: ${soltas.map((e) => e.getAttribute('data-parada') ?? 'viajante').join(' e ') || 'nenhuma'}`);
       }
       return fora;
     });
     expect(erradas).toEqual([]);
   });
 
-  test('no notebook, a folha do contrato fica embaixo do cabeçalho, com e sem o nome', async ({ page }) => {
-    for (const [width, height] of [[1280, 560], [1366, 593], [1536, 560]]) {
-      await page.setViewportSize({ width, height });
-      for (const nome of ['', NOME]) {
-        await page.goto('/index.html');
-        if (nome) await campoDoNome(page).fill(nome);
-        await irPara(page, 'contrato', 0.95);
-        const [folha, cabecalho] = await page.evaluate(() => [document.querySelector('.contrato__folha').getBoundingClientRect().top, document.querySelector('.site-header').getBoundingClientRect().bottom]);
-        expect(folha, `${width} × ${height}, ${nome || 'sem nome'}`).toBeGreaterThan(cabecalho - 2);
-        await page.evaluate(() => sessionStorage.clear());
-      }
-    }
-  });
-
-  test('no contrato assinado, o nome fica impresso depois que a cena passa', async ({ page }) => {
-    await page.setViewportSize(COMPUTADOR);
-    await page.goto('/index.html');
-    await campoDoNome(page).fill(NOME);
-    const impresso = page.locator('[data-cena="contrato"] [data-parada]');
-    for (const p of [0.5, 1]) {
-      await irPara(page, 'contrato', p);
-      await expect(impresso).toHaveText(new RegExp(NOME, 'i'));
-      await expect(impresso, `em ${p}`).toHaveCSS('visibility', 'visible');
-    }
-    await page.evaluate(() => scrollBy({ top: innerHeight / 3, behavior: 'instant' }));
-    await expect(page.locator('.viajante')).toHaveAttribute('data-visivel', '');
-    await expect(impresso).toHaveCSS('visibility', 'visible');
-  });
 });
 
 test.describe('as cenas', () => {
   for (const [onde, tamanho] of TELAS) {
     test(`${onde}, dá para assinar com o ponteiro, pelo botão e limpar`, async ({ page }) => {
       await page.setViewportSize(tamanho);
-      await page.goto('/index.html');
-      await irPara(page, 'contrato', 0.85);
+      await page.goto('/cadastro-assinatura.html');
       const folha = page.locator('[data-assinatura]'), dica = page.locator('[data-assinar-texto]');
-      const assinado = /^Assinado às \d\d:\d\d:\d\d\. SHA-256 [0-9a-f]{12}… Nada foi enviado\.$/;
+      const assinado = /^Assinado às \d\d:\d\d:\d\d\. O desenho virou um PNG de \d+ KB\. Nada foi enviado\.$/;
       const convite = await dica.textContent();
       await folha.scrollIntoViewIfNeeded();
       const c = await folha.boundingBox();
@@ -490,15 +367,11 @@ test.describe('as cenas', () => {
       await expect(dica).toHaveText(assinado);
       await expect(outro).toBeHidden();
       await expect(escrever).toBeFocused();
-      await expect(page.locator('#seu-nome')).toHaveValue(NOME); // o campo da abertura, que ficou para trás
-      // a assinatura escrita é do nome: sem ele, some
-      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-      await page.locator('#seu-nome').fill('');
-      await expect(folha).not.toHaveAttribute('data-assinada');
-      await expect(dica).toHaveText(convite);
+      await page.goto('/index.html');
+      await expect(campoDoNome(page)).toHaveValue(NOME); // e vale também nas simulações da home
     });
 
-    test(`${onde}, o pedido só chega ao ERP quando ele volta e o RH efetiva`, async ({ page }) => {
+    test(`${onde}, o pedido só chega ao ERP quando ele volta e alguém efetiva`, async ({ page }) => {
       await page.setViewportSize(tamanho);
       await page.goto('/index.html');
       await irPara(page, 'ferias', 0.9);
@@ -563,39 +436,6 @@ test.describe('as cenas', () => {
     await conferir(true, 'movimento reduzido');
   });
 
-  test('no celular, o quadro corre até Entrevista, e o nome sai de Inscritos e pousa lá', async ({ page }) => {
-    await page.setViewportSize(CELULAR);
-    await page.goto('/index.html');
-    await campoDoNome(page).fill(NOME);
-    const kanban = page.locator('.kanban'), tarja = kanban.locator('.kanban__cartao .tarja');
-    const em = (altura) => kanban.evaluate(async (e, h) => {
-      scrollTo({ top: e.getBoundingClientRect().top + scrollY - innerHeight * h, behavior: 'instant' });
-      for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
-      const [q, f, t] = [e, e.querySelector('.kanban__faixa'), e.querySelector('.kanban__cartao .tarja')].map((x) => x.getBoundingClientRect());
-      return { faixa: Math.round(f.left - q.left), nome: (t.left - f.left) / f.width, dentro: t.left >= q.left && t.right <= q.right };
-    }, altura);
-    const inicio = await em(0.62), meio = await em(0.4), fim = await em(0.05);
-    expect(inicio.faixa).toBeGreaterThan(-5); // a primeira coluna encosta na borda esquerda
-    expect(inicio.nome).toBeLessThan(0.15);
-    expect(meio.faixa).toBeLessThan(inicio.faixa);
-    expect(fim.faixa).toBeLessThan(meio.faixa - 100);
-    expect(fim.nome).toBeGreaterThan(0.75); // na quarta coluna
-    for (const [onde, q] of Object.entries({ inicio, fim })) expect(q.dentro, onde).toBe(true);
-    await expect(tarja).toHaveText(NOME);
-  });
-
-  test('no tablet em pé, o telefone e o Kanban dividem a janela, com a mesma altura', async ({ page }) => {
-    for (const [width, height] of [[768, 1024], [820, 1180], [1080, 1920]]) {
-      await page.setViewportSize({ width, height });
-      await page.goto('/index.html');
-      const [t, k] = await page.locator('.cena--vaga :is(.celular, .kanban)').evaluateAll((l) => l.map((e) => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, fim: r.right }; }));
-      expect(Math.abs(t.y - k.y), `${width} px`).toBeLessThan(2);
-      expect(Math.abs(t.h - k.h), `${width} px`).toBeLessThan(2);
-      expect(Math.abs(k.fim - width), `${width} px`).toBeLessThan(1); // o quadro sai pela borda, como no celular
-      expect(t.w / width, `${width} px`).toBeGreaterThan(0.4);
-    }
-  });
-
   test('no celular, a camisa sai e o saldo muda na frente de quem lê, e não antes', async ({ page }) => {
     await page.setViewportSize(CELULAR);
     await page.goto('/index.html');
@@ -613,25 +453,11 @@ test.describe('as cenas', () => {
     expect(await saldo()).toBe('0');
   });
 
-  test('no celular, o contrato assinado continua preenchido para quem rola de volta', async ({ page }) => {
-    await page.setViewportSize(CELULAR);
-    await page.goto('/index.html');
-    await campoDoNome(page).fill(NOME);
-    const folha = page.locator('.contrato');
-    const animados = () => folha.evaluate((e) => [e, ...e.querySelectorAll('*')].filter((x) => getComputedStyle(x).animationName !== 'none').length);
-    expect(await animados()).toBeGreaterThan(0); // as variáveis viram dados com a rolagem
-    await page.getByRole('button', { name: 'Usar meu nome escrito' }).click();
-    await expect(page.locator('[data-assinatura]')).toHaveAttribute('data-assinada');
-    expect(await animados()).toBe(0);
-    await page.getByRole('button', { name: 'Limpar' }).click();
-    expect(await animados()).toBeGreaterThan(0);
-  });
-
   test('no celular, a simulação vem logo depois da primeira frase, e o Tab segue a ordem que se vê', async ({ page }) => {
     await page.setViewportSize(CELULAR);
     await page.goto('/index.html');
     const foraDeOrdem = await page.locator('.cena').evaluateAll((cenas) => cenas.flatMap((cena) => {
-      const partes = ['h3', 'h3 + p', '.celular, .contrato, .corrida, .etapas, .identidade', '.cena__nota', '.cena__tecnica', '.cena__mais a.link'].map((s) => cena.querySelector(s)).filter(Boolean);
+      const partes = ['h3', 'h3 + p', '.corrida, .etapas, .identidade', '.cena__nota', '.cena__tecnica', '.cena__mais a.link'].map((s) => cena.querySelector(s)).filter(Boolean);
       const topos = partes.map((e) => e.getBoundingClientRect().top);
       return topos.every((t, i) => !i || t > topos[i - 1]) ? [] : [cena.dataset.cena + ': ' + topos.map(Math.round)];
     }));
@@ -644,9 +470,8 @@ test.describe('as cenas', () => {
         await expect(page.locator('.cena').getByRole('link', { name: link })).toBeFocused();
       }
     };
-    await seguir(erp, 'Ver o case da integração com ERP');
-    await expect(page.locator('.cena--ferias [data-coberto]')).toHaveCount(0); // o ERP caiu à vista: já há uma ficha, e a nota seguinte leva a ela
-    await seguir(nao, 'sua ficha', 'Ver o case do canal de denúncias');
+    await seguir(erp, 'Ver o case: Integração com ERP Senior');
+    await seguir(nao, 'Ver o case: Canal de denúncias');
   });
 
   test('no case da integração, a gravação que falha no meio é conferida no ERP', async ({ page }) => {
@@ -801,7 +626,7 @@ test.describe('as cenas', () => {
       await page.setViewportSize(tamanho);
       await page.evaluate(({ width, height }) => new Promise((ok) => { let faltam = 5; const quadro = () => { if (innerWidth === width && innerHeight === height) faltam--; if (faltam) requestAnimationFrame(quadro); else ok(); }; quadro(); }), tamanho);
     };
-    for (const [cena, depois] of [['contrato', empe], ['denuncia', deitado], ['virada', empe]]) {
+    for (const [cena, depois] of [['epi', empe], ['denuncia', deitado], ['virada', empe]]) {
       await irPara(page, cena, 0.5);
       await esperar();
       const antes = await lendo();
@@ -814,67 +639,6 @@ test.describe('as cenas', () => {
     await esperar();
     await mudarJanela({ width: COMPUTADOR.width, height: 640 }); // só a altura muda
     expect(await lendo()).toContain('denuncia');
-  });
-
-  test('a ficha do contato só aparece para quem escreveu o nome ou viu o ERP cair', async ({ page }) => {
-    const ficha = page.locator('[data-sua-ficha]');
-    for (const tamanho of [CELULAR, COMPUTADOR]) {
-      await page.setViewportSize(tamanho);
-      await page.goto('/index.html#contato'); // chegou direto, sem passar pelas cenas
-      await expect(ficha).toBeHidden();
-      await page.goto('/index.html');
-      await campoDoNome(page).fill(NOME);
-      await expect(ficha).toBeVisible();
-      await expect(ficha).toContainText(NOME);
-      const anuncio = page.locator('.cena__ficha'); // "A sua ficha está no fim da página."
-      expect(await anuncio.evaluate((e) => getComputedStyle(e).display)).not.toBe('none');
-      await campoDoNome(page).fill('');
-      await expect(ficha).toBeHidden();
-      expect(await anuncio.evaluate((e) => getComputedStyle(e).display)).toBe('none');
-    }
-    for (const [tamanho, reducedMotion] of [[CELULAR, 'no-preference'], [{ width: 820, height: 1180 }, 'no-preference'], [COMPUTADOR, 'no-preference'], [COMPUTADOR, 'reduce']]) {
-      const onde = `${tamanho.width} px, movimento ${reducedMotion}`;
-      await page.emulateMedia({ reducedMotion });
-      await page.setViewportSize(tamanho);
-      await page.goto('/index.html');
-      await expect(ficha, onde).toBeHidden();
-      await page.locator('.cena [data-erp-aviso]').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
-      await expect(ficha, onde).toBeVisible();
-    }
-  });
-
-  test('a ficha do contato chega coberta e abre quando entra na tela', async ({ page }) => {
-    const cobertas = page.locator('[data-sua-ficha] :is(dd, .tarja)[data-coberto]'); // o nome também
-    for (const tamanho of [CELULAR, COMPUTADOR]) {
-      await page.setViewportSize(tamanho);
-      await page.goto('/index.html');
-      await campoDoNome(page).fill(NOME);
-      await expect(cobertas).toHaveCount(6);
-      await page.locator('[data-sua-ficha]').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
-      await expect(cobertas).toHaveCount(0);
-      await expect(page.locator('[data-sua-ficha] dd').first()).toBeInViewport();
-    }
-  });
-
-  test('o que ficou pendente na ficha do contato leva ao lugar de resolver, à vista e sem nada por cima', async ({ page }) => {
-    const ficha = page.locator('[data-sua-ficha]'), assinar = page.locator('.contrato [data-assinatura]'), religar = page.getByRole('button', { name: 'Religar o ERP' });
-    for (const tamanho of [COMPUTADOR, NOTEBOOK, { width: 1920, height: 950 }, { width: 820, height: 1180 }, { width: 390, height: 664 }]) {
-      await page.setViewportSize(tamanho);
-      await page.goto('/index.html');
-      await campoDoNome(page).fill(NOME);
-      for (const [pendente, alvo] of [['Espera a sua assinatura', assinar], ['Esperam o ERP voltar', religar]]) {
-        const onde = `${tamanho.width} × ${tamanho.height}, ${pendente}`;
-        await ficha.scrollIntoViewIfNeeded();
-        await ficha.getByRole('link', { name: pendente }).click();
-        await expect(alvo, onde).toBeInViewport({ ratio: 1 });
-        await expect(page.locator('html')).not.toHaveAttribute('data-salto');
-        const livre = await alvo.evaluate((e) => {
-          const r = e.getBoundingClientRect(), fixos = [...document.querySelectorAll('.header, .barra, .viajante[data-visivel]')].filter((f) => getComputedStyle(f).visibility === 'visible');
-          return fixos.filter((f) => { const q = f.getBoundingClientRect(); return q.width && q.left < r.right && q.right > r.left && q.top < r.bottom - 1 && q.bottom > r.top + 1; }).map((f) => f.className);
-        });
-        expect(livre, onde).toEqual([]);
-      }
-    }
   });
 
   test('no case da assinatura, o desenho vira PNG e os oito bytes do cabeçalho acendem', async ({ page }) => {
@@ -927,37 +691,9 @@ test.describe('as cenas', () => {
     }
   });
 
-  test('a ficha do contato conta o que a pessoa fez nas cenas', async ({ page }) => {
-    await page.setViewportSize(COMPUTADOR);
-    await page.goto('/index.html');
-    const linha = (rotulo) => page.locator('[data-sua-ficha] dl > div', { hasText: rotulo }).locator('dd');
-    await campoDoNome(page).fill(NOME);
-    await expect(linha('Vaga')).toHaveText('Em entrevista');
-    await expect(linha('Contrato')).toHaveText('Espera a sua assinatura');
-    await expect(linha('Férias')).toHaveText('Esperam o ERP voltar');
-    await expect(linha('Denúncia')).toHaveText('Nada consta');
-    await irPara(page, 'contrato', 0.85);
-    await page.getByRole('button', { name: 'Usar meu nome escrito' }).click();
-    await irPara(page, 'ferias', 0.9);
-    for (const nome of ['Religar o ERP', 'Efetivar o pedido']) await passoDoErp(page, nome);
-    await irPara(page, 'denuncia', 0.95);
-    await page.getByRole('radio', { name: 'Sim' }).check();
-    await expect(linha('Vaga')).toHaveText('Preenchida');
-    await expect(linha('Contrato')).toHaveText('Assinado nesta visita');
-    await expect(linha('Férias')).toHaveText('No ERP Senior');
-    await expect(linha('Denúncia')).toHaveText('Com o seu nome');
-    // quem abre um case e volta por outro caminho encontra a ficha como a deixou
-    await page.goto('/projects.html');
-    await page.goto('/index.html');
-    for (const [rotulo, texto] of [['Vaga', 'Preenchida'], ['Contrato', 'Assinado nesta visita'], ['Férias', 'No ERP Senior'], ['Denúncia', 'Com o seu nome']]) await expect(linha(rotulo)).toHaveText(texto);
-    await expect(page.getByRole('radio', { name: 'Sim' })).toBeChecked();
-    await page.getByRole('radio', { name: 'Não' }).check();
-    await expect(linha('Denúncia')).toHaveText('Nada consta');
-  });
-
   test('no toque, o dedo que rola a página não assina; o traço para o lado, ou depois de um toque, sim', async ({ page }) => {
     await page.setViewportSize(CELULAR);
-    await page.goto('/index.html');
+    await page.goto('/cadastro-assinatura.html');
     const folha = page.locator('[data-assinatura]'), dica = page.locator('[data-assinar-texto]');
     await folha.scrollIntoViewIfNeeded();
     await expect(folha).toHaveCSS('touch-action', 'pan-y');
@@ -998,7 +734,7 @@ test.describe('as cenas', () => {
   test('com o dedo de verdade, o traço que vira rolagem arma o quadro, e o seguinte assina', async ({ browser, baseURL }) => {
     const contexto = await browser.newContext({ baseURL, viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true });
     const page = await contexto.newPage(), cdp = await contexto.newCDPSession(page);
-    await page.goto('/index.html');
+    await page.goto('/cadastro-assinatura.html');
     const folha = page.locator('[data-assinatura]'), dica = page.locator('[data-assinar-texto]');
     await expect(dica).toHaveText('Toque no quadro amarelo. Depois, assine com o dedo.');
     const riscar = async (...cantos) => { // em partes do quadro, com o dedo passando pelo caminho
@@ -1026,47 +762,6 @@ test.describe('as cenas', () => {
     }
     await contexto.close();
   });
-
-  test('o contrato troca as variáveis pelos dados, e o que é pessoal fica sob tarja', async ({ page }) => {
-    await page.goto('/index.html');
-    const dados = page.locator('.contrato__variaveis b');
-    const visivel = () => dados.evaluateAll((els) => els.map((e) => +getComputedStyle(e).clipPath.replace(/inset\((.*)\)/, '$1').split(' ')[1]?.replace(/[^\d.]/g, '') || 0));
-    await irPara(page, 'contrato', 0.44);
-    await expect.poll(async () => Math.min(...await visivel())).toBe(100); // o parser ainda está achando as variáveis
-    await irPara(page, 'contrato', 0.9);
-    await expect.poll(async () => Math.max(...await visivel())).toBe(0); // cada campo se escreve no tempo
-    const data = /^\d{2}\/\d{2}\/\d{4}$/;
-    await expect(dados).toHaveText(['', '', '', '', 'Repositor de mercadorias', '5x2', 'não possui', 'R$ 1.850,00', 'mil oitocentos e cinquenta reais', data, data, '45', data]);
-    // começa hoje: 45 dias contando o primeiro, prorrogados até completar 90
-    const dias = await dados.evaluateAll((els) => els.map((e) => e.textContent.split('/').reverse()).filter((d) => d.length === 3).map(([a, m, d]) => Date.UTC(a, m - 1, d) / 864e5));
-    expect(dias.map((d) => d - dias[0])).toEqual([0, 44, 89]);
-    // o texto cabe na marca, e a vazia é preta
-    expect(await dados.evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent))).toEqual([]);
-    await expect(dados.first()).toHaveCSS('background-color', 'rgb(11, 11, 12)');
-  });
-
-  for (const [onde, tamanho] of TELAS) {
-    test(`${onde}, quem para de rolar no meio do contrato nunca encontra um campo pela metade`, async ({ page }) => {
-      await page.setViewportSize(tamanho);
-      await page.goto('/index.html');
-      const paradas = await page.evaluate(async (celular) => {
-        const alto = (e) => e.getBoundingClientRect().top + scrollY, cena = document.querySelector('.cena--contrato'), folha = cena.querySelector('.contrato__folha'), achados = [];
-        for (let n = 0; n <= 8; n++) {
-          // no computador, a cena presa; no celular, a folha que atravessa a janela
-          const y = celular ? alto(folha) - innerHeight + (0.42 + n * 0.02) * (innerHeight + folha.offsetHeight) : alto(cena) + (0.5 + n * 0.05) * (cena.offsetHeight - innerHeight);
-          scrollTo({ top: y, behavior: 'instant' });
-          // espera o desenho parar de mudar: campo preso à rolagem ficaria pela metade parado
-          const ler = () => [...cena.querySelectorAll('.contrato__variaveis b')].map((b) => parseFloat(getComputedStyle(b).clipPath.split(' ')[1]) || 0);
-          let antes, agora = ler();
-          do { antes = agora.join(); await new Promise((ok) => setTimeout(ok, 200)); agora = ler(); } while (agora.join() !== antes || cena.querySelector('.contrato__folha').getAnimations({ subtree: true }).some((a) => a instanceof CSSTransition && a.playState === 'running'));
-          achados.push(agora);
-        }
-        return achados;
-      }, tamanho === CELULAR);
-      expect(paradas.flat().filter((falta) => falta > 0 && falta < 100)).toEqual([]);
-      expect(paradas.filter((campos) => new Set(campos).size === 2).length, 'com uns cheios e outros por encher').toBeGreaterThan(1);
-    });
-  }
 
   for (const reducedMotion of ['no-preference', 'reduce']) for (const [width, height] of [[1440, 900], [390, 664]]) {
     test(`nome comprido não perde letra: encolhe e, se não couber, fica só o primeiro (${width} px${reducedMotion === 'reduce' ? ', movimento reduzido' : ''})`, async ({ page }) => {
@@ -1134,7 +829,7 @@ test.describe('as cenas', () => {
     await page.setViewportSize(COMPUTADOR);
     await page.goto('/index.html');
     await campoDoNome(page).fill(NOME);
-    const camisa = page.locator('.corrida__chegada'), solicitacao = page.locator('.etapas [data-parada="7"]'), viajante = page.locator('.viajante');
+    const camisa = page.locator('.corrida__chegada'), solicitacao = page.locator('.etapas [data-parada="3"]'), viajante = page.locator('.viajante');
     for (const p of [1.2, 1.6, 2, 2.4]) {
       await irPara(page, 'epi', p);
       await expect(camisa, `em ${p}`).toHaveCSS('visibility', 'visible');
@@ -1151,7 +846,7 @@ test.describe('as cenas', () => {
     await irPara(page, 'denuncia', 0.95);
     await page.getByRole('radio', { name: 'Sim' }).check();
     await irPara(page, 'ferias', 1);
-    for (const parada of ['9', '10']) await expect(page.locator(`.cena [data-parada="${parada}"]`)).toHaveCSS('visibility', 'visible');
+    for (const parada of ['5', '6']) await expect(page.locator(`.cena [data-parada="${parada}"]`)).toHaveCSS('visibility', 'visible');
   });
 
   test('no celular, responder à denúncia não anda a página nem chama o cabeçalho', async ({ page }) => {
@@ -1168,41 +863,6 @@ test.describe('as cenas', () => {
     await page.waitForTimeout(200);
     expect(await pergunta.evaluate((e) => [Math.round(e.getBoundingClientRect().top), Math.round(scrollY)])).toEqual(antes);
     await expect(cabecalho).toHaveAttribute('data-oculto', '');
-  });
-
-  test('no celular, os valores do contrato que cabem na tela aparecem inteiros', async ({ page }) => {
-    for (const width of [320, 360, 390, 430, 540]) {
-      await page.setViewportSize({ width, height: 700 });
-      await page.goto('/index.html');
-      const cortados = await page.locator('.contrato__variaveis b').evaluateAll((els) => els.filter((e) => e.textContent).map((e) => {
-        e.closest('.contrato__folha').style.animation = 'none'; // a folha já perto
-        const texto = document.createRange(); texto.selectNodeContents(e);
-        const r = texto.getBoundingClientRect();
-        return [e.textContent, r.left, r.right];
-      }).filter(([, a, b]) => b > 0 && (a < 0 || b > innerWidth)).map(([t, a, b]) => `${t} (de ${Math.round(a)} a ${Math.round(b)})`));
-      expect(cortados, `${width} px`).toEqual([]);
-    }
-  });
-
-  for (const [width, height] of [[1280, 600], [1366, 650], [1440, 545], [1440, 900]]) test(`assinar não tira a folha do lugar, a ${width} × ${height}`, async ({ page }) => {
-    await page.setViewportSize({ width, height });
-    for (const nome of ['', NOME]) {
-      await page.goto('/index.html');
-      await campoDoNome(page).fill(nome);
-      await irPara(page, 'contrato', 0.95);
-      const quadro = page.locator('.contrato [data-assinatura]'), dica = page.locator('.contrato [data-assinar-texto]'), antes = await quadro.boundingBox(), onde = nome || 'sem nome';
-      await page.mouse.move(antes.x + antes.width * 0.2, antes.y + antes.height * 0.6);
-      await page.mouse.down();
-      for (const [x, y] of [[0.4, 0.3], [0.6, 0.7], [0.8, 0.4]]) await page.mouse.move(antes.x + antes.width * x, antes.y + antes.height * y, { steps: 5 });
-      await page.mouse.up();
-      await expect(dica.locator('code')).toHaveText(/^SHA-256 [0-9a-f]{12}…$/);
-      expect(Math.abs((await quadro.boundingBox()).y - antes.y), onde).toBeLessThan(1);
-      // a frase inteira, entre a folha e o fim da janela
-      const [acima, abaixo] = await dica.evaluate((e) => { const t = document.createRange(); t.selectNodeContents(e); const r = t.getBoundingClientRect(); return [r.top - document.querySelector('.contrato__folha').getBoundingClientRect().bottom, innerHeight - r.bottom]; });
-      expect(acima, onde).toBeGreaterThan(0);
-      expect(abaixo, onde).toBeGreaterThan(0);
-      await page.evaluate(() => sessionStorage.clear());
-    }
   });
 
   test('girar o celular não estica a assinatura, e o traço seguinte sai embaixo do ponteiro', async ({ page }) => {
@@ -1237,16 +897,16 @@ test.describe('as cenas', () => {
     await expect(botao).toBeInViewport();
   });
 
-  test('cada cena diz de que projeto é, também a quem só ouve', async ({ page }) => {
-    const projetos = { vaga: 'Recrutamento e seleção', contrato: 'Modelos de documentos', epi: 'Estoque e EPI', ferias: 'Integração com ERP Senior', denuncia: 'Canal de denúncias' };
-    for (const [width, height] of [[1440, 900], [1024, 700]]) { // na janela baixa o nome não aparece, mas segue no título
+  test('cada cena diz que problema é, também a quem só ouve', async ({ page }) => {
+    const temas = { epi: 'Concorrência', ferias: 'Falha de integração', denuncia: 'Privacidade' };
+    for (const [width, height] of [[1440, 900], [1024, 700]]) { // na janela baixa o tema não aparece, mas segue no título
       await page.setViewportSize({ width, height });
       await page.goto('/index.html');
-      for (const [cena, projeto] of Object.entries(projetos)) await expect(page.getByRole('article', { name: new RegExp(`^${projeto} ?: `) }), `${cena}, ${width} × ${height}`).toHaveAttribute('data-cena', cena);
+      for (const [cena, tema] of Object.entries(temas)) await expect(page.getByRole('article', { name: new RegExp(`^${tema} ?: `) }), `${cena}, ${width} × ${height}`).toHaveAttribute('data-cena', cena);
     }
   });
 
-  test('o nome do projeto aparece inteiro abaixo do cabeçalho, ou não aparece quando falta altura', async ({ page }) => {
+  test('o tema da cena aparece inteiro abaixo do cabeçalho, ou não aparece quando falta altura', async ({ page }) => {
     for (const [width, height, aVista] of [[1440, 900, true], [1366, 607, true], [1180, 746, true], [390, 664, true], [1024, 700, false], [1280, 585, false], [2560, 720, false]]) {
       await page.setViewportSize({ width, height });
       await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
@@ -1257,13 +917,13 @@ test.describe('as cenas', () => {
           // no meio da cena presa; empilhada, com o começo dela logo abaixo do cabeçalho
           scrollTo({ top: cena.getBoundingClientRect().top + scrollY + (presas ? (cena.offsetHeight - innerHeight) / 2 : -60), behavior: 'instant' });
           for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
-          const nome = cena.querySelector('.cena__projeto'), r = document.createRange();
+          const nome = cena.querySelector('.cena__tema'), r = document.createRange();
           r.selectNodeContents(nome);
           medidas.push(getComputedStyle(nome).clipPath === 'none' ? r.getBoundingClientRect().top - Math.max(0, document.querySelector('.site-header').getBoundingClientRect().bottom) : null);
         }
         return medidas;
       }, width >= 1024);
-      expect(livres, `${width} × ${height}`).toHaveLength(5);
+      expect(livres, `${width} × ${height}`).toHaveLength(3);
       for (const livre of livres) if (aVista) expect(livre, `${width} × ${height}: distância até o cabeçalho`).toBeGreaterThan(8); else expect(livre, `${width} × ${height}`).toBeNull();
     }
   });
@@ -1274,9 +934,8 @@ test.describe('as cenas', () => {
       await page.setViewportSize({ width, height });
       const encostos = await page.locator('[data-cena]').evaluateAll((cenas) => cenas.flatMap((cena) => {
         const letras = (e) => { const r = document.createRange(); r.selectNodeContents(e); return [...r.getClientRects()].filter((q) => q.width > 1); };
-        const nota = cena.querySelector('.cena__nota'), folha = cena.querySelector('.contrato__folha');
+        const nota = cena.querySelector('.cena__nota');
         if (!nota) return [];
-        if (folha && letras(nota).some((a) => a.right > folha.getBoundingClientRect().left)) return ['a nota do contrato entra embaixo da folha'];
         return [...cena.querySelectorAll('.cena__texto h3, .cena__texto p, .cena__mais p')].filter((t) => letras(nota).some((a) => letras(t).some((b) =>
           Math.min(a.right, b.right) > Math.max(a.left, b.left) && Math.min(a.bottom, b.bottom) > Math.max(a.top, b.top) + 1)))
           .map((t) => cena.dataset.cena + ': ' + t.textContent.trim().slice(0, 40));
@@ -1317,30 +976,6 @@ test.describe('as cenas', () => {
     });
   }
 
-  test('no toque, a fachada diz o nome do projeto antes de abrir o case', async ({ browser, baseURL }) => {
-    const contexto = await browser.newContext({ baseURL, viewport: CELULAR, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
-    const page = await contexto.newPage();
-    await page.goto('/index.html');
-    const janela = page.locator('.fachada__janelas a').nth(5), tarja = page.locator('.fachada__abrir');
-    const destino = (await janela.getAttribute('href')).split('/').pop();
-    const projeto = await page.locator(`.indice th a[href="${destino}"]`).textContent();
-    await expect(tarja).toBeVisible();
-    // de início, oferece um projeto que a pessoa não viu nas cenas nem vai ver nas capas logo abaixo
-    const oferta = (await tarja.getAttribute('href')).split('/').pop();
-    await expect(page.locator(`.indice th a[href="${oferta}"]`)).toHaveCount(1);
-    await expect(page.locator(`.cena__mais a[href="${oferta}"], .indice tr:has(.indice__capa) a[href="${oferta}"]`)).toHaveCount(0);
-    await janela.tap();
-    await expect(tarja).toContainText(projeto);
-    await expect(page).toHaveURL(/index\.html$/);
-    // o nome aparece onde a pessoa está olhando: dentro da janela e acima da barra fixa
-    const [nome, barra] = [await tarja.boundingBox(), await page.locator('[data-barra]').boundingBox()];
-    expect(nome.y).toBeGreaterThan(0);
-    expect(nome.y + nome.height).toBeLessThanOrEqual(barra.y + 1);
-    await tarja.tap();
-    await expect(page).toHaveURL(new RegExp(`/${destino}$`));
-    await contexto.close();
-  });
-
   test('o texto que ainda espera a luz já se lê, em cada superfície', async ({ page }) => {
     await page.goto('/index.html');
     const razoes = await page.evaluate(() => {
@@ -1379,68 +1014,6 @@ test.describe('as cenas', () => {
     }
   });
 
-  test('a fachada chega apagada e acende quando entra na tela', async ({ page }) => {
-    await page.setViewportSize(COMPUTADOR);
-    await page.goto('/index.html');
-    const apagadas = page.locator('.fachada__janelas a[data-apagada]');
-    await expect(apagadas).toHaveCount(TOTAL);
-    await page.locator('.fachada').scrollIntoViewIfNeeded();
-    await expect(apagadas).toHaveCount(0);
-    // com movimento reduzido, já chega acesa
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.reload();
-    await expect(page.locator('.fachada__janelas a')).toHaveCount(TOTAL);
-    await expect(apagadas).toHaveCount(0);
-  });
-
-  test('a tabela começa com nove projetos, e um perfil abre todos os dele', async ({ page }) => {
-    const linhas = page.locator('tr[data-previa]'), perfis = page.getByRole('group', { name: 'Perfil de uso' });
-    const visiveis = () => linhas.evaluateAll((trs) => trs.filter((tr) => tr.offsetHeight > 0).length);
-    for (const tamanho of [CELULAR, COMPUTADOR]) {
-      await page.setViewportSize(tamanho);
-      await page.goto('/index.html');
-      expect(await visiveis()).toBe(9);
-      await perfis.getByRole('button', { name: 'Colaborador' }).click();
-      const doPerfil = await linhas.evaluateAll((trs) => trs.filter((tr) => tr.querySelector('td').textContent.trim() !== 'Não').length);
-      expect(await visiveis()).toBe(tamanho === CELULAR ? doPerfil : TOTAL); // no computador, as outras ficam esmaecidas
-      await perfis.getByRole('button', { name: 'Todos' }).click();
-      expect(await visiveis()).toBe(9);
-    }
-  });
-
-  test('as janelas acesas de cada perfil são as da tabela', async ({ page }) => {
-    await page.goto('/index.html');
-    const linhas = await page.locator('tr[data-previa]').evaluateAll((trs) => trs.map((tr) => ({
-      href: tr.querySelector('a').getAttribute('href'),
-      usa: [...tr.querySelectorAll('td')].map((td) => td.textContent.trim() !== 'Não'),
-    })));
-    const janelas = page.locator('.fachada__janelas a');
-    expect(await janelas.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(linhas.map((l) => l.href));
-    const perfis = page.getByRole('group', { name: 'Perfil de uso' });
-    for (const [nome, coluna] of [['Colaborador', 0], ['Gestão', 1], ['RH', 2], ['Outros perfis', 3], ['Todos', -1]]) {
-      const botao = perfis.getByRole('button', { name: nome });
-      await botao.click();
-      const esperado = linhas.map((l) => coluna < 0 || l.usa[coluna]);
-      await expect.poll(() => janelas.evaluateAll((as) => as.map((a) => !a.hasAttribute('data-apagada')))).toEqual(esperado);
-      await expect(botao).toHaveAccessibleName(`${nome} ${esperado.filter(Boolean).length}`);
-      await expect(botao).toHaveAttribute('aria-pressed', 'true');
-    }
-  });
-});
-
-test('no celular, a barra da fachada guarda a janela escolhida enquanto a página rola', async ({ browser, baseURL }) => {
-  const ctx = await browser.newContext({ baseURL, viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true }), page = await ctx.newPage();
-  await page.goto('/index.html');
-  const janela = page.locator('.fachada__janelas a[href="arquitetura-multicliente.html"]'), barra = page.locator('.fachada__abrir');
-  await page.locator('.fachada').evaluate((f) => f.scrollIntoView({ block: 'center', behavior: 'instant' }));
-  await janela.tap();
-  await expect(barra).toContainText('Arquitetura multi-tenant');
-  // a tabela embaixo passa pelo meio da tela, linha por linha
-  for (let i = 0; i < 8; i++) {
-    await page.evaluate(() => new Promise((ok) => { scrollBy({ top: 90, behavior: 'instant' }); requestAnimationFrame(() => requestAnimationFrame(ok)); }));
-    await expect(barra).toHaveAttribute('href', /arquitetura-multicliente\.html$/);
-  }
-  await ctx.close();
 });
 
 test.describe('quem chega pelo menu', () => {
@@ -1453,15 +1026,13 @@ test.describe('quem chega pelo menu', () => {
         return (r.top < innerHeight && r.bottom > 0) === sim;
       }).length, naTela);
       await page.setViewportSize(tamanho);
-      // no celular, Sobre chega com o retrato em cima, na luz
-      const limite = (id) => (tamanho === CELULAR && id === 'sobre' ? 420 : 90);
       for (const origem of ['/index.html', '/estoque-epi.html']) {
         for (const [secao, id] of [['Sobre', 'sobre'], ['Stack', 'stack']]) {
           await page.goto(origem);
-          if (origem === '/index.html') await expect.poll(() => cobertos(false)).toBeGreaterThan(10); // longe da janela, esperam
+          if (origem === '/index.html') await expect.poll(() => cobertos(false)).toBeGreaterThan(4); // longe da janela, esperam
           if (tamanho === CELULAR) await page.getByRole('button', { name: 'Abrir menu' }).click();
           await page.getByRole(tamanho === CELULAR ? 'dialog' : 'banner').getByRole('link', { name: secao, exact: true }).click();
-          await expect.poll(() => page.evaluate((i) => Math.round(document.getElementById(i)?.getBoundingClientRect().top ?? 9999), id)).toBeLessThan(limite(id));
+          await expect.poll(() => page.evaluate((i) => Math.round(document.getElementById(i)?.getBoundingClientRect().top ?? 9999), id)).toBeLessThan(90);
           await expect(page.locator('html')).not.toHaveAttribute('data-salto');
           await expect.poll(() => cobertos(true), { message: `${origem}, ${secao}` }).toBe(0);
         }
@@ -1472,7 +1043,7 @@ test.describe('quem chega pelo menu', () => {
 });
 
 test('no notebook, o menu mostra logo o telefone, os três números e o começo da stack', async ({ page }) => {
-  const inteiros = { Contato: ['contato', '(61) 99184-8154', 'Enviar e-mail'], Experiência: ['experiencia', '608', /^até 500$/, '200+'], Stack: ['stack', /^MVC/, /^Google Gemini/] };
+  const inteiros = { Contato: ['contato', '(61) 99184-8154', 'Enviar e-mail'], Experiência: ['experiencia', '5.6 ao 8.5', '608', /^cerca de 240$/], Stack: ['stack', /^MVC/, /^Google Gemini/] };
   for (const [width, height] of [[1280, 720], [1440, 900], [1920, 950]]) {
     await page.goto('about:blank');
     await page.setViewportSize({ width, height });
@@ -1500,28 +1071,30 @@ test.describe('a abertura', () => {
   const fixarRede = (page, rede) => page.addInitScript((r) => Object.defineProperty(Navigator.prototype, 'connection', { get: () => r }), rede);
   test.beforeEach(({ page }) => fixarRede(page, { effectiveType: '4g', saveData: false }));
 
-  test('no celular, nome, função e ações cabem na primeira tela', async ({ page }) => {
-    // alturas que sobram entre as barras do navegador
-    for (const [width, height] of [[390, 664], [375, 553], [360, 640], [360, 560], [320, 568]]) {
+  test('a primeira tela diz o nome, a função e o que ele faz, e oferece as ações', async ({ page }) => {
+    // no celular, alturas que sobram entre as barras do navegador
+    for (const [width, height] of [[390, 664], [375, 553], [360, 640], [360, 560], [320, 568], [768, 1024], [820, 1180], [683, 600], [683, 728], [640, 600], [844, 390], [1280, 570], [1366, 650], [1440, 900], [1920, 950]]) {
       await page.setViewportSize({ width, height });
       await page.goto('/index.html');
       const abertura = page.locator('.abertura');
       for (const alvo of [
         abertura.getByRole('heading', { level: 1 }),
         abertura.getByRole('definition').first(),
-        abertura.getByRole('link', { name: `Ver os ${TOTAL} projetos` }),
+        abertura.locator('.abertura__frase'),
+        abertura.getByRole('link', { name: 'Ver projetos' }),
         abertura.getByRole('link', { name: 'Fale comigo' }),
       ]) await expect(alvo, `${width} × ${height}`).toBeInViewport({ ratio: 1 });
-      await expect(abertura.getByRole('link', { name: `Ver os ${TOTAL} projetos` })).toHaveAttribute('href', 'projects.html');
+      await expect(abertura.getByRole('link', { name: 'Ver projetos' })).toHaveAttribute('href', 'projects.html');
     }
   });
 
-  test('em tablet em pé e em meia janela de notebook, função, botões e campo cabem na primeira tela', async ({ page }) => {
-    for (const [width, height] of [[768, 1024], [820, 1180], [683, 600], [683, 728], [640, 600]]) {
+  test('quem desce uma tela encontra o autor, e as simulações só depois da trajetória', async ({ page }) => {
+    for (const [width, height] of [[390, 844], [820, 1180], [1366, 650], [1440, 900], [1920, 1080]]) {
       await page.setViewportSize({ width, height });
       await page.goto('/index.html');
-      const abertura = page.locator('.abertura');
-      for (const alvo of [abertura.getByRole('definition').first(), abertura.getByRole('link', { name: `Ver os ${TOTAL} projetos` }), page.locator('.convite__campo')]) await expect(alvo, `${width} × ${height}`).toBeInViewport({ ratio: 1 });
+      const topos = await page.evaluate(() => Object.fromEntries(['sobre', 'competencias', 'experiencia', 'projetos', 'stack', 'contato'].map((id) => [id, (document.getElementById(id).getBoundingClientRect().top + scrollY) / innerHeight])));
+      expect(topos.sobre, `${width} × ${height}`).toBeLessThan(1.05);
+      expect(Object.values(topos), `${width} × ${height}`).toEqual(Object.values(topos).sort((a, b) => a - b));
     }
   });
 
@@ -1567,7 +1140,7 @@ test.describe('a abertura', () => {
     await expect(caixa).toHaveAttribute('data-vivo', '', { timeout: 10_000 });
     const [worker] = page.workers(), rosto = await caixa.boundingBox();
     const longeDosOlhos = () => worker.evaluate(() => Math.abs(self.recado.ponteiro.y - self.recado.repouso));
-    for (const alvo of [abertura.getByRole('link', { name: `Ver os ${TOTAL} projetos` }), abertura.getByRole('heading', { level: 1 }), page.getByRole('banner').getByRole('link', { name: 'Projetos' })]) {
+    for (const alvo of [abertura.getByRole('link', { name: 'Ver projetos' }), abertura.getByRole('heading', { level: 1 }), page.getByRole('banner').getByRole('link', { name: 'Projetos' })]) {
       await page.mouse.move(rosto.x + rosto.width * 0.3, rosto.y + rosto.height * 0.42); // a boca
       await expect.poll(longeDosOlhos).toBeGreaterThan(0.05);
       await alvo.hover();
@@ -1608,7 +1181,7 @@ test.describe('a abertura', () => {
     await expect(foto).toBeVisible();
   });
 
-  for (const cena of ['vaga', 'contrato', 'epi', 'ferias', 'denuncia']) {
+  for (const cena of ['epi', 'ferias', 'denuncia']) {
     test(`quem para no meio da cena ${cena} lê tudo: nenhum texto fica abaixo do contraste mínimo`, async ({ page }) => {
       await page.setViewportSize(COMPUTADOR);
       await page.goto('/index.html');
@@ -1634,7 +1207,7 @@ test.describe('a abertura', () => {
         const letras = document.createTreeWalker(document.querySelector('.abertura__quadro'), NodeFilter.SHOW_TEXT);
         for (let no; (no = letras.nextNode());) {
           const pai = no.parentElement;
-          if (!no.data.trim() || pai.closest('.parede, .visually-hidden, .btn--primary') || !pai.checkVisibility()) continue;
+          if (!no.data.trim() || pai.closest('.parede, .visually-hidden, .btn--primary, .aceso') || !pai.checkVisibility()) continue;
           const alcance = document.createRange(); alcance.selectNodeContents(no);
           const s = getComputedStyle(pai), corpo = parseFloat(s.fontSize), caixa = pai.getBoundingClientRect();
           for (const r of alcance.getClientRects()) {
@@ -1646,7 +1219,7 @@ test.describe('a abertura', () => {
       });
       expect(textos.length).toBeGreaterThan(5);
       // some também o aviso, que espera logo abaixo da janela e a foto alcança
-      await page.addStyleTag({ content: '.toast{display:none}.abertura__quadro :not(.btn--primary){color:transparent!important;text-decoration-color:transparent!important}' });
+      await page.addStyleTag({ content: '.toast{display:none}.aceso{background:none!important}.abertura__quadro :not(.btn--primary){color:transparent!important;text-decoration-color:transparent!important}' });
       const medir = async () => {
         await page.waitForTimeout(700); // a luz tem inércia
         const foto = (await page.screenshot({ clip: { x: 0, y: 0, width, height: Math.ceil(Math.max(...textos.map((t) => t.y + t.h))) }, fullPage: true })).toString('base64');
@@ -1693,7 +1266,6 @@ test.describe('sem enfeite, a home continua inteira', () => {
       }
       await expect(page.locator('.corrida__saldo')).toHaveText(/0/);
       await expect(page.getByRole('heading', { name: 'A única pessoa sem tarja aqui sou eu.' })).toBeVisible();
-      await expect(page.getByRole('table')).toBeVisible();
       await ctx.close();
     });
   }
@@ -1717,10 +1289,9 @@ test.describe('sem enfeite, a home continua inteira', () => {
     await page.setViewportSize({ width: 718, height: 1047 });
     const altas = await page.locator('.cena, .job, .contato').evaluateAll((l) => l.filter((e) => e.offsetHeight > 1047).map((e) => e.dataset.cena || e.className));
     expect(altas).toEqual([]);
-    // os títulos da tabela, presos ao topo na tela, saem em cima dela também para quem imprime com a página rolada
-    await page.setViewportSize({ width: 794, height: 1123 }); // a folha A4
-    await page.locator('#sobre').evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
-    expect(await page.locator('.indice table').evaluate((t) => Math.round(t.querySelector('thead th').getBoundingClientRect().top - t.getBoundingClientRect().top))).toBe(0);
+    // na folha A4, a frase da abertura sai embaixo do nome, e não por cima dele
+    await page.setViewportSize({ width: 794, height: 1123 });
+    expect(await page.evaluate(() => document.querySelector('.abertura__frase').getBoundingClientRect().top - document.querySelector('.abertura h1').getBoundingClientRect().bottom)).toBeGreaterThan(0);
   });
 
   for (const [onde, tamanho] of TELAS) {
@@ -1752,7 +1323,7 @@ test.describe('sem enfeite, a home continua inteira', () => {
         vistos.push(foco.nome);
         if (!foco.pontos) cobertos.push(foco.nome);
       }
-      expect(vistos.length).toBeGreaterThan(70);
+      expect(vistos.length).toBeGreaterThan(60);
       expect(cobertos).toEqual([]);
     });
   }

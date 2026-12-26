@@ -1,4 +1,4 @@
-/* O nome escrito na abertura aparece nas tarjas da home e dos cases que carregam este arquivo.
+/* O nome escrito na home aparece nas tarjas dela e dos cases que carregam este arquivo.
    Privacidade: entra na página só como texto (textContent), fica só no sessionStorage e não vai
    em endereço, link nem requisição. */
 (function () {
@@ -15,13 +15,13 @@
   var PADRAO = 'Você', CHAVE = 'nome-na-ficha';
   var MENOR = 0.7; // até quanto a letra encolhe para caber na tarja
   var FOLGA = 0.985; // na conta exata, meio pixel de sobra já trazia as reticências
-  var nome = PADRAO, primeiro, chamado; // o do título: o composto, se for curto
+  var nome = PADRAO, primeiro;
   var campo = $('#seu-nome');
   var mudou = []; // quem precisa saber quando o nome muda
   var desligarErp = () => {}; // devolve a cena do ERP ao começo; definida junto dela
 
-  function guardar(v, k = CHAVE) { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch {} }
-  function guardado(k = CHAVE) { try { return sessionStorage.getItem(k) || ''; } catch { return ''; } }
+  function guardar(v) { try { v ? sessionStorage.setItem(CHAVE, v) : sessionStorage.removeItem(CHAVE); } catch {} }
+  function guardado() { try { return sessionStorage.getItem(CHAVE) || ''; } catch { return ''; } }
 
   // Reduz a letra para o nome caber; se nem assim, só o primeiro. Mede todas antes de mexer em alguma.
   function caber(els, curto) {
@@ -42,94 +42,41 @@
     guardar(limpo);
     nome = limpo || PADRAO;
     primeiro = nome.split(' ')[0];
-    chamado = nome.split(' ', 2).join(' ');
-    if (chamado.length > 11 || / d?[aeo]s?$/i.test(chamado)) chamado = primeiro;
     root.toggleAttribute('data-com-nome', !!limpo);
     caber($$('[data-nome]'));
     mudou.forEach((f) => f(limpo));
   }
 
-  /* o título do percurso responde a quem escreveu, e nele a tarja pousa primeiro; sem nome, ela pousa no "Você" da frase */
-  (function () {
-    var titulo = $('#proj-titulo span');
-    if (!titulo) return;
-    var original = titulo.textContent;
-    mudou.push((limpo) => {
-      titulo.textContent = limpo ? 'Siga ' : original;
-      paradas[TITULO] = $('.percurso__regra b');
-      if (!limpo) return;
-      titulo.append(paradas[TITULO] = document.createElement('span'));
-      paradas[TITULO].textContent = chamado;
-    });
-  })();
-
-  /* as tarjas da parede recebem o nome em cascata, a partir do campo */
-  (function () {
-    var plano = $('[data-parede]');
-    if (!plano) return;
-    var barras = $$('.n', plano).map((el) => ({
-      el, b: el.appendChild(document.createElement('b')), d: Math.hypot(parseFloat(el.style.left) - 45, (parseFloat(el.style.top) - 30) / 2)
-    })).sort((a, b) => a.d - b.d);
-    var feitas = 0, espera = null, atual = '';
-    var proxima = () => {
-      espera = null;
-      if (!atual || feitas >= barras.length) return;
-      var t = barras[feitas++];
-      t.b.textContent = atual;
-      t.el.classList.add('escreve');
-      if (parado) proxima(); else espera = setTimeout(proxima, 40);
-    };
-    mudou.push((limpo) => {
-      atual = limpo && primeiro;
-      if (!atual) {
-        clearTimeout(espera); espera = null; feitas = 0;
-        barras.forEach((t) => t.el.classList.remove('escreve'));
-        return;
-      }
-      for (var i = 0; i < feitas; i++) barras[i].b.textContent = atual;
-      if (espera === null) proxima();
-    });
-  })();
-
   /* === percurso ligado à rolagem ===
      Trechos (0 a 1) viram variáveis de CSS; cada perna leva a tarja de uma parada a outra.
      Fora dela, a tarja que aparece é a da própria tela. */
   var TRECHOS = {
-    vaga: { sai: [0.18, 0.4], desliza: [0.4, 0.74], pousa: [0.62, 0.72] },
-    contrato: { sobe: [0.22, 0.72] },
     epi: { bate: [0.18, 0.7], trava: [0.42, 0.54] },
     ferias: { anda: [0, 0.4] },
     denuncia: { fecha: [0.3, 0.58] },
     virada: { alarga: [0, 0.34], abre: [0.3, 0.8] }
   };
-  var PASSA = { contrato: 1, epi: 0.6, ferias: 0.46 }; // daqui em diante a cena recebe data-passou
-  var TITULO = 11, ASSINATURA = 12;
-  // em "siga", mais baixa que a janela, a conta é em px: o clique para com o título sob o cabeçalho
+  var PASSA = { epi: 0.6, ferias: 0.46 }; // daqui em diante a cena recebe data-passou
+  // a parada 0 é o campo. Em "siga", mais baixa que a janela, a conta é em px a partir do alto da seção
   var PERNAS = [
-    [0, TITULO, 'abertura', 0.1, 'siga', -200],
-    [TITULO, 1, 'siga', 40, 'vaga', 0],
-    [1, 2, 'vaga', 0.18, 'vaga', 0.4],
-    [2, 3, 'vaga', 0.4, 'vaga', 0.74],
-    [3, 4, 'vaga', 1, 'contrato', 0.08],
-    [ASSINATURA, 5, 'contrato', 1.2, 'epi', 0], // o nome fica impresso; quem segue é a assinatura
-    [5, 6, 'epi', 0.08, 'epi', 0.62],
-    [6, 7, 'epi', 1.5, 'epi', 1.5], // sem viagem: fica com a camisa
-    [7, 8, 'ferias', 0.06, 'ferias', 0.2],
-    [8, 9, 'ferias', 0.25, 'ferias', 0.4],
-    [9, 10, 'ferias', 1.6, 'denuncia', 0.14]
+    [0, 1, 'siga', 160, 'epi', 0],
+    [1, 2, 'epi', 0.08, 'epi', 0.62],
+    [2, 3, 'epi', 1.5, 'epi', 1.5], // sem viagem: fica com a camisa
+    [3, 4, 'ferias', 0.06, 'ferias', 0.2],
+    [4, 5, 'ferias', 0.25, 'ferias', 0.4],
+    [5, 6, 'ferias', 1.6, 'denuncia', 0.14]
   ];
   // Dentro da cena a tarja vai direto. De uma a outra, desce e só depois atravessa, para não cobrir
-  // os títulos. Ao sair do título é o contrário: o texto está embaixo dele.
-  var DIRETO = { x: [0, 1], y: [0, 1] }, DESCE = { x: [0.55, 1], y: [0, 0.6] }, ATRAVESSA = { x: [0, 0.3], y: [0.25, 0.85] };
+  // os títulos.
+  var DIRETO = { x: [0, 1], y: [0, 1] }, DESCE = { x: [0.55, 1], y: [0, 0.6] };
   var teto, CHAO = 24; // ela fica na janela, sem cobrir o cabeçalho fixo
   var cenas = $$('[data-cena]').map((el) => ({ el, nome: el.dataset.cena, p: -1 }));
   var paradas = {}, letras = {}, recuos = {}, viajante, ultimaParada = null, altura = 0, girando = 0;
   $$('[data-parada]').forEach((el) => { paradas[el.dataset.parada] = el; });
-  paradas[ASSINATURA] = $('.contrato__assinatura');
 
   // com o pedido efetivado, quem segue viagem é a tarja da última etapa
   var gravada = $('.cena .etapas li:last-child .tarja');
-  function parada(n) { return n === 9 && $('[data-erp="gravado"]') ? gravada : paradas[n]; }
+  function parada(n) { return n === 5 && $('[data-erp="gravado"]') ? gravada : paradas[n]; }
   // quem prende as cenas, ou não, é o home.css
   function presas() { return getComputedStyle($('.cena__quadro')).position === 'sticky'; }
   function conferirEspaco() {
@@ -143,10 +90,9 @@
       c.topo = area(c.el).top + scrollY;
       c.curso = Math.max(1, c.el.offsetHeight - altura);
     });
-    for (var n in paradas) if (paradas[n]) {
-      var de = +n === ASSINATURA ? paradas[5] : paradas[n]; // ali a letra já é a da próxima parada
-      letras[n] = parseFloat(getComputedStyle(n === '0' ? campo : de).fontSize);
-      recuos[n] = parseFloat(getComputedStyle(de).paddingLeft);
+    for (var n in paradas) {
+      letras[n] = parseFloat(getComputedStyle(n === '0' ? campo : paradas[n]).fontSize);
+      recuos[n] = parseFloat(getComputedStyle(paradas[n]).paddingLeft);
     }
   }
   // quanto o nome ocupa em relação ao tamanho da letra
@@ -158,16 +104,15 @@
     pedir();
   }
   function posicao(cena, p) {
-    if (cena === 'abertura') return p * altura;
     var c = cenas.find((c) => c.nome === cena);
-    return c.topo + p * c.curso;
+    return c.topo + p * (cena === 'siga' ? 1 : c.curso);
   }
   function pousar(n) {
     if (n === ultimaParada) return;
     ultimaParada = n;
-    for (var k in paradas) if (paradas[k]) paradas[k].toggleAttribute('data-aqui', +k === n);
+    for (var k in paradas) paradas[k].toggleAttribute('data-aqui', +k === n);
     paradas[0].toggleAttribute('data-saiu', n !== 0);
-    if (gravada) gravada.toggleAttribute('data-saiu', n !== 9);
+    if (gravada) gravada.toggleAttribute('data-saiu', n !== 5);
   }
 
   var pedido = false;
@@ -189,8 +134,8 @@
     var aqui = 0;
     for (var i = 0; i < PERNAS.length; i++) {
       var perna = PERNAS[i];
-      var ini = posicao(perna[2], perna[3]), fim = posicao(perna[4], perna[5]);
-      if (y < ini || y < fim && perna[1] === 10 && $('[data-escolhida]')) break; // ali manda a resposta, e não a rolagem
+      var ini = posicao(perna[2], perna[3]), fim = posicao(perna[4], perna[5]) - 1; // a rolagem para em pixel inteiro; a posição pode ter fração
+      if (y < ini || y < fim && perna[1] === 6 && $('[data-escolhida]')) break; // ali manda a resposta, e não a rolagem
       if (y < fim) { levar(perna, (y - ini) / (fim - ini)); return; }
       aqui = perna[1];
     }
@@ -201,25 +146,22 @@
   function levar(perna, quanto) {
     pousar(-1);
     var s = viajante.style, de = perna[0], para = perna[1], a = area(parada(de)), b = area(parada(para));
-    var jeito = de === TITULO ? ATRAVESSA : perna[2] !== perna[4] ? DESCE : DIRETO;
+    var jeito = perna[2] !== perna[4] ? DESCE : DIRETO;
     var x = passou(quanto, jeito.x), y = passou(quanto, jeito.y);
     // o tamanho muda junto com a travessia: antes dela, a tarja sairia da janela
     var entre = (m, n) => m + (n - m) * x, px = (v) => v.toFixed(1) + 'px';
     var h = entre(a.height, b.height), larg = entre(a.width, b.width), letra = entre(letras[de], letras[para]), recuo = entre(recuos[de], recuos[para]);
     var topo = Math.min(Math.max(a.top + (b.top - a.top) * y, teto), altura - h - CHAO);
-    var titulo = de === TITULO ? 1 - x : para === TITULO ? x : 0; // quanto a letra já é a do título
-    // a mesma regra de caber(), a cada quadro; no título, sem encolher
-    var noTitulo = titulo > 0.3, vao = (larg - 2 * recuo) / letra;
-    var texto = noTitulo ? chamado : vao < MENOR * emes[nome] ? primeiro : nome, cabe = noTitulo ? 1 : vao / emes[texto];
+    // a mesma regra de caber(), a cada quadro
+    var vao = (larg - 2 * recuo) / letra, texto = vao < MENOR * emes[nome] ? primeiro : nome, cabe = vao / emes[texto];
     if (viajante.textContent !== texto) viajante.firstChild.textContent = texto;
     s.transform = `translate3d(${px(entre(a.left, b.left))},${px(topo)},0)`;
     s.width = px(larg);
     s.height = px(h);
     s.fontSize = px(letra * Math.min(1, Math.max(MENOR, cabe * FOLGA)));
     s.paddingLeft = px(recuo);
-    s.setProperty('--titulo', titulo.toFixed(3));
     viajante.setAttribute('data-visivel', '');
-    viajante.toggleAttribute('data-rotulo', para < 4); // na vaga, ela também leva ao campo
+    viajante.toggleAttribute('data-rotulo', !de); // no começo do caminho, um clique nela volta ao campo
   }
   // janela menor ou papel: cena pronta, sem rolagem, com os valores padrão do CSS
   function soltar() {
@@ -262,7 +204,7 @@
           requestAnimationFrame(() => {
             var r = area(de.el);
             // com o pedido andando, não volta para antes da queda
-            scrollBy(0, r.top + Math.max(de.em, de.el.dataset.cena === 'ferias' && guardado('ferias') && 0.49) * r.height - innerHeight / 2);
+            scrollBy(0, r.top + Math.max(de.em, de.el.dataset.cena === 'ferias' && $('[data-erp]').dataset.erp !== 'fora' && 0.49) * r.height - innerHeight / 2);
             girando--;
           });
         });
@@ -274,20 +216,18 @@
   /* === o campo === */
   function rolar(y) { scrollTo(0, y); }
   // leva um segundo, para o voo ser visto, e para com a roda, o dedo que rola, uma tecla ou um clique,
-  // mas não com o segundo Enter. Com as cenas soltas, é ela que leva a tarja do campo ao título
+  // mas não com o segundo Enter
   function voar(alvo) {
-    var de = scrollY, ate, inicio, fim = new AbortController(), solta = !presas() && paradas[TITULO];
+    var de = scrollY, ate, inicio, fim = new AbortController();
     alvo.scrollIntoView();
     ate = scrollY;
     rolar(de);
-    if (solta) { medir(); medirNome(); }
     ao('wheel pointercancel keydown click', window, (ev) => { if (ev.key !== 'Enter') fim.abort(); }, { signal: fim.signal });
     requestAnimationFrame(function passo(agora) {
-      if (fim.signal.aborted) { if (solta) soltar(); return; }
+      if (fim.signal.aborted) return;
       inicio = inicio || agora;
       var t = Math.min(1, (agora - inicio) / 1000);
       rolar(de + (ate - de) * passou(t, [0, 1]));
-      if (solta) levar(PERNAS[0], t);
       if (t === 1) fim.abort();
       requestAnimationFrame(passo);
     });
@@ -296,18 +236,18 @@
   if (campo) {
     campo.value = campo.value || guardado(); // em rede lenta, a pessoa escreve antes de este arquivo chegar
     ao('input', campo, () => usarNome(campo.value));
-    // quem chega por uma tarja da vaga ou pelo Tab o encontra no lugar
+    // quem clica na tarja que já saiu, ou volta com o Tab, encontra o campo no lugar
     ao('click keyup', campo.form, (ev) => {
-      if ((!ev.key || ev.key === 'Tab' && !ev.ctrlKey) && paradas[0].hasAttribute('data-saiu')) rolar(0);
+      if ((!ev.key || ev.key === 'Tab' && !ev.ctrlKey) && paradas[0].hasAttribute('data-saiu')) rolar(posicao('siga', 0));
     });
     ao('submit', campo.form, (ev) => {
       ev.preventDefault();
       usarNome(campo.value);
-      // o leitor de tela diz o título que mudou, e o teclado virtual fecha
-      var titulo = $('#proj-titulo');
+      // o leitor de tela diz o título da primeira cena, e o teclado virtual fecha
+      var cena = $('.cena'), titulo = $('h3', cena);
       titulo.tabIndex = -1;
       titulo.focus({ preventScroll: true });
-      if (parado) $('#projetos').scrollIntoView(); else voar($('#projetos'));
+      if (parado) cena.scrollIntoView(); else voar(cena);
     });
   }
   usarNome(campo ? campo.value : guardado());
@@ -319,31 +259,14 @@
   });
   document.fonts.ready.then(() => { caber($$('[data-nome]')); if (viajante) ligarPercurso(); });
 
-  /* a ficha do contato acompanha o que a pessoa fez nas cenas, também depois de passar por um case */
-  var iniciais = {};
-  function situacao(qual, texto) {
-    var el = $(`[data-situacao="${qual}"]`);
-    if (!el) return;
-    if (!(qual in iniciais)) iniciais[qual] = el.textContent;
-    el.textContent = texto || iniciais[qual];
-    guardar(texto, qual);
-    if (texto) root.setAttribute('data-percorreu', '');
-    if (viajante) pedir();
-  }
   $$('.identidade input').forEach((op) => {
     ao('click', op, () => { // e não change: o "Não" já vem marcado, e tocar nele também é responder
       op.closest('.identidade').setAttribute('data-escolhida', '');
-      situacao('denuncia', op.value === 'sim' ? 'Com o seu nome' : '');
+      if (viajante) pedir();
     });
-  });
-  $$('[data-situacao]').forEach((el) => {
-    var qual = el.dataset.situacao, antes = guardado(qual);
-    if (antes) qual === 'denuncia' ? $('.identidade [value="sim"]').click() : situacao(qual, antes);
   });
 
   /* === assinatura === */
-  // o contrato começa hoje; o número no atributo diz quantos dias somar
-  $$('[data-hoje]').forEach((el) => { el.textContent = new Date(Date.now() + el.dataset.hoje * 864e5).toLocaleDateString('pt-BR'); });
   (function () {
     var tela = $('[data-assinatura]'), dica = $('[data-assinar-texto]'), porNome = $('[data-assinar-nome]'), outro = $('.assinar__campo'), apagar = $('[data-assinar-limpar]');
     if (!tela) return;
@@ -358,32 +281,21 @@
       g.strokeStyle = g.fillStyle = '#10131c'; g.lineWidth = Math.max(1.8, r.width / 190); g.lineCap = g.lineJoin = 'round';
       tela.setAttribute('data-assinada', '');
       largura = r.width;
-      situacao('contrato', 'Assinado nesta visita');
-      situacao('vaga', 'Preenchida');
       return r;
     }
     function limpar() {
       vez++; escrita = false; traco = 0;
       tela.width = tela.width;
       tela.removeAttribute('data-assinada');
-      situacao('contrato');
-      situacao('vaga');
       dica.textContent = convite; apagar.hidden = true;
     }
     function concluir() {
       var hora = new Date().toLocaleTimeString('pt-BR'), esta = ++vez;
       // quem assinou de novo ou limpou não vê o resultado anterior
-      var dizer = (mais) => { if (esta === vez) dica.innerHTML = 'Assinado às ' + hora + '. ' + mais + 'Nada foi enviado.'; };
+      var dizer = (mais) => { if (esta === vez) dica.textContent = 'Assinado às ' + hora + '. ' + mais + 'Nada foi enviado.'; };
       apagar.hidden = false;
       dizer('');
-      tela.toBlob((png) => {
-        // no case do cadastro importa o arquivo; no contrato, o hash dele, que só existe em endereço seguro
-        if (tela.dataset.assinatura) dizer('O desenho virou um PNG de ' + Math.ceil(png.size / 1024) + ' KB. ');
-        else if (crypto.subtle) png.arrayBuffer().then((b) => crypto.subtle.digest('SHA-256', b)).then((h) => {
-          var hex = Array.from(new Uint8Array(h), (n) => n.toString(16).padStart(2, '0')).join('');
-          dizer('<code>SHA-256 ' + hex.slice(0, 12) + '…</code> ');
-        });
-      });
+      tela.toBlob((png) => dizer('O desenho virou um PNG de ' + Math.ceil(png.size / 1024) + ' KB. '));
     }
     function ponto(ev) { var r = area(tela); return [ev.clientX - r.left, ev.clientY - r.top]; }
 
@@ -447,7 +359,6 @@
     ao('submit', porNome.form, (ev) => {
       ev.preventDefault();
       if (outro.value.trim()) {
-        if (campo) campo.value = outro.value;
         usarNome(outro.value);
         outro.value = '';
         porNome.focus(); // com nome, este campo sai de cena
@@ -459,15 +370,15 @@
   })();
 
   /* === ERP ===
-     O pedido não anda sozinho: com o ERP de volta, é o RH quem efetiva. */
+     O pedido não anda sozinho: com o ERP de volta, é uma pessoa quem efetiva. */
   (function () {
     var etapas = $('[data-erp]'), botao = $('[data-erp-botao]'), aviso = $('[data-erp-aviso]');
     if (!etapas) return;
     var inicial = aviso.textContent;
     var PASSOS = {
       fora: { botao: 'Religar o ERP', proximo: 'no-ar', aviso: 'Novo pedido à espera em Efetivação, com o ERP fora do ar.' },
-      'no-ar': { botao: 'Efetivar o pedido', proximo: 'gravado', aviso: 'ERP no ar. O RH já pode efetivar o pedido.', ferias: 'Esperam o RH efetivar' },
-      gravado: { botao: 'Derrubar o ERP', proximo: 'fora', aviso: 'Pedido efetivado e gravado no ERP Senior.', ferias: 'No ERP Senior' }
+      'no-ar': { botao: 'Efetivar o pedido', proximo: 'gravado', aviso: 'ERP no ar. O pedido já pode ser efetivado.' },
+      gravado: { botao: 'Derrubar o ERP', proximo: 'fora', aviso: 'Pedido efetivado e gravado no ERP Senior.' }
     };
     // o case mostra também a falha no meio da gravação, que só o próprio ERP esclarece
     if (etapas.hasAttribute('data-erp-confere')) {
@@ -480,7 +391,7 @@
       etapas.dataset.erp = estado;
       botao.textContent = passo.botao;
       aviso.textContent = 'Simulação. ' + passo.aviso;
-      situacao('ferias', passo.ferias);
+      if (viajante) pedir();
       caber($$('[data-nome]', etapas));
     }
     ao('click', botao, () => { if (!apoio.duas) passar(PASSOS[etapas.dataset.erp].proximo); });
@@ -533,92 +444,7 @@
       chegada.unobserve(el);
     });
   });
-  $$('.valor, .sua-ficha :is(.tarja, dd), [data-coberto]').forEach((el) => chegada.observe(el));
-
-  /* === fachada e índice === */
-  (function () {
-    var fachada = $('[data-fachada]'), indice = $('.indice'), previa = $('[data-previa-img]');
-    var linhas = $$('tr[data-previa]');
-    if (!fachada) return;
-    var grade = $('.fachada__janelas'), rotulo = $('.fachada__rotulo'), abrir = $('.fachada__abrir');
-    var modulos = linhas.map((tr) => {
-      var link = $('th a', tr), janela = link.cloneNode(), slug = link.getAttribute('href').replace('.html', '');
-      janela.tabIndex = -1;
-      janela.toggleAttribute('data-apagada', !parado);
-      janela.style.setProperty('--capa', 'capa-' + slug); // a janela cresce até virar a capa do case
-      grade.appendChild(janela);
-      return { tr, janela, slug, nome: link.textContent, usa: $$('td', tr).map((td) => td.textContent.trim() !== 'Não') };
-    });
-
-    var pedida, apontado, comPrevia = matchMedia('(min-width: 75em)');
-    // o nome fica no pé da janela; nas últimas colunas, encosta na borda direita
-    function apontar(m) {
-      apontado = m;
-      rotulo.firstChild.textContent = abrir.firstChild.textContent = m.nome;
-      abrir.href = m.janela.href;
-      modulos.forEach((o) => o.janela.toggleAttribute('data-aponta', o === m));
-      var x = m.janela.offsetLeft, y = m.janela.offsetTop + m.janela.offsetHeight - rotulo.offsetHeight;
-      rotulo.style.translate = Math.min(x, fachada.offsetWidth - rotulo.offsetWidth) + 'px ' + y + 'px';
-    }
-    function prever(m) {
-      apontar(m);
-      modulos.forEach((o) => o.tr.toggleAttribute('data-atual', o === m));
-      if (!comPrevia.matches || pedida === m.slug) return;
-      pedida = m.slug;
-      var nova = new Image(); // troca só depois de carregar, para não piscar
-      nova.onload = () => {
-        if (pedida !== m.slug) return;
-        previa.src = nova.src;
-        previa.style.setProperty('--capa', 'capa-' + m.slug);
-      };
-      nova.src = 'assets/capas/' + m.slug + '.webp';
-    }
-    modulos.forEach((m) => {
-      ao('pointerenter', m.janela, (ev) => { if (ev.pointerType !== 'touch') apontar(m); });
-      // o primeiro toque diz o nome; o segundo, na mesma janela, abre o case
-      ao('click', m.janela, (ev) => {
-        if (apontado !== m) { ev.preventDefault(); apontar(m); }
-      });
-      ao('pointerenter focusin', m.tr, () => prever(m));
-    });
-    // sem mouse nem foco na tabela, a prévia segue a linha do meio da janela
-    var meio = new IntersectionObserver((vistos) => {
-      vistos.forEach((v) => {
-        if (comPrevia.matches && v.isIntersecting && !$('tbody', indice).matches(':hover, :focus-within')) prever(modulos[linhas.indexOf(v.target)]);
-      });
-    }, { rootMargin: '-45% 0px -54%' });
-    linhas.forEach((tr) => meio.observe(tr));
-    // sem mouse, começa pelo primeiro projeto que não está nas cenas nem nas capas logo abaixo
-    var primeira = modulos[matchMedia('(hover: none)').matches ? 6 : 0];
-    new ResizeObserver(() => apontar(apontado || primeira)).observe(fachada);
-
-    var botoes = $$('[data-perfil]'), vez = 0;
-    var usa = (m, perfil) => perfil === 'todos' || m.usa[+perfil];
-    var acender = (perfil) => {
-      var esta = ++vez;
-      modulos.forEach((_, n) => {
-        // fora de ordem, como gente indo embora
-        var m = modulos[(n * 23 + 25) % modulos.length], trocar = () => { if (esta === vez) m.janela.toggleAttribute('data-apagada', !usa(m, perfil)); };
-        if (parado) trocar(); else setTimeout(trocar, n * 30);
-      });
-    };
-    // chegam apagadas e acendem uma vez, quando a fachada entra na tela
-    new IntersectionObserver((v, io) => {
-      if (!v.pop().isIntersecting) return;
-      io.disconnect();
-      if (!vez) acender('todos');
-    }, { threshold: 0.35 }).observe(fachada);
-    botoes.forEach((b) => {
-      var perfil = b.dataset.perfil;
-      ao('click', b, () => {
-        botoes.forEach((o) => o.setAttribute('aria-pressed', o === b));
-        modulos.forEach((m) => m.tr.toggleAttribute('data-fora', !usa(m, perfil)));
-        indice.toggleAttribute('data-resumo', perfil === 'todos');
-        acender(perfil);
-        prever(modulos.find((m) => usa(m, perfil)));
-      });
-    });
-  })();
+  $$('.valor, [data-coberto]').forEach((el) => chegada.observe(el));
 
   /* === luz do retrato ===
      Só depois da carga, com movimento, sem economia de dados nem rede lenta; sem ela, ficam as fotos. */

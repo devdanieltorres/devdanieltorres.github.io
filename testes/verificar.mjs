@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FACHADA, htmlDaParede, planejar } from '../scripts/gerar-recortes.mjs';
+import { htmlDaParede, planejar } from '../scripts/gerar-recortes.mjs';
 
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://devdanieltorres.github.io/';
@@ -217,14 +217,7 @@ for (const arq of ['index.html', 'projects.html', 'curriculo.html', 'scripts/ger
   for (const [n, linha] of achados) if (n !== total) erro(`${arq}:${linha}`, `texto fala em ${n} projetos, mas há ${total}`);
 }
 
-// desenhos que dependem do total: a fachada (gerador e CSS) e a última fileira da lista
-const cssHome = ler('assets/css/home.css');
-const grades = todos(cssHome, /\.fachada__janelas \{[^}]*grid-template-columns: repeat\((\d+), 1fr\); grid-template-rows: repeat\((\d+), 1fr\)/g).map((m) => [+m[1], +m[2]]);
-[['fachada-celular', grades[0]], ['fachada', grades[1]]].forEach(([nome, grade = []]) => {
-  const { colunas, linhas } = FACHADA[nome];
-  if (colunas * linhas < total) erro('scripts/gerar-recortes.mjs', `${nome} tem ${colunas} × ${linhas} janelas para ${total} projetos: as que sobram ficam fora da imagem`);
-  if (grade.join() !== [colunas, linhas].join()) erro('assets/css/home.css', `.fachada__janelas em ${grade.join(' × ')}, e ${nome}.webp é desenhada em ${colunas} × ${linhas}`);
-});
+// desenho que depende do total: a última fileira da lista
 const grandes = ler('assets/css/main.css').match(/\.project-card:nth-child\(n \+ (\d+)\) \{ grid-column: span 4; \}/)?.[1] - 1;
 if (!(grandes > 0) || (total - grandes) % 3) erro('assets/css/main.css', `${grandes} cards grandes e ${total - grandes} em três por linha: a última fileira de projects.html fica com ${(total - grandes) % 3}`);
 
@@ -388,42 +381,30 @@ for (const [, pagina, busca, rotulo, nota] of chips) {
 }
 
 /* ---------------------------------------------------- cenas da home --- */
-// em cima do título, a cena diz de que projeto é: o nome é o do card do primeiro case que ela liga
+// em cima do título, a cena diz que problema é; o link embaixo dela diz o projeto, com o nome do card
 const cenas = todos(inicio, /<article class="cena [\s\S]*?<\/article>/g).map((m) => m[0]);
 if (!cenas.length) erro('index.html', 'nenhuma cena encontrada no percurso');
 for (const cena of cenas) {
-  const id = cena.match(/data-cena="([^"]+)"/)?.[1], slug = cena.match(/class="cena__mais"[\s\S]*?href="([\w-]+)\.html"/)?.[1];
-  const dito = texto(cena.match(/<span class="cena__projeto">([\s\S]*?)<span class="visually-hidden">:<\/span><\/span>/)?.[1] ?? '');
+  const id = cena.match(/data-cena="([^"]+)"/)?.[1], [, slug, link = ''] = cena.match(/class="cena__mais"[\s\S]*?href="([\w-]+)\.html">([^<]*)</) ?? [];
+  if (!texto(cena.match(/<span class="cena__tema">([\s\S]*?)<span class="visually-hidden">:<\/span><\/span>/)?.[1] ?? '')) erro('index.html', `cena ${id}: falta dizer, em .cena__tema, que problema ela mostra`);
   const nome = cards.find((c) => c.slug === slug)?.nome;
-  if (!nome || dito !== nome) erro('index.html', `cena ${id}: diz que o projeto é "${dito}", e o case ligado é "${nome}"`);
+  if (!nome || !link.includes(nome)) erro('index.html', `cena ${id}: o link diz "${link}", e o card do case se chama "${nome}"`);
 }
 
-/* --------------------------------------------- índice da plataforma --- */
-const COLUNA = { Colaborador: 0, 'Gestão': 1, Gestor: 1, 'Liderança': 1, 'Gestão do atendimento': 1, RH: 2 };
-const linhas = todos(inicio, /<tr data-previa><th scope="row">(?:<img class="indice__capa"[^>]*>)?<a href="([^"]+)\.html">([^<]+)<\/a>[\s\S]*?<\/th>([\s\S]*?)<\/tr>/g);
-if (linhas.map((l) => l[1]).join() !== cards.map((c) => c.slug).join()) erro('index.html', 'índice da plataforma fora da ordem dos cards de projects.html');
-const usam = { todos: linhas.length };
-for (const [tudo, slug, nome, celulas] of linhas) {
-  const perfis = (paginas[`${slug}.html`]?.match(/<dt>Perfis<\/dt><dd>([^<]*)/)?.[1] ?? '').replace(/&nbsp;/g, ' ').replace(/ \([^)]*\)/g, '').split(' · ');
-  const tds = todos(celulas, /<td>([\s\S]*?)<\/td>/g).map((m) => texto(m[1]));
-  // cases da base do produto valem para todo mundo que usa o sistema
-  const geral = perfis.join() === 'Todos os perfis';
-  const outras = geral ? 'Demais áreas' : perfis.filter((p) => !(p in COLUNA)).join(', ') || 'Não';
-  const esperado = [0, 1, 2].map((i) => (geral || perfis.some((p) => COLUNA[p] === i) ? 'Sim' : 'Não')).concat(outras);
-  if (tds.join('|') !== esperado.join('|')) erro('index.html', `índice: ${slug} mostra ${tds.join('/')}, o case diz ${esperado.join('/')}`);
-  esperado.forEach((v, i) => { usam[i] = (usam[i] ?? 0) + (v !== 'Não'); });
-  const card = cards.find((c) => c.slug === slug);
-  if (nome !== card?.nome) erro('index.html', `índice: nome de ${slug} difere do card`);
-  // as primeiras linhas trazem, no celular, a capa do próprio projeto
-  const capa = tudo.match(/<img class="indice__capa"[^>]*>/)?.[0];
-  if (capa && !(capa.includes(`src="assets/capas/${slug}-celular.webp"`) && capa.includes(`--capa: capa-${slug}"`))) erro('index.html', `índice: a capa de ${slug} é de outro projeto`);
-  // a frase, que o celular mostra no lugar das colunas, é a do cartão
-  if (texto(tudo.match(/<span class="indice__frase">([\s\S]*?)<\/span><\/small>/)?.[1] ?? '') !== card?.frase) erro('index.html', `índice: frase de ${slug} difere do card`);
+/* ------------------------------------------------ de quem é a home --- */
+// a home apresenta o autor, e não o produto em que ele trabalha: o setor atual aparece no Sobre e na
+// Trajetória, como contexto, e nunca no que se lê primeiro. A decisão está em docs/ARQUITETURA.md
+const primeiro = [
+  ['o <title>', inicio.match(/<title>([^<]*)/)?.[1]],
+  ['a descrição', inicio.match(/<meta name="description" content="([^"]*)"/)?.[1]],
+  ['og:description', inicio.match(/<meta property="og:description" content="([^"]*)"/)?.[1]],
+  ['a abertura', inicio.match(/<section class="abertura[\s\S]*?<\/section>/)?.[0]],
+  ...todos(inicio.match(/<main[\s\S]*<\/main>/)?.[0] ?? '', /<(h[1-3])\b[^>]*>([\s\S]*?)<\/\1>/g).map((m) => [`o título "${texto(m[2])}"`, m[2]]),
+];
+for (const [onde, html] of primeiro) {
+  if (!html) erro('index.html', `${onde} não foi encontrado`);
+  else if (/\bRH\b|recursos humanos/i.test(texto(html))) erro('index.html', `${onde} fala de RH: a home apresenta o autor, e o setor fica no Sobre e na Trajetória`);
 }
-
-const botoes = todos(inicio, /data-perfil="(\w+)" [^>]*>([^<]+) <small>(\d*)<\/small>/g);
-if (botoes.length !== 5) erro('index.html', 'a fachada tem cinco botões de perfil, cada um com a contagem em <small>');
-for (const [, perfil, nome, conta] of botoes) if (+conta !== usam[perfil]) erro('index.html', `perfil ${nome}: o botão diz ${conta || 'nada'}, a tabela tem ${usam[perfil]}`);
 
 /* ----------------------------------------------- currículo e seu PDF --- */
 // mesma conta de scripts/gerar-pdf.ps1: a folha, o CSS que a imprime e a fonte
@@ -469,7 +450,7 @@ for (const arq of listar('assets/projetos')) {
   else if (!paginasJuntas.includes(arq)) erro(arq, 'nenhuma página usa esta tela, mas ela fica pública: apague ou ponha na galeria');
 }
 
-// capas, cenas, fachada e parede saem de telas tarjadas: tela com tarja nova pede recorte novo
+// capas, cenas e parede saem de telas tarjadas: tela com tarja nova pede recorte novo
 const feitos = JSON.parse(ler('scripts/recortes.lock.json'));
 const plano = planejar();
 for (const { saida, hash } of plano) {

@@ -5,7 +5,7 @@
 
    scripts/recortes.json diz o que recortar:
      capas    "<slug>": [tela, x, y, largura] -> assets/capas/<slug>.webp, em 16:10
-              (cartões de projects.html, próximo projeto e fachada da home)
+              (cartões de projects.html e próximo projeto)
               No celular esse recorte ficaria ilegível: assets/capas/<slug>-celular.webp
               repete o pedaço que a capa do case mostra lá (--x --y --w da página)
      cenas    "<nome>": { de, x, y, l, a, larg } -> assets/cenas/<nome>.webp
@@ -14,8 +14,7 @@
      parede   colunas de telas do fundo da abertura -> assets/cenas/parede*.webp
               e o trecho parede:inicio...parede:fim do index.html, com cada tarja
               acesa na posição exata do retângulo de tarjas.json
-   A fachada (assets/cenas/fachada*.webp) junta as capas na ordem de projects.html.
-   Parede e fachada saem em tons de cinza.
+   A parede sai em tons de cinza.
 
    scripts/recortes.lock.json guarda o hash de cada receita com a sua origem;
    testes/verificar.mjs compara e acusa imagem velha, por exemplo quando uma tela
@@ -30,14 +29,11 @@ const LOCK = 'scripts/recortes.lock.json';
 const ORIGINAIS = 'documentos/projetos_linkedin';
 const CAPA = { proporcao: 1.6, maior: 1120, q: 0.8 };
 const CELULAR = { proporcao: 1.6, maior: 720, q: 0.78 };
-// parede e fachada são cenário: ficam em um tom só, para a única cor ali ser a da luz
-const TOM = { parede: 'grayscale(1)', fachada: 'grayscale(1) contrast(1.15)' };
-export const FACHADA = { fachada: { colunas: 7, linhas: 4, larg: 300, q: 0.72, filtro: TOM.fachada }, 'fachada-celular': { colunas: 4, linhas: 7, larg: 200, q: 0.7, filtro: TOM.fachada } };
+const TOM = 'grayscale(1)'; // a parede é cenário: fica em um tom só, para a única cor ali ser a da luz
 const PAREDE = { parede: 1720, 'parede-900': 900 };
 
 const lerDaRaiz = (rel) => readFileSync(join(raiz, rel));
 const json = (ler, rel) => JSON.parse(ler(rel));
-const slugs = (ler) => [...ler('projects.html').toString('utf8').matchAll(/<h3><a href="([^"]+)\.html"/g)].map((m) => m[1]);
 
 function medidas(b) {
   const t = b.toString('latin1', 12, 16);
@@ -117,15 +113,10 @@ export function planejar(ler = lerDaRaiz) {
   });
   const { largura, altura, telas } = montarParede(ler);
   const parede = Object.entries(PAREDE).map(([nome, larg]) => {
-    const receita = { largura, altura, telas, larg, q: 0.6, filtro: TOM.parede };
+    const receita = { largura, altura, telas, larg, q: 0.6, filtro: TOM };
     return { tipo: 'parede', saida: `assets/cenas/${nome}.webp`, receita, hash: hash(receita, ...telas.map((t) => publicada(t.tela))) };
   });
-  const ordem = slugs(ler);
-  const fachada = Object.entries(FACHADA).map(([nome, f]) => {
-    const receita = { ...f, ordem };
-    return { tipo: 'fachada', saida: `assets/cenas/${nome}.webp`, receita, hash: createHash('sha256').update(JSON.stringify([receita, capas.map((c) => c.hash)])).digest('hex') };
-  });
-  return [...capas, ...celulares, ...cenas, ...parede, ...fachada];
+  return [...capas, ...celulares, ...cenas, ...parede];
 }
 
 /* roda dentro do navegador: recebe as imagens em data: e devolve o WebP em base64 */
@@ -160,15 +151,11 @@ async function pintar({ tipo, receita: r, imagens }) {
     dentro({ width: cl, height: ca }, r.x, r.y, r.l, r.a);
     fim = reduzir(c, cx + r.x, cy + r.y, r.l, r.a, r.larg);
     q ??= 0.84;
-  } else if (tipo === 'parede') {
+  } else {
     const [c, g] = tela(r.largura, r.altura);
     g.fillStyle = '#0b0b0c'; g.fillRect(0, 0, c.width, c.height);
     for (const t of r.telas) { g.save(); g.beginPath(); g.roundRect(t.x, t.y, t.l, t.a, 8); g.clip(); g.drawImage(fotos[t.tela], ...t.corte, t.x, t.y, t.l, t.a); g.restore(); }
     fim = reduzir(c, 0, 0, r.largura, r.altura, r.larg);
-  } else {
-    const a = (r.larg * 10) / 16, [c, g] = tela(r.larg * r.colunas, a * r.linhas);
-    r.ordem.forEach((slug, i) => { const f = fotos[slug]; g.drawImage(reduzir(f, 0, 0, f.width, f.height, r.larg), (i % r.colunas) * r.larg, Math.floor(i / r.colunas) * a, r.larg, a); });
-    fim = c;
   }
   if (r.filtro) { const [c, g] = tela(fim.width, fim.height); g.filter = r.filtro; g.drawImage(fim, 0, 0); fim = c; }
   return [fim.toDataURL('image/webp', q).split(',')[1], fim.width, fim.height];
@@ -189,8 +176,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   for (const item of fila) {
     if (item.tipo === 'cena' && !existsSync(join(raiz, item.origem))) { console.log(`${item.saida}: a captura original não está nesta máquina, ficou como estava.`); continue; }
     const imagens = item.origem ? { origem: emDados(item.origem) }
-      : item.tipo === 'parede' ? Object.fromEntries(item.receita.telas.map((t) => [t.tela, emDados(`assets/projetos/${t.tela}.webp`)]))
-        : Object.fromEntries(item.receita.ordem.map((s) => [s, emDados(`assets/capas/${s}.webp`)]));
+      : Object.fromEntries(item.receita.telas.map((t) => [t.tela, emDados(`assets/projetos/${t.tela}.webp`)]));
     const [corpo, w, h] = await aba.evaluate(pintar, { tipo: item.tipo, receita: item.receita, imagens });
     mkdirSync(dirname(join(raiz, item.saida)), { recursive: true });
     const bytes = Buffer.from(corpo, 'base64');

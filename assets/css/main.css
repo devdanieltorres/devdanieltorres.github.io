@@ -273,7 +273,7 @@
     :root:not([data-page="home"]) .site-header .brand { display: inline-grid; grid-template-columns: auto auto; gap: 0 0.65rem; line-height: 1.2; }
     .site-header .brand__mark { grid-row: 1 / 3; }
     .site-header .brand__funcao { grid-column: 2; font-size: 0.8125rem; }
-    .site-header .brand__funcao::first-letter { text-transform: uppercase; } /* no celular fica só "full-stack PHP" */
+    .site-header .brand__funcao::first-letter { text-transform: uppercase; } /* no tablet em pé fica só "full-stack" */
   }
 
   .nav { display: none; flex: 0 1 24rem; }
@@ -852,7 +852,7 @@
   .projects-hero h1 { max-width: 12em; font-size: var(--t-virada); line-height: 0.94; }
   /* em janela baixa o título e a frase cabem em uma linha cada, e quem filtra vê os cartões mudarem */
   @media screen and (min-width: 64em) and (max-height: 62em) {
-    .projects-hero h1 { max-width: none; font-size: 5.7vw; }
+    .projects-hero h1 { max-width: none; font-size: 4.6vw; }
     .projects-hero .case-hero__lead { grid-column: corpo; max-width: none; padding-right: 0; }
   }
 
