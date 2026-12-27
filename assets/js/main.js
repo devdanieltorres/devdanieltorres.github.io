@@ -239,9 +239,10 @@
       folha.scrollTo(ate(0, folha.clientWidth), ate(1, folha.clientHeight));
       medir();
     };
-    // abre maior do que estava na página; a captura de celular, só até a largura da janela
+    // abre maior do que estava na página; a captura de celular, só até a largura da janela.
+    // O PNG foi capturado em escala 2: o tamanho dele é a metade, ou um quarto a mais que na página
     ao('load', img, () => {
-      var l = img.naturalWidth, real = Math.max(mini.closest('.browser--celular') ? Math.min(l, innerWidth) : l, mini.offsetWidth);
+      var png = /png$/.test(img.src), l = img.naturalWidth / (png ? 2 : 1), real = Math.max(mini.closest('.browser--celular') ? Math.min(l, innerWidth) : l, mini.offsetWidth * (png ? 1.25 : 1));
       img.style.setProperty('--perto', real + 'px');
       dlg.removeAttribute('data-perto');
       zoom.hidden = img.offsetWidth > real * 0.95; // inteira ela já está desse tamanho

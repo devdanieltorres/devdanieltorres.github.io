@@ -3,13 +3,13 @@
 <head>
     <meta charset="utf-8">
     <title>Batidas atrasadas — Case | Daniel Torres</title>
-    <meta name="description" content="Batidas atrasadas: painel para identificar colaboradores sem registro de ponto em faixas de 3, 5 e 7 dias, por empresa.">
+    <meta name="description" content="Batidas atrasadas: painel para identificar colaboradores sem registro de ponto em faixas de 2 a 4, de 5 a 6 e de 7 dias ou mais, por empresa.">
     <link rel="canonical" href="https://devdanieltorres.github.io/batidas-atrasadas.html">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Daniel Torres">
     <meta property="og:title" content="Batidas atrasadas — case de Daniel Torres">
-    <meta property="og:description" content="Triagem de colaboradores sem registro de ponto, em faixas de 3, 5 e 7 dias.">
+    <meta property="og:description" content="Triagem de colaboradores sem registro de ponto, em faixas de 2 a 4, de 5 a 6 e de 7 dias ou mais.">
     <meta property="og:url" content="https://devdanieltorres.github.io/batidas-atrasadas.html">
     <meta property="og:image" content="https://devdanieltorres.github.io/assets/img/og/batidas-atrasadas.jpg">
     <meta property="og:image:width" content="1200">
@@ -126,7 +126,7 @@
             <div class="case-hero__copy">
                 <span class="eyebrow">Jornada e ponto · Conformidade</span>
                 <h1>Batidas atrasadas</h1>
-                <p class="case-hero__lead">Painel de triagem para o RH agir antes do fechamento da jornada. Mostra, por empresa, quem está sem registrar ponto, em faixas de 3, 5 e 7 dias.</p>
+                <p class="case-hero__lead">Painel de triagem para o RH agir antes do fechamento da jornada. Mostra, por empresa, quem está sem registrar ponto, em faixas de 2 a 4, de 5 a 6 e de 7 dias ou mais.</p>
                 <p class="case-hero__atalhos"><a class="case-hero__atalho" href="#desafios">Ir para os desafios técnicos<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
                 <dl class="facts">
                     <div><dt>Contexto</dt><dd>Módulo de jornada de um SaaS de RH <span class="inteiro">multi-tenant</span> em CodeIgniter e <span class="inteiro">SQL Server</span></dd></div>
@@ -136,10 +136,10 @@
                 </dl>
             </div>
             <figure class="case-hero__cover" data-gallery>
-                <a href="assets/projetos/batidas-atrasadas/01.webp" data-lightbox data-caption="Lista de quem está sem registrar ponto, com o número de dias e a última batida. Dados ocultados (LGPD).">
-                    <div class="browser" style="--x: .6937; --y: .4967; --w: .2863; --r: 1.34; --X: 0; --Y: .07; --W: 1; --R: 2.26; --mx: .5; --my: .3; --mw: .5; --mr: 1.5; view-transition-name: capa-batidas-atrasadas"><img src="assets/projetos/batidas-atrasadas/01.webp" srcset="assets/projetos/batidas-atrasadas/01-960.webp 960w, assets/projetos/batidas-atrasadas/01.webp 1900w" sizes="(min-width: 1024px) 78vw, (min-width: 700px) 200vw, 335vw" width="1900" height="908" fetchpriority="high" alt="Lista de colaboradores sem batida no período com filtros (dados ocultados)"></div>
+                <a href="assets/projetos/batidas-atrasadas/01.png" data-lightbox data-caption="Lista de quem está sem registrar ponto, com o número de dias e a última batida. Dados fictícios, criados para demonstração.">
+                    <div class="browser" style="--x: .078; --y: .4025; --w: .41; --r: 1.242; --X: 0; --Y: .15; --W: 1; --R: 2.053; view-transition-name: capa-batidas-atrasadas"><img src="assets/projetos/batidas-atrasadas/01.webp" srcset="assets/projetos/batidas-atrasadas/01-960.webp 960w, assets/projetos/batidas-atrasadas/01.webp 1900w" sizes="(min-width: 1024px) 78vw, (min-width: 700px) 100vw, 234vw" width="1900" height="1600" fetchpriority="high" alt="Lista de colaboradores sem registro de ponto há alguns dias"></div>
                 </a>
-                <figcaption>Lista de quem está sem registrar ponto, com o número de dias e a última batida. Dados ocultados (LGPD).</figcaption>
+                <figcaption>Lista de quem está sem registrar ponto, com o número de dias e a última batida. Dados fictícios, criados para demonstração.</figcaption>
             </figure>
         </header>
 
@@ -166,7 +166,7 @@
                     <p><span>Criei um&nbsp;painel que&nbsp;separa os&nbsp;casos por&nbsp;dias sem&nbsp;batida, para&nbsp;o&nbsp;RH tratar primeiro os&nbsp;mais graves.</span></p>
                     <ul class="list" role="list">
                         <li><strong>Sessão:</strong> perfil, empresas permitidas, tema e parâmetros carregados na abertura.</li>
-                        <li><strong>Filtros:</strong> empresa (com a opção “todas”) e faixa de 3, 5 ou 7 dias sem batida.</li>
+                        <li><strong>Filtros:</strong> empresa (com a opção “todas”) e faixa de dias sem batida: 2 a 4, 5 a 6 e 7 ou mais.</li>
                         <li><strong>Resultados</strong> carregados por AJAX, sem recarregar a página.</li>
                     </ul>
                 </section>

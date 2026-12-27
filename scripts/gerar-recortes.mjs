@@ -42,13 +42,15 @@ function medidas(b) {
   return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
 }
 
-/* tarjas de cada tela publicada, em pixels do arquivo grande: { "<slug>/NN": [[x, y, l, a]] } */
+/* tarjas de cada tela publicada, em pixels do arquivo grande: { "<slug>/NN": [[x, y, l, a]] }.
+   As telas de scripts/telas-ficticias.json entraram no lugar de capturas tarjadas e não têm tarja */
 export function tarjasPublicadas(ler = lerDaRaiz) {
   const pastas = Object.fromEntries([...ler('scripts/otimizar-imagens.ps1').toString('utf8').matchAll(/^\s*'([^']+)'\s*=\s*'([a-z0-9-]+)'/gm)].map((m) => [m[1], m[2]]));
-  const saida = {};
+  const ficticias = json(ler, 'scripts/telas-ficticias.json'), saida = {};
   for (const [chave, { rects = [], crop }] of Object.entries(json(ler, 'scripts/tarjas.json'))) {
     const [pasta, arquivo] = chave.split('/');
     const tela = `${pastas[pasta]}/${String(+(arquivo.match(/^\d+/)?.[0] ?? 1)).padStart(2, '0')}`;
+    if (ficticias[tela]) continue;
     let largura;
     try { [largura] = medidas(ler(`assets/projetos/${tela}.webp`)); } catch { continue; } // tela fora do site
     const [cx, cy, cl] = crop ?? [0, 0, largura];

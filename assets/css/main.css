@@ -947,18 +947,18 @@
   @media (min-width: 56.25em) {
     .project-card:nth-child(4n + 1 of :not([hidden])), .project-card:nth-child(4n of :not([hidden])) { grid-column: span 7; }
     .project-card:nth-child(4n + 2 of :not([hidden])), .project-card:nth-child(4n + 3 of :not([hidden])) { grid-column: span 5; }
-    /* sem filtro, a lista tem hierarquia: um projeto abre, seis vêm grandes, os outros em três por linha.
+    /* sem filtro, a lista tem hierarquia: um projeto abre, oito vêm grandes, os outros em três por linha.
        Os que restam precisam fechar fileiras de três, o que o verificador confere: mudou o total, reveja quantos vêm grandes */
     .projects-grid:not([data-filtrada]) {
       .project-card:first-child { display: grid; grid-template-columns: subgrid; }
       .project-card:first-child .project-card__media { grid-column: 1 / span 8; align-self: start; }
       .project-card:first-child .project-card__body { grid-column: 9 / -1; grid-template-rows: auto auto auto 1fr; margin: 0; }
       .project-card:first-child .project-card__frase { display: block; align-self: end; max-width: 11em; margin: 1.5rem 0 0; font-size: clamp(2.125rem, 3.5vw, 3.5rem); font-weight: 500; font-stretch: 100%; line-height: 1; letter-spacing: -0.025em; word-spacing: 0.06em; color: var(--text); text-wrap: balance; }
-      .project-card:is(:nth-child(2), :nth-child(5), :nth-child(6)) { grid-column: span 7; }
-      .project-card:is(:nth-child(3), :nth-child(4), :nth-child(7)) { grid-column: span 5; }
-      .project-card:nth-child(n + 8) { grid-column: span 4; }
-      .project-card:nth-child(n + 8) h3 { font-size: clamp(1.25rem, 1.55vw, 1.5rem); }
-      .project-card:nth-child(n + 8) p:not(.project-card__cat) { font-size: 1rem; font-stretch: 100%; line-height: 1.42; }
+      .project-card:is(:nth-child(2), :nth-child(5), :nth-child(6), :nth-child(9)) { grid-column: span 7; }
+      .project-card:is(:nth-child(3), :nth-child(4), :nth-child(7), :nth-child(8)) { grid-column: span 5; }
+      .project-card:nth-child(n + 10) { grid-column: span 4; }
+      .project-card:nth-child(n + 10) h3 { font-size: clamp(1.25rem, 1.55vw, 1.5rem); }
+      .project-card:nth-child(n + 10) p:not(.project-card__cat) { font-size: 1rem; font-stretch: 100%; line-height: 1.42; }
     }
   }
   /* com filtro ou busca, a resposta é o nome do projeto: ele vem antes da capa, para aparecer na primeira tela */

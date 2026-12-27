@@ -73,6 +73,10 @@ for (const [chave, v] of Object.entries(JSON.parse(ler('scripts/tarjas.json').re
   else if ((Array.isArray(v) ? v : v.rects ?? []).length) tarjadas.add(`${pastas[pasta]}/${(arquivo.match(/^\d+/)?.[0] ?? '1').padStart(2, '0')}`);
 }
 
+// capturas com dados inventados, sem tarja: { "<slug>/NN": sha256 do PNG }. Só elas têm o PNG original no site, na ampliação
+const ficticias = JSON.parse(ler('scripts/telas-ficticias.json'));
+for (const tela of Object.keys(ficticias)) tarjadas.delete(tela);
+
 const recortes = JSON.parse(ler('scripts/recortes.json'));
 
 const dadosEstruturados = (html) => todos(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g).flatMap((m) => { try { return [JSON.parse(m[1])]; } catch { return []; } });
@@ -445,10 +449,16 @@ else {
 const paginasJuntas = nomes.map(ler).join('');
 for (const arq of listar('assets/projetos')) {
   if (!statSync(join(raiz, arq)).isFile()) continue;
-  if (!arq.endsWith('.webp')) erro(arq, 'só WebP tarjado entra em assets/projetos (captura crua não pode ir para o repositório)');
+  if (arq.endsWith('.png')) {
+    const tela = arq.slice('assets/projetos/'.length, -4);
+    if (!ficticias[tela]) erro(arq, 'só WebP tarjado entra em assets/projetos (captura crua não pode ir para o repositório); PNG, só o das telas com dados inventados, em scripts/telas-ficticias.json');
+    else if (createHash('sha256').update(readFileSync(join(raiz, arq))).digest('hex') !== ficticias[tela]) erro(arq, 'mudou depois de registrado em scripts/telas-ficticias.json: confira se os dados são inventados e atualize o hash');
+    else if (!paginasJuntas.includes(arq)) erro(arq, 'nenhuma página amplia esta tela, mas ela fica pública: apague ou ponha na galeria');
+  } else if (!arq.endsWith('.webp')) erro(arq, 'só WebP tarjado entra em assets/projetos (captura crua não pode ir para o repositório)');
   else if (!arq.endsWith('-960.webp') && !existsSync(join(raiz, arq.replace('.webp', '-960.webp')))) erro(arq, 'falta a versão -960');
   else if (!paginasJuntas.includes(arq)) erro(arq, 'nenhuma página usa esta tela, mas ela fica pública: apague ou ponha na galeria');
 }
+for (const tela of Object.keys(ficticias)) if (!existsSync(join(raiz, `assets/projetos/${tela}.png`))) erro('scripts/telas-ficticias.json', `sem o PNG de ${tela}`);
 
 // capas, cenas e parede saem de telas tarjadas: tela com tarja nova pede recorte novo
 const feitos = JSON.parse(ler('scripts/recortes.lock.json'));

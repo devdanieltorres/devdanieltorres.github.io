@@ -668,7 +668,7 @@ test.describe('as cenas', () => {
     expect(erros).toEqual([]);
   });
 
-  test('na capa de recrutamento, o nome entra em Entrevista, e só para quem o escreveu', async ({ page }) => {
+  test('na capa de recrutamento, o nome entra em Teste, e só para quem o escreveu', async ({ page }) => {
     await page.setViewportSize(COMPUTADOR);
     await page.goto('/recrutamento-selecao.html');
     const naCapa = page.locator('.capa-nome'), aviso = page.getByText('O seu nome é simulação.');
@@ -687,7 +687,7 @@ test.describe('as cenas', () => {
         return { dentro: n.left >= q.left && n.right <= q.right && n.top >= q.top && n.bottom <= q.bottom, x: (n.left - i.left) / i.width, y: (n.top - i.top) / i.height };
       });
       expect(r.dentro, `${width} px`).toBe(true);
-      expect(r.x, `${width} px`).toBeCloseTo(0.712, 2);
+      expect(r.x, `${width} px`).toBeCloseTo(0.68, 2);
     }
   });
 

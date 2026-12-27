@@ -531,7 +531,7 @@ test.describe('interações', () => {
     await page.waitForTimeout(550); // passado o tempo de um clique duplo
     const outra = context.waitForEvent('page');
     await page.locator('#telas [data-lightbox]').first().click({ modifiers: ['Control'] });
-    await expect(await outra).toHaveURL(/\.webp$/);
+    await expect(await outra).toHaveURL(/\.(webp|png)$/);
     await expect(caixa).toBeHidden();
   });
 

@@ -47,7 +47,6 @@ $mapa = [ordered]@{
     'documentos a assinar'      = 'documentos-assinar'
     'documentos assinados'      = 'documentos-assinados'
     'escala de folgas'          = 'escala-folgas'
-    'gestao de projetos'        = 'gestao-projetos'
     'indicação para vagas'      = 'indicacao-vagas'
     'modulo social'             = 'modulo-social'
     'Tela inicial colab'        = 'tela-inicial-colab'
@@ -69,6 +68,9 @@ $ignorar = @(
     '05_seguranca_login_csrf_upload\02_recuperacao_de_senha.png', '05_seguranca_login_csrf_upload\03_primeiro_acesso.png',
     '10_modernizacao_plataforma\01_pwa_assinatura_no_celular.png', '10_modernizacao_plataforma\02_pwa_tela_offline.png'
 )
+
+# telas com dados inventados, que entraram no lugar de capturas antigas: a conversão geral não as sobrescreve
+$ficticias = @((Get-Content (Join-Path $PSScriptRoot 'telas-ficticias.json') -Raw | ConvertFrom-Json).PSObject.Properties.Name)
 
 $edge = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
           "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
@@ -156,6 +158,7 @@ foreach ($p in $pares) {
     foreach ($f in Get-ChildItem -File $src -Include *.png, *.jpg, *.jpeg -Recurse) {
         $rel = $f.FullName.Substring((Split-Path $src).Length + 1)
         if (($ignorar -contains $rel) -or ($f.Name -like '00_*')) { continue }
+        if (-not $Pasta -and $ficticias -contains "$slug/$(Get-Numero $f.Name)") { continue }
         $jobs += @{ src = $f.FullName; out = (Join-Path $out (Get-Numero $f.Name)) }
     }
     # lotes pequenos para manter a saída do Edge leve

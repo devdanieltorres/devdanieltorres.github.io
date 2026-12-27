@@ -27,16 +27,17 @@
   .camisa__cheia path:first-child { stroke: #0b0b0c; }
 
   /* ---------- o nome na capa do case de recrutamento ----------
-     Só para quem escreveu um, e com largura para a coluna inteira aparecer. */
+     Só para quem escreveu um, e com largura para a coluna inteira aparecer. Entra abaixo do único
+     cartão de Teste, e a sombra prolonga até ele o fundo da coluna. */
   .capa-nome, .capa-conta, .capa-aviso { display: none; }
   @media (min-width: 43.75em) {
     [data-com-nome] :is(.capa-nome, .capa-conta) { display: grid; position: absolute; pointer-events: none; }
-    .capa-nome { left: 71.2%; top: 12.8%; width: 20.2%; height: 13.6%; font-size: clamp(1rem, 2vw, 2.25rem); }
-    .capa-conta { left: 88.6%; top: 2.9%; width: 2.7%; height: 5.6%; place-items: center; border-radius: 1vw; background: var(--luz); color: var(--tinta); font-size: clamp(0.5rem, 0.85vw, 1rem); font-weight: 700; line-height: 1; }
-    /* no recorte do tablet, a mesma coluna fica à direita */
+    .capa-nome { left: 68%; top: 71.9%; width: 15%; height: 15.1%; font-size: clamp(1rem, 1.7vw, 2rem); box-shadow: 0 0 0 0.5vw #eef2f6; }
+    .capa-conta { left: 81.4%; top: 39.9%; width: 1.5%; height: 3.4%; place-items: center; border-radius: 1vw; background: var(--luz); color: var(--tinta); font-size: clamp(0.4rem, 0.55vw, 0.75rem); font-weight: 700; line-height: 1; }
+    /* no recorte do tablet, que começa em Agendamento */
     @media screen and (max-width: 63.9375em) {
-      .capa-nome { left: 68.4%; width: 29.3%; font-size: clamp(1.25rem, 2.9vw, 1.875rem); }
-      .capa-conta { left: 93.6%; width: 3.9%; font-size: 1.23vw; }
+      .capa-nome { left: 52.2%; width: 22.4%; font-size: clamp(1rem, 2.4vw, 1.5rem); }
+      .capa-conta { left: 72.2%; width: 2.3%; font-size: 1vw; }
     }
     [data-com-nome] .capa-aviso { display: inline; }
   }
