@@ -33,7 +33,7 @@ $destino = Join-Path $raiz 'assets\projetos'
 
 # pasta de origem -> slug (nome da página)
 $mapa = [ordered]@{
-    'Psicosocial'               = 'psicosocial'
+    'Psicosocial'               = 'psicossocial'
     'Atendimento'               = 'central-atendimentos'
     'atestados'                 = 'gestao-atestados'
     'Avaliação de atendimento'  = 'avaliacao-atendimento'

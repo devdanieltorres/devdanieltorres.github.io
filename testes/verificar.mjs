@@ -21,7 +21,14 @@ const todos = (txt, re) => [...txt.matchAll(re)];
 const CURTAS = /(?<=^|[\s>(“]|&nbsp;)(a|o|e|é|à|às|ao|aos|as|os|de|do|da|dos|das|em|no|na|nos|nas|um|uma|com|sem|por|que|se|só|já|para|ou|até|seu|sua|não|pelo|pela|cada|sob) (?=\S)/gi;
 const texto = (html) => html.replace(/<[^>]+>/g, '').replace(/&nbsp;|\s+/g, ' ').trim();
 
-const nomes = readdirSync(raiz).filter((f) => f.endsWith('.html')).sort();
+const todas = readdirSync(raiz).filter((f) => f.endsWith('.html')).sort();
+// endereço antigo que só leva ao novo: não é página do site, mas o destino precisa existir
+const DESVIO = /<meta http-equiv="refresh" content="0; url=([\w-]+\.html)">/;
+for (const f of todas) {
+  const para = ler(f).match(DESVIO)?.[1];
+  if (para && (!todas.includes(para) || !ler(f).includes(`<link rel="canonical" href="${SITE}${para}">`) || !ler(f).includes(`<a href="${para}">`))) erro(f, `desvio para ${para}: a página precisa existir, ser o canonical e ter um link comum`);
+}
+const nomes = todas.filter((f) => !DESVIO.test(ler(f)));
 const paginas = Object.fromEntries(nomes.map((n) => [n, ler(n)]));
 const cases = nomes.filter((n) => paginas[n].includes('class="case-hero__cover"')).map((n) => n.slice(0, -5));
 
@@ -189,7 +196,8 @@ for (const [pag, html] of Object.entries(paginas)) {
 
 /* ------------------------------------------------- projetos e contagens --- */
 const lista = paginas['projects.html'];
-const cards = todos(lista, /<article class="project-card[^"]*"([^>]*)>([\s\S]*?)<\/article>/g).map(([, at, corpo]) => ({
+const cards = todos(lista, /<article class="project-card([^"]*)"([^>]*)>([\s\S]*?)<\/article>/g).map(([, classe, at, corpo]) => ({
+  destaque: classe.includes('project-card--destaque'),
   slug: corpo.match(/<h3><a href="([^"]+)\.html"/)?.[1],
   nome: texto(corpo.match(/<h3>([\s\S]*?)<\/h3>/)?.[1] ?? ''),
   cat: at.match(/data-category="([^"]+)"/)?.[1],
@@ -213,8 +221,8 @@ for (const [cat, n] of filtros) {
 }
 for (const c of cards) if (!filtros.some(([f]) => f === c.cat)) erro('projects.html', `categoria sem filtro: ${c.cat} (${c.slug})`);
 
-// "19 projetos", "19 módulos", "os 19", "Mostrando 19 de 19"
-const contagem = /(\d+)(?=(?: |&nbsp;)(?:projetos|módulos))|(?<=Ver todos os )(\d+)|(?<=Mostrando )(\d+)|<strong>(\d+)<\/strong><p>projetos/g;
+// "19 projetos", "19 módulos", "19 cases", "os 19", "Mostrando 19 de 19"
+const contagem = /(\d+)(?=(?: |&nbsp;)(?:projetos|módulos|cases))|(?<=Ver todos os )(\d+)|(?<=Mostrando )(\d+)|<strong>(\d+)<\/strong><p>projetos/g;
 for (const arq of ['index.html', 'projects.html', 'curriculo.html', 'scripts/gerar-og.ps1']) {
   const corpo = ler(arq), achados = todos(corpo, contagem).map((m) => [+(m[1] ?? m[2] ?? m[3] ?? m[4]), corpo.slice(0, m.index).split('\n').length]);
   if (!achados.length) erro(arq, 'nenhuma contagem de projetos encontrada (o texto mudou?)');
@@ -222,8 +230,14 @@ for (const arq of ['index.html', 'projects.html', 'curriculo.html', 'scripts/ger
 }
 
 // desenho que depende do total: a última fileira da lista
-const grandes = ler('assets/css/main.css').match(/\.project-card:nth-child\(n \+ (\d+)\) \{ grid-column: span 4; \}/)?.[1] - 1;
+const grandes = ler('assets/css/main.css').match(/\.project-card:nth-child\(n \+ (\d+) of \.project-card\) \{ grid-column: span 4; \}/)?.[1] - 1;
 if (!(grandes > 0) || (total - grandes) % 3) erro('assets/css/main.css', `${grandes} cards grandes e ${total - grandes} em três por linha: a última fileira de projects.html fica com ${(total - grandes) % 3}`);
+// os dois grupos: o primeiro cartão abre a lista e os outros vêm em pares, então o destaque é ímpar, e vem antes do resto
+const destaque = cards.filter((c) => c.destaque).length;
+if (cards.findIndex((c) => !c.destaque) !== destaque) erro('projects.html', 'os cards em destaque (project-card--destaque) precisam vir juntos, antes dos outros');
+if (destaque % 2 === 0) erro('projects.html', `${destaque} cards em destaque: com número par, a última fileira do grupo fica com um buraco`);
+const partes = lista.split(/<h2 class="projects-grid__grupo">[^<]+<\/h2>/).slice(1).map((p) => todos(p, /<article class="project-card/g).length);
+if (partes.join() !== [destaque, total - destaque].join()) erro('projects.html', `os subtítulos separam ${partes.join(' e ')} cards, mas há ${destaque} em destaque e ${total - destaque} no resto`);
 
 /* ------------------------------------------ cartões de compartilhamento --- */
 // mesma conta de scripts/gerar-og.ps1: os textos, as imagens e o modelo
@@ -367,8 +381,8 @@ for (const c of cards) {
     if (re.test(fonte) !== c.tec.includes(nome)) erro('projects.html', `data-tec de ${c.slug}: "${nome}" ${c.tec.includes(nome) ? 'não é citada no case' : 'está no case e falta no card'}`);
   }
 }
-// "SOAP em 3 cases" leva à busca; tecnologia de um case só leva direto a ele, com o nome do case
-const chips = todos(inicio, /<a class="chip" href="([\w-]+)\.html(?:#busca=([^"]+))?">([^<]+) <small>em ([^<]+)<\/small><\/a>/g);
+// "SOAP" leva à busca, sem contagem; tecnologia de um case só leva direto a ele, com o nome do case
+const chips = todos(inicio, /<a class="chip" href="([\w-]+)\.html(?:#busca=([^"]+))?">([^<]+?)(?: <small>em ([^<]+)<\/small>)?<\/a>/g);
 // link escrito de outro jeito escaparia das contas abaixo
 const naStack = todos(inicio.match(/id="stack"[\s\S]*?<\/section>/)?.[0] ?? '', /<a\b/g).length;
 if (!base.length || chips.length + base.length !== naStack) erro('index.html', `stack: ${naStack} links, mas só ${chips.length + base.length} no formato esperado`);
@@ -379,9 +393,9 @@ if (naLista?.replace(/ \d[\d.]*/g, '') !== base.map((b) => b[2]).join(', ')) err
 for (const [, pagina, busca, rotulo, nota] of chips) {
   const citam = cards.filter((c) => c.tec.includes(rotulo));
   const certo = citam.length === 1
-    ? pagina === citam[0].slug && !busca && citam[0].nome.startsWith(nota)
-    : pagina === 'projects' && decodeURIComponent(busca ?? '') === rotulo && nota === `${citam.length} cases`;
-  if (!certo) erro('index.html', `stack: "${rotulo} ${nota}" não confere; ${citam.length === 1 ? `só ${citam[0].slug} usa` : `são ${citam.length} cases`}`);
+    ? pagina === citam[0].slug && !busca && !!nota && citam[0].nome.startsWith(nota)
+    : citam.length > 1 && pagina === 'projects' && decodeURIComponent(busca ?? '') === rotulo && !nota;
+  if (!certo) erro('index.html', `stack: "${rotulo}${nota ? ` em ${nota}` : ''}" não confere; ${citam.length === 1 ? `só ${citam[0].slug} usa` : `são ${citam.length} cases`}`);
 }
 
 /* ---------------------------------------------------- cenas da home --- */

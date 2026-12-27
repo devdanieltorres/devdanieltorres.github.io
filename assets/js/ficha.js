@@ -18,7 +18,6 @@
   var nome = PADRAO, primeiro;
   var campo = $('#seu-nome');
   var mudou = []; // quem precisa saber quando o nome muda
-  var desligarErp = () => {}; // devolve a cena do ERP ao começo; definida junto dela
 
   function guardar(v) { try { v ? sessionStorage.setItem(CHAVE, v) : sessionStorage.removeItem(CHAVE); } catch {} }
   function guardado() { try { return sessionStorage.getItem(CHAVE) || ''; } catch { return ''; } }
@@ -28,7 +27,8 @@
     var n = curto ? primeiro : nome, apertadas = [];
     els.forEach((el) => {
       el.style.fontSize = nome === PADRAO ? '' : 100 / FOLGA + '%'; // o de exemplo sempre cabe
-      el.textContent = el.dataset.nome === 'maiusculas' ? n.toLocaleUpperCase('pt-BR') : n;
+      var modo = el.dataset.nome;
+      el.textContent = modo === 'maiusculas' ? n.toLocaleUpperCase('pt-BR') : modo === 'com artigo' ? (nome === PADRAO ? 'seu nome' : 'o nome ' + n) : n;
     });
     if (nome === PADRAO) return;
     els.map((el) => el.scrollWidth > el.clientWidth && el.clientWidth / el.scrollWidth || 1).forEach((cabe, i) => {
@@ -52,31 +52,26 @@
      Fora dela, a tarja que aparece é a da própria tela. */
   var TRECHOS = {
     epi: { bate: [0.18, 0.7], trava: [0.42, 0.54] },
-    ferias: { anda: [0, 0.4] },
-    denuncia: { fecha: [0.3, 0.58] },
     virada: { alarga: [0, 0.34], abre: [0.3, 0.8] }
   };
-  var PASSA = { epi: 0.6, ferias: 0.46 }; // daqui em diante a cena recebe data-passou
+  // Nestas a rolagem só troca o passo (data-passo, do 0 ao último), e o CSS o acende no tempo: quem para
+  // no meio não encontra texto meio coberto. No último, a cena está completa
+  var PASSOS = { curriculo: [0.04, 0.17, 0.3, 0.46], modelo: [0.3, 0.6] };
+  var PASSA = { curriculo: 0.46, modelo: 0, epi: 0.62 }; // daqui em diante a cena recebe data-passou, e há o que tocar
   // a parada 0 é o campo. Em "siga", mais baixa que a janela, a conta é em px a partir do alto da seção
   var PERNAS = [
-    [0, 1, 'siga', 160, 'epi', 0],
-    [1, 2, 'epi', 0.08, 'epi', 0.62],
-    [2, 3, 'epi', 1.5, 'epi', 1.5], // sem viagem: fica com a camisa
-    [3, 4, 'ferias', 0.06, 'ferias', 0.2],
-    [4, 5, 'ferias', 0.25, 'ferias', 0.4],
-    [5, 6, 'ferias', 1.6, 'denuncia', 0.14]
+    [0, 1, 'siga', 160, 'curriculo', 0],
+    [1, 2, 'modelo', 1.5, 'modelo', 1.5], // sem viagem: no contrato o nome nasce da luz, e a corrida já começa com o dela
+    [2, 3, 'epi', 0.08, 'epi', 0.62]
   ];
   // Dentro da cena a tarja vai direto. De uma a outra, desce e só depois atravessa, para não cobrir
   // os títulos.
   var DIRETO = { x: [0, 1], y: [0, 1] }, DESCE = { x: [0.55, 1], y: [0, 0.6] };
   var teto, CHAO = 24; // ela fica na janela, sem cobrir o cabeçalho fixo
-  var cenas = $$('[data-cena]').map((el) => ({ el, nome: el.dataset.cena, p: -1 }));
+  var cenas = $$('[data-cena]').map((el) => ({ el, nome: el.dataset.cena, p: -1, nota: $('.cena__nota', el) }));
   var paradas = {}, letras = {}, recuos = {}, viajante, ultimaParada = null, altura = 0, girando = 0;
   $$('[data-parada]').forEach((el) => { paradas[el.dataset.parada] = el; });
 
-  // com o pedido efetivado, quem segue viagem é a tarja da última etapa
-  var gravada = $('.cena .etapas li:last-child .tarja');
-  function parada(n) { return n === 5 && $('[data-erp="gravado"]') ? gravada : paradas[n]; }
   // quem prende as cenas, ou não, é o home.css
   function presas() { return getComputedStyle($('.cena__quadro')).position === 'sticky'; }
   function conferirEspaco() {
@@ -112,7 +107,25 @@
     ultimaParada = n;
     for (var k in paradas) paradas[k].toggleAttribute('data-aqui', +k === n);
     paradas[0].toggleAttribute('data-saiu', n !== 0);
-    if (gravada) gravada.toggleAttribute('data-saiu', n !== 5);
+  }
+
+  function passar(c, n) {
+    if (c.passo === n) return;
+    c.el.dataset.passo = c.passo = n;
+    if (c.nome === 'modelo') $$('input', c.el)[n].checked = true;
+  }
+  var mexida = (el) => 'mexida' in el.dataset; // a pessoa já tocou em um controle da cena
+  // onde as cenas não ficam presas, os passos correm uma vez, no tempo, desde que a nota chega à tela
+  function contar(c, n) {
+    if (presas() || mexida(c.el)) return;
+    passar(c, n);
+    if (n < PASSOS[c.nome].length) setTimeout(contar, c.nome === 'modelo' ? 1600 : 500, c, n + 1);
+  }
+  // quem rola de volta para antes do controle encontra a cena como no começo
+  function recomecar(c) {
+    if (!mexida(c.el)) return;
+    ['mexida', 'olha', 'gravado', 'levou'].forEach((a) => delete c.el.dataset[a]);
+    c.nota.textContent = c.inicial;
   }
 
   var pedido = false;
@@ -126,16 +139,18 @@
       if (p === c.p) return;
       c.p = p;
       for (var v in TRECHOS[c.nome]) c.el.style.setProperty('--' + v, passou(p, TRECHOS[c.nome][v]).toFixed(4));
-      if (c.nome in PASSA) c.el.toggleAttribute('data-passou', p >= PASSA[c.nome]);
+      if (!(c.nome in PASSA)) return;
+      c.el.toggleAttribute('data-passou', p >= PASSA[c.nome]);
+      if (!girando && (!p || p < PASSA[c.nome])) recomecar(c);
+      if (c.nome in PASSOS && !mexida(c.el)) passar(c, PASSOS[c.nome].filter((v) => p >= v).length);
     });
-    if (!girando && y < posicao('ferias', PASSA.ferias)) desligarErp();
 
     // no meio de uma perna a tarja viaja; fora delas, está na última parada a que chegou
     var aqui = 0;
     for (var i = 0; i < PERNAS.length; i++) {
       var perna = PERNAS[i];
       var ini = posicao(perna[2], perna[3]), fim = posicao(perna[4], perna[5]) - 1; // a rolagem para em pixel inteiro; a posição pode ter fração
-      if (y < ini || y < fim && perna[1] === 6 && $('[data-escolhida]')) break; // ali manda a resposta, e não a rolagem
+      if (y < ini) break;
       if (y < fim) { levar(perna, (y - ini) / (fim - ini)); return; }
       aqui = perna[1];
     }
@@ -145,7 +160,7 @@
   // põe a tarja entre as duas paradas da perna; quanto vai de 0 a 1
   function levar(perna, quanto) {
     pousar(-1);
-    var s = viajante.style, de = perna[0], para = perna[1], a = area(parada(de)), b = area(parada(para));
+    var s = viajante.style, de = perna[0], para = perna[1], a = area(paradas[de]), b = area(paradas[para]);
     var jeito = perna[2] !== perna[4] ? DESCE : DIRETO;
     var x = passou(quanto, jeito.x), y = passou(quanto, jeito.y);
     // o tamanho muda junto com a travessia: antes dela, a tarja sairia da janela
@@ -166,7 +181,10 @@
   // janela menor ou papel: cena pronta, sem rolagem, com os valores padrão do CSS
   function soltar() {
     if (ultimaParada === null) return;
-    cenas.forEach((c) => { c.el.removeAttribute('style'); c.el.removeAttribute('data-passou'); c.p = -1; });
+    cenas.forEach((c) => {
+      c.el.removeAttribute('style'); c.el.removeAttribute('data-passou'); c.p = -1;
+      if (c.nome in PASSOS && !mexida(c.el)) passar(c, PASSOS[c.nome].length);
+    });
     ultimaParada = null; viajante.removeAttribute('data-visivel'); paradas[0].removeAttribute('data-saiu');
   }
   function ligarPercurso() {
@@ -176,6 +194,7 @@
   if (cenas.length && paradas[0]) {
     document.body.insertAdjacentHTML('beforeend', '<label for="seu-nome" class="viajante tarja" aria-hidden="true"><b></b></label>');
     viajante = document.body.lastElementChild;
+    cenas.forEach((c) => { if (c.nome in PASSOS) passar(c, parado ? PASSOS[c.nome].length : 0); });
     mudou.push(ligarPercurso);
     ao('scroll', window, pedir);
     ao('beforeprint', window, soltar);
@@ -199,12 +218,12 @@
       var de = lugar, h = cenas[1].el.offsetHeight;
       if (de && h !== alta) {
         alta = h;
-        girando++; // até voltar ao lugar, a cena do ERP não recomeça
+        girando++; // até voltar ao lugar, nenhuma cena recomeça
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
             var r = area(de.el);
-            // com o pedido andando, não volta para antes da queda
-            scrollBy(0, r.top + Math.max(de.em, de.el.dataset.cena === 'ferias' && $('[data-erp]').dataset.erp !== 'fora' && 0.49) * r.height - innerHeight / 2);
+            // na cena em que a pessoa mexeu, não volta para antes do controle
+            scrollBy(0, r.top + Math.max(de.em, mexida(de.el) && 0.6) * r.height - innerHeight / 2);
             girando--;
           });
         });
@@ -259,10 +278,32 @@
   });
   document.fonts.ready.then(() => { caber($$('[data-nome]')); if (viajante) ligarPercurso(); });
 
-  $$('.identidade input').forEach((op) => {
-    ao('click', op, () => { // e não change: o "Não" já vem marcado, e tocar nele também é responder
-      op.closest('.identidade').setAttribute('data-escolhida', '');
-      if (viajante) pedir();
+  /* === o que dá para tocar nas cenas ===
+     Cada controle traz em data-aviso o que aconteceu. Daí em diante manda a pessoa, e não a rolagem. */
+  cenas.forEach((c) => {
+    var d = c.el.dataset;
+    c.inicial = c.nota?.textContent;
+    $$('[data-aviso]', c.el).forEach((op, i) => {
+      op.disabled = false; // sem script, os campos do currículo não são botões
+      // no percurso o controle só vale no fim da cena: quem chega pelo teclado a leva até lá
+      ao('focus', op, () => { if (presas() && c.p < PASSA[c.nome]) rolar(posicao(c.nome, PASSA[c.nome] + 0.15)); });
+      ao('click', op, () => {
+        var aviso = op.dataset.aviso, voce = d.levou === 'outra';
+        if ('gravado' in d) return; // conferido e gravado, o currículo não muda mais
+        if (c.nome === 'curriculo') {
+          d.olha = i;
+          if (!i) d.gravado = '';
+        } else if (c.nome === 'modelo') passar(c, i);
+        else {
+          if (apoio.duas) return; // o segundo de dois cliques recomeçaria a corrida
+          d.levou = '';
+          area(c.el); // sem esta leitura no meio, a mesma animação não recomeça
+          d.levou = voce ? 'voce' : 'outra';
+          if (voce) aviso = nome + ' levou. A retirada da outra pessoa esperou na trava e achou saldo 0.';
+        }
+        d.mexida = '';
+        c.nota.textContent = 'Simulação. ' + aviso;
+      });
     });
   });
 
@@ -370,41 +411,23 @@
   })();
 
   /* === ERP ===
-     O pedido não anda sozinho: com o ERP de volta, é uma pessoa quem efetiva. */
+     Só no case da integração. O pedido não anda sozinho: com o ERP de volta, é uma pessoa quem efetiva. */
   (function () {
     var etapas = $('[data-erp]'), botao = $('[data-erp-botao]'), aviso = $('[data-erp-aviso]');
     if (!etapas) return;
-    var inicial = aviso.textContent;
-    var PASSOS = {
+    var ESTADOS = {
       fora: { botao: 'Religar o ERP', proximo: 'no-ar', aviso: 'Novo pedido à espera em Efetivação, com o ERP fora do ar.' },
-      'no-ar': { botao: 'Efetivar o pedido', proximo: 'gravado', aviso: 'ERP no ar. O pedido já pode ser efetivado.' },
-      gravado: { botao: 'Derrubar o ERP', proximo: 'fora', aviso: 'Pedido efetivado e gravado no ERP Senior.' }
+      'no-ar': { botao: 'Efetivar o pedido', proximo: 'falhou', aviso: 'ERP no ar. O pedido já pode ser efetivado.' },
+      falhou: { botao: 'Conferir no ERP', proximo: 'gravado', aviso: 'A gravação falhou no meio. Falta saber o que chegou ao ERP.' }, // e só o próprio ERP esclarece
+      gravado: { botao: 'Derrubar o ERP', proximo: 'fora', aviso: 'Conferido no ERP Senior: o dado já estava gravado. Nada a reenviar.' }
     };
-    // o case mostra também a falha no meio da gravação, que só o próprio ERP esclarece
-    if (etapas.hasAttribute('data-erp-confere')) {
-      PASSOS['no-ar'].proximo = 'falhou';
-      PASSOS.falhou = { botao: 'Conferir no ERP', proximo: 'gravado', aviso: 'A gravação falhou no meio. Falta saber o que chegou ao ERP.' };
-      PASSOS.gravado.aviso = 'Conferido no ERP Senior: o dado já estava gravado. Nada a reenviar.';
-    }
-    function passar(estado) {
-      var passo = PASSOS[estado];
+    function mudar(estado) {
       etapas.dataset.erp = estado;
-      botao.textContent = passo.botao;
-      aviso.textContent = 'Simulação. ' + passo.aviso;
-      if (viajante) pedir();
+      botao.textContent = ESTADOS[estado].botao;
+      aviso.textContent = 'Simulação. ' + ESTADOS[estado].aviso;
       caber($$('[data-nome]', etapas));
     }
-    ao('click', botao, () => { if (!apoio.duas) passar(PASSOS[etapas.dataset.erp].proximo); });
-    // no percurso o botão só aparece depois da queda: quem chega pelo teclado leva a cena até lá
-    ao('focus', botao, () => {
-      if (cenas.length && presas() && scrollY < posicao('ferias', PASSA.ferias)) rolar(posicao('ferias', 0.7));
-    });
-    // quem rola de volta para antes da queda encontra a cena como no começo
-    desligarErp = () => {
-      if (etapas.dataset.erp === 'fora' && aviso.textContent === inicial) return;
-      passar('fora');
-      aviso.textContent = inicial;
-    };
+    ao('click', botao, () => { if (!apoio.duas) mudar(ESTADOS[etapas.dataset.erp].proximo); });
   })();
 
   /* === duas retiradas, uma unidade ===
@@ -432,16 +455,17 @@
   })();
 
   /* === dados da ficha ===
-     O que está fora da tela ganha tarja e se descobre no tempo, uma vez, quando chega. As notas da
-     disputa e do ERP já vêm marcadas: o saldo e a queda esperam por elas. */
+     O que está fora da tela ganha tarja e se descobre no tempo, uma vez, quando chega. As notas das
+     cenas já vêm marcadas: onde a cena não fica presa, a simulação espera por elas. */
   var chegada = new IntersectionObserver((vistos) => {
     var vez = 0;
     vistos.forEach((v) => {
-      var el = v.target;
+      var el = v.target, c = cenas.find((c) => c.nota === el);
       if (!v.isIntersecting) { el.setAttribute('data-coberto', ''); return; }
       el.style.transitionDelay = vez++ * 0.07 + 's';
       el.removeAttribute('data-coberto');
       chegada.unobserve(el);
+      if (c && c.nome in PASSOS && !parado) contar(c, 0);
     });
   });
   $$('.valor, [data-coberto]').forEach((el) => chegada.observe(el));

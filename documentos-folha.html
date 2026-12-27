@@ -129,7 +129,7 @@
                 <p class="case-hero__lead">Ciclo digital de holerite, espelho de ponto, férias e <span class="inteiro">vale-transporte</span>. O RH envia um PDF, e o sistema separa por colaborador. Cada pessoa assina no portal ou no celular, e os assinados são exportados em ZIP.</p>
                 <p class="case-hero__atalhos"><a class="case-hero__atalho" href="#desafios">Ir para os desafios técnicos<svg aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="case-hero__atalho" href="#telas">Telas<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
                 <dl class="facts">
-                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH <span class="inteiro">multi-tenant</span> em CodeIgniter; trabalho iniciado em 2024</dd></div>
+                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH <span class="inteiro">multi-tenant</span> em CodeIgniter, em uso há mais de 1&nbsp;ano; trabalho iniciado em 2024</dd></div>
                     <div><dt>Perfis</dt><dd>RH&nbsp;· Colaborador</dd></div>
                     <div><dt>Meu papel</dt><dd>Desenvolvimento do ciclo completo</dd></div>
                     <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span>, <span class="chip">SQL Server</span>, <span class="chip">FPDI</span>, <span class="chip">Ghostscript</span></dd></div>
@@ -186,7 +186,7 @@
                     <div class="challenges">
                         <div class="challenge"><h3>Todos no mesmo PDF</h3><p>Ninguém pode receber o documento de outra pessoa. Um leitor de PDF próprio encontra o CPF no texto de cada página, e com isso o sistema separa o que vai para quem.</p></div>
                         <div class="challenge"><h3>Ordem de assinatura</h3><p>Os documentos obrigatórios precisam ser assinados em ordem, a começar pelo mais antigo. A fila libera um de cada vez e segura o seguinte até o anterior ser assinado. Essa ordem é conferida no servidor, e não só na tela.</p></div>
-                        <div class="challenge"><h3>Prova da assinatura</h3><p>Era preciso provar quem assinou, em que data e com qual aparelho. A trilha registra isso, junto com o IP e a localização. Cada página do PDF leva hash <span class="inteiro">SHA-256</span>, e há um QR code de verificação.</p></div>
+                        <div class="challenge"><h3>Prova da assinatura</h3><p>Era preciso provar quem assinou, em que data e com qual aparelho. A trilha registra isso, junto com o IP e, com o consentimento da pessoa, a localização. Cada página do PDF leva hash <span class="inteiro">SHA-256</span>, e há um QR code de verificação.</p></div>
                         <div class="challenge"><h3>Exportação interrompida</h3><p>O RH exporta muitos arquivos assinados de uma vez, e o processo pode ser interrompido. O ZIP sai em partes e retoma do ponto em que parou, sem duplicar nem perder arquivo.</p></div>
                     </div>
                 </section>
@@ -241,7 +241,7 @@
 
         <section class="section container cta cta--case" aria-labelledby="conversa">
             <div class="cta__retrato"><img src="assets/img/retrato/escuro-640.webp" width="640" height="649" loading="lazy" decoding="async" alt=""><img src="assets/img/retrato/luz-640.webp" srcset="assets/img/retrato/luz-640.webp 640w, assets/img/retrato/luz.webp 1100w" sizes="(min-width: 1024px) 38vw, 94vw" width="640" height="649" loading="lazy" decoding="async" alt="Daniel Torres, com uma faixa de luz sobre os olhos"></div>
-            <h2 id="conversa"><span>Caiu a ficha? Vamos conversar.</span></h2>
+            <h2 id="conversa"><span>Vamos conversar?</span></h2>
             <p class="cta__lead">Sou Daniel Torres, desenvolvedor <span class="inteiro">full-stack</span> em Brasília, na área de tecnologia desde&nbsp;2021. Posso apresentar este projeto em uma conversa técnica: arquitetura, decisões e trade-offs.</p>
             <p class="acoes">
                 <a class="btn btn--primary btn--lg" href="https://wa.me/5561991848154" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
@@ -250,13 +250,13 @@
         </section>
 
         <nav class="pager palco" aria-label="Outros projetos">
-            <a class="pager__anterior" href="arquitetura-multicliente.html"><small>Anterior:</small> <strong>Arquitetura multi-tenant</strong></a>
+            <a class="pager__anterior" href="seguranca-aplicacao.html"><small>Anterior:</small> <strong>Segurança de aplicação</strong></a>
             <a class="pager__tema" href="projects.html#cat=assinatura"><small>Mais em</small> <strong>Assinatura eletrônica</strong></a>
-            <a class="next" href="psicosocial.html">
-                <picture><source media="(max-width: 699px)" srcset="assets/capas/psicosocial-celular.webp" width="720" height="450"><img src="assets/capas/psicosocial.webp" width="985" height="616" loading="lazy" decoding="async" alt="" style="view-transition-name: capa-psicosocial"></picture>
-                <span><small>Próximo projeto</small> <strong><span>Psicossocial</span></strong></span>
+            <a class="next" href="arquitetura-multicliente.html">
+                <picture><source media="(max-width: 699px)" srcset="assets/capas/arquitetura-multicliente-celular.webp" width="720" height="450"><img src="assets/capas/arquitetura-multicliente.webp" width="1120" height="700" loading="lazy" decoding="async" alt="" style="view-transition-name: capa-arquitetura-multicliente"></picture>
+                <span><small>Próximo projeto</small> <strong><span>Arquitetura multi-tenant</span></strong></span>
             </a>
-            <p class="pager__frase">Questionário anônimo sobre estresse, sobrecarga e assédio. Um setor com poucas pessoas não aparece como ponto crítico.</p>
+            <p class="pager__frase">Uma aplicação, um banco por cliente e cerca de 240 permissões. Perfil sem configuração não dá acesso a nada.</p>
         </nav>
     </main>
 

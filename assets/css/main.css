@@ -850,11 +850,14 @@
   /* ---------- lista de projetos ---------- */
   @media (max-width: 63.9375em) { .projects-hero { padding-bottom: 0; } }
   .projects-hero h1 { max-width: 12em; font-size: var(--t-virada); line-height: 0.94; }
+  @media (max-width: 43.6875em) { .projects-hero h1 { font-size: 2.125rem; } }
+  @media (max-width: 43.6875em) and (max-height: 36em) { .projects-hero h1 { font-size: 1.75rem; } .projects-hero .case-hero__lead { font-size: 1.0625rem; } }
   /* em janela baixa o título e a frase cabem em uma linha cada, e quem filtra vê os cartões mudarem */
   @media screen and (min-width: 64em) and (max-height: 62em) {
-    .projects-hero h1 { max-width: none; font-size: 4.6vw; }
+    .projects-hero h1 { max-width: none; font-size: 3.6vw; }
     .projects-hero .case-hero__lead { grid-column: corpo; max-width: none; padding-right: 0; }
   }
+  @media screen and (min-width: 64em) and (max-height: 47em) { .projects-hero .case-hero__lead { font-size: 1.1875rem; } }
 
   .toolbar { display: grid; gap: 0.9rem 2.5rem; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
   .filters { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-left: -0.7rem; } /* o texto na margem; a caixa acesa fica pendurada */
@@ -895,7 +898,12 @@
   @media (forced-colors: none) { .search input::-webkit-search-cancel-button { appearance: none; width: 1.5rem; height: 1.5rem; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center / 1.15rem no-repeat; cursor: pointer; } }
   .results-count { margin-top: 1.5rem; font-size: var(--t-apoio); color: var(--text-muted); }
 
-  .projects-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(3rem, 5.5vw, 5.5rem) var(--vao); margin-top: 1.5rem; }
+  .projects-grid { --fileira: clamp(3rem, 5.5vw, 5.5rem); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--fileira) var(--vao); margin-top: 1.5rem; }
+  /* os dois grupos da lista; o espaço da grade separa fileiras, e o subtítulo fica junto da primeira dele */
+  .projects-grid__grupo { grid-column: 1 / -1; margin-bottom: calc(1.25rem - var(--fileira)); font-size: var(--t-titulo); line-height: 1.08; }
+  /* com filtro, e no celular, o que se procura é o nome do projeto: o subtítulo vira rótulo */
+  .projects-grid[data-filtrada] .projects-grid__grupo { margin-bottom: calc(0.5rem - var(--fileira)); font-size: 1rem; font-stretch: 106%; line-height: 1.5; letter-spacing: 0; color: var(--text-muted); }
+  @media (max-width: 43.6875em) { .projects-grid__grupo { margin-bottom: calc(0.75rem - var(--fileira)); font-size: 1.25rem; } }
   .project-card { position: relative; grid-column: 1 / -1; }
   .project-card__media { border-radius: var(--raio); overflow: clip; background: var(--surface); }
   .project-card__media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
@@ -922,43 +930,47 @@
   /* no celular, os cinco primeiros dizem o nome antes da capa, para ele aparecer na primeira tela; do sexto em diante a lista fica compacta */
   @media (max-width: 43.6875em) {
     .projects-grid:not([data-filtrada]) {
-      .project-card:nth-child(-n + 5) { display: grid; gap: 1.1rem; }
-      .project-card:nth-child(-n + 5) .project-card__media { order: 1; }
-      .project-card:nth-child(-n + 5) .project-card__body { margin: 0; }
-      .project-card:nth-child(n + 6) { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: start; gap: 0 1rem; margin-top: -1.25rem; }
-      .project-card:nth-child(n + 6) .project-card__body { margin: -0.2rem 0 0; }
-      .project-card:nth-child(n + 6) h3 { font-size: 1.25rem; line-height: 1.15; }
-      .project-card:nth-child(n + 6) p { font-size: var(--t-apoio); line-height: 1.4; }
-      .project-card:nth-child(n + 6) .project-card__cat { display: none; }
+      .project-card:nth-child(-n + 5 of .project-card) { display: grid; gap: 1.1rem; }
+      .project-card:nth-child(-n + 5 of .project-card) .project-card__media { order: 1; }
+      .project-card:nth-child(-n + 5 of .project-card) .project-card__body { margin: 0; }
+      .project-card:nth-child(n + 6 of .project-card) { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: start; gap: 0 1rem; margin-top: -1.25rem; }
+      h2 + .project-card:nth-child(n + 6 of .project-card) { margin-top: 0; }
+      .project-card:nth-child(n + 6 of .project-card) .project-card__body { margin: -0.2rem 0 0; }
+      .project-card:nth-child(n + 6 of .project-card) h3 { font-size: 1.25rem; line-height: 1.15; }
+      .project-card:nth-child(n + 6 of .project-card) p { font-size: var(--t-apoio); line-height: 1.4; }
+      .project-card:nth-child(n + 6 of .project-card) .project-card__cat { display: none; }
     }
   }
   @media (min-width: 43.75em) {
     .project-card { grid-column: span 6; }
-    .projects-grid:not([data-filtrada]) .project-card:first-child { grid-column: 1 / -1; }
+    .projects-grid:not([data-filtrada]) .project-card:nth-child(1 of .project-card) { grid-column: 1 / -1; }
   }
-  /* no tablet, o último que sobraria sozinho ocupa a linha, com o texto ao lado */
+  /* no tablet, o último módulo que sobraria sozinho ocupa a linha, com o texto ao lado */
   @media (min-width: 43.75em) and (max-width: 56.1875em) {
-    .projects-grid:not([data-filtrada]) .project-card:last-child:nth-child(even) {
+    .projects-grid:not([data-filtrada]) .project-card:last-child:nth-child(odd of .project-card:not(.project-card--destaque)) {
       display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center;
       .project-card__media { grid-column: 1 / span 6; }
       .project-card__body { grid-column: 7 / -1; margin: 0; }
     }
   }
   @media (min-width: 56.25em) {
-    .project-card:nth-child(4n + 1 of :not([hidden])), .project-card:nth-child(4n of :not([hidden])) { grid-column: span 7; }
-    .project-card:nth-child(4n + 2 of :not([hidden])), .project-card:nth-child(4n + 3 of :not([hidden])) { grid-column: span 5; }
+    /* com filtro, cada grupo recomeça o desenho */
+    .projects-grid[data-filtrada] {
+      .project-card { grid-column: span 5; }
+      .project-card:is(:nth-child(4n + 1 of .project-card--destaque:not([hidden])), :nth-child(4n of .project-card--destaque:not([hidden])), :nth-child(4n + 1 of .project-card:not(.project-card--destaque, [hidden])), :nth-child(4n of .project-card:not(.project-card--destaque, [hidden]))) { grid-column: span 7; }
+    }
     /* sem filtro, a lista tem hierarquia: um projeto abre, oito vêm grandes, os outros em três por linha.
        Os que restam precisam fechar fileiras de três, o que o verificador confere: mudou o total, reveja quantos vêm grandes */
     .projects-grid:not([data-filtrada]) {
-      .project-card:first-child { display: grid; grid-template-columns: subgrid; }
-      .project-card:first-child .project-card__media { grid-column: 1 / span 8; align-self: start; }
-      .project-card:first-child .project-card__body { grid-column: 9 / -1; grid-template-rows: auto auto auto 1fr; margin: 0; }
-      .project-card:first-child .project-card__frase { display: block; align-self: end; max-width: 11em; margin: 1.5rem 0 0; font-size: clamp(2.125rem, 3.5vw, 3.5rem); font-weight: 500; font-stretch: 100%; line-height: 1; letter-spacing: -0.025em; word-spacing: 0.06em; color: var(--text); text-wrap: balance; }
-      .project-card:is(:nth-child(2), :nth-child(5), :nth-child(6), :nth-child(9)) { grid-column: span 7; }
-      .project-card:is(:nth-child(3), :nth-child(4), :nth-child(7), :nth-child(8)) { grid-column: span 5; }
-      .project-card:nth-child(n + 10) { grid-column: span 4; }
-      .project-card:nth-child(n + 10) h3 { font-size: clamp(1.25rem, 1.55vw, 1.5rem); }
-      .project-card:nth-child(n + 10) p:not(.project-card__cat) { font-size: 1rem; font-stretch: 100%; line-height: 1.42; }
+      .project-card:nth-child(1 of .project-card) { display: grid; grid-template-columns: subgrid; }
+      .project-card:nth-child(1 of .project-card) .project-card__media { grid-column: 1 / span 8; align-self: start; }
+      .project-card:nth-child(1 of .project-card) .project-card__body { grid-column: 9 / -1; grid-template-rows: auto auto auto 1fr; margin: 0; }
+      .project-card:nth-child(1 of .project-card) .project-card__frase { display: block; align-self: end; max-width: 11em; margin: 1.5rem 0 0; font-size: clamp(2.125rem, 3.5vw, 3.5rem); font-weight: 500; font-stretch: 100%; line-height: 1; letter-spacing: -0.025em; word-spacing: 0.06em; color: var(--text); text-wrap: balance; }
+      .project-card:is(:nth-child(2 of .project-card), :nth-child(5 of .project-card), :nth-child(6 of .project-card), :nth-child(9 of .project-card)) { grid-column: span 7; }
+      .project-card:is(:nth-child(3 of .project-card), :nth-child(4 of .project-card), :nth-child(7 of .project-card), :nth-child(8 of .project-card)) { grid-column: span 5; }
+      .project-card:nth-child(n + 10 of .project-card) { grid-column: span 4; }
+      .project-card:nth-child(n + 10 of .project-card) h3 { font-size: clamp(1.25rem, 1.55vw, 1.5rem); }
+      .project-card:nth-child(n + 10 of .project-card) p:not(.project-card__cat) { font-size: 1rem; font-stretch: 100%; line-height: 1.42; }
     }
   }
   /* com filtro ou busca, a resposta é o nome do projeto: ele vem antes da capa, para aparecer na primeira tela */
@@ -973,7 +985,7 @@
       .project-card { view-timeline: --cartao block; }
       .project-card__media img { animation: passa-luz linear both; animation-timeline: --cartao; }
       /* os dois primeiros já chegam acesos: abrem a página */
-      .project-card:is(:hover, :focus-within, :nth-child(-n + 2)) .project-card__media img { animation: none; }
+      .project-card:is(:hover, :focus-within, :nth-child(-n + 2 of .project-card)) .project-card__media img { animation: none; }
     }
   }
   @keyframes passa-luz {
@@ -983,9 +995,9 @@
 
   /* celular deitado: uma capa grande tomaria a janela inteira */
   @media (min-width: 37.5em) and (max-height: 31.24875em) {
-    :is(.projects-grid[data-filtrada] .project-card, .projects-grid .project-card:first-child) { display: grid; grid-column: 1 / -1; grid-template-columns: 2fr 3fr; align-items: center; column-gap: calc(2 * var(--vao)); }
-    :is(.projects-grid[data-filtrada] .project-card, .projects-grid .project-card:first-child) .project-card__body { margin: 0; }
-    .projects-grid[data-filtrada] { row-gap: 1.5rem; }
+    :is(.projects-grid[data-filtrada] .project-card, .projects-grid .project-card:nth-child(1 of .project-card)) { display: grid; grid-column: 1 / -1; grid-template-columns: 2fr 3fr; align-items: center; column-gap: calc(2 * var(--vao)); }
+    :is(.projects-grid[data-filtrada] .project-card, .projects-grid .project-card:nth-child(1 of .project-card)) .project-card__body { margin: 0; }
+    .projects-grid[data-filtrada] { --fileira: 1.5rem; }
   }
 
   .empty { padding-bottom: 4rem; font-size: var(--t-entrada); }
@@ -996,7 +1008,8 @@
   .cta__lead { max-width: 52rem; margin-top: 1.5rem; font-size: var(--t-entrada); line-height: 1.28; color: var(--text-muted); }
   .cta .acoes { margin-top: 2.25rem; }
   div + .cta--case { padding-top: 0; } /* nos cases; na lista ela vem depois da grade */
-  :is(.cta--case, .cta--folha) h2 { max-width: none; font-size: var(--t-cena); line-height: 1; }
+  .cta--case h2 { max-width: none; font-size: var(--t-cena); line-height: 1; }
+  .cta--folha .acoes { margin-top: 0; } /* só os botões: no currículo a chamada não tem título */
   .cta--folha { padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4.5rem) clamp(2rem, 3vw, 3rem); }
   @media (min-width: 64em) {
     .cta--case { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--vao); }
@@ -1109,7 +1122,7 @@
     .js .barra { grid-template-columns: minmax(0, 1fr) auto; }
     .btn { text-align: center; white-space: normal; }
     .barra .btn { padding-inline: 0.4rem; font-size: var(--t-apoio); line-height: 1.1; }
-    .projects-grid:not([data-filtrada]) .project-card:nth-child(n + 6) { grid-template-columns: 5.5rem minmax(0, 1fr); }
+    .projects-grid:not([data-filtrada]) .project-card:nth-child(n + 6 of .project-card) { grid-template-columns: 5.5rem minmax(0, 1fr); }
     .project-card :is(h3, p) { overflow-wrap: anywhere; }
     main code { white-space: normal; overflow-wrap: anywhere; }
   }
@@ -1392,7 +1405,7 @@
   .cta h2 { max-width: none; font-size: 1.75rem; }
   .cta__lead { margin-top: 0.5rem; font-size: 1rem; line-height: 1.45; }
   /* a lista vira catálogo: três projetos por linha, em poucas folhas */
-  .projects-grid { gap: 1.75rem 1rem; }
+  .projects-grid { --fileira: 1.75rem; column-gap: 1rem; }
   .projects-grid .project-card:nth-child(n) { display: block; grid-column: span 4; }
   .projects-grid .project-card__frase { display: none !important; }
   .projects-grid .project-card h3 { font-size: 1.05rem; }

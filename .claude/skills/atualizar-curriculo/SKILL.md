@@ -14,7 +14,7 @@ description: Altera experiência, competências, formação ou contato no currí
    - se mudar a função: também `partials/header.html`, `assets/daniel-torres.vcf`, a `cta__lead` dos cases e da lista, e os textos `home` e `curriculo` em `scripts/gerar-og.ps1`;
    - tempo de casa na home: `data-duration-from`/`data-duration-to` calculam sozinhos, contando o mês de entrada e o de saída, como o LinkedIn; corrija a data e o texto reserva dentro da tag;
    - contato: também `partials/footer.html` (depois rode `sync-layout.ps1`) e `assets/daniel-torres.vcf`.
-4. Tecnologia nova na stack: com case que a cita, vira link com contagem; sem case, leva o nome do empregador onde foi usada.
+4. Tecnologia nova na stack: citada em mais de um case, vira link para a lista filtrada; em um só, link para ele, com o nome; sem case, leva o nome do empregador onde foi usada.
 5. Gere e confira:
    ```
    powershell -ExecutionPolicy Bypass -File scripts\gerar-pdf.ps1

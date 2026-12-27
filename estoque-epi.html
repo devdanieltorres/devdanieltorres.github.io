@@ -131,7 +131,7 @@
                 <p class="case-hero__lead">Estoque e equipamentos de proteção individual (EPI), do pedido à retirada assinada. O saldo é a soma das movimentações, e a mesma unidade não sai duas vezes, nem em retiradas simultâneas.</p>
                 <p class="case-hero__atalhos"><a class="case-hero__atalho" href="#desafios">Disputar a última camisa<svg aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="case-hero__atalho" href="#telas">Telas<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
                 <dl class="facts">
-                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH <span class="inteiro">multi-tenant</span> em CodeIgniter; trabalho iniciado em 2026</dd></div>
+                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH <span class="inteiro">multi-tenant</span> em CodeIgniter, em uso; trabalho iniciado em 2026</dd></div>
                     <div><dt>Perfis</dt><dd>Colaborador&nbsp;· Encarregado&nbsp;· SSMA (saúde, segurança e meio ambiente)</dd></div>
                     <div><dt>Meu papel</dt><dd>Projeto e desenvolvimento do módulo</dd></div>
                     <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span>, <span class="chip">SQL Server</span>, <span class="chip">JavaScript</span>, <span class="chip">jQuery</span>, <span class="chip">Dompdf</span></dd></div>
@@ -220,7 +220,7 @@
                         </div>
                     </div>
                     <div class="challenges">
-                        <div class="challenge"><h3>Saldo que não diverge</h3><p>O saldo não é um número guardado: é a soma das movimentações. Na disputa pela última unidade, travas no SQL Server seguram a segunda retirada até a primeira gravar. Aí a soma já dá zero, e a unidade não sai duas vezes.</p></div>
+                        <div class="challenge"><h3>Saldo que não diverge</h3><p>Guardar o saldo em um campo deixaria a consulta mais simples, mas o número poderia divergir das movimentações. Por isso ele é sempre calculado: é a soma delas. Na disputa pela última unidade, travas no SQL Server seguram a segunda retirada até a primeira gravar. Aí a soma já dá zero, e a unidade não sai duas vezes.</p></div>
                         <div class="challenge"><h3>Entrega intermediada</h3><p>O item não vai direto ao colaborador: segue em uma remessa para o encarregado, que assina o recebimento antes de distribuir. A remessa tem prazo e mostra, pessoa por pessoa, o que foi entregue e o que falta.</p></div>
                         <div class="challenge"><h3>Prova da entrega</h3><p>É preciso provar que o item chegou a quem usa. A retirada é assinada e, quando o item é EPI, a entrega vai para a Ficha de EPI, gerada em PDF com Dompdf.</p></div>
                         <div class="challenge"><h3>Vida útil do item</h3><p>Depois da entrega, o item se desgasta e vence. O módulo registra posse, troca, devolução e validade, e quem pede reposição precisa justificar e mostrar o desgaste em fotos.</p></div>
@@ -278,7 +278,7 @@
 
         <section class="section container cta cta--case" aria-labelledby="conversa">
             <div class="cta__retrato"><img src="assets/img/retrato/escuro-640.webp" width="640" height="649" loading="lazy" decoding="async" alt=""><img src="assets/img/retrato/luz-640.webp" srcset="assets/img/retrato/luz-640.webp 640w, assets/img/retrato/luz.webp 1100w" sizes="(min-width: 1024px) 38vw, 94vw" width="640" height="649" loading="lazy" decoding="async" alt="Daniel Torres, com uma faixa de luz sobre os olhos"></div>
-            <h2 id="conversa"><span>Caiu a ficha? Vamos conversar.</span></h2>
+            <h2 id="conversa"><span>Vamos conversar?</span></h2>
             <p class="cta__lead">Sou Daniel Torres, desenvolvedor <span class="inteiro">full-stack</span> em Brasília, na área de tecnologia desde&nbsp;2021. Posso apresentar este projeto em uma conversa técnica: arquitetura, decisões e trade-offs.</p>
             <p class="acoes">
                 <a class="btn btn--primary btn--lg" href="https://wa.me/5561991848154" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
@@ -287,13 +287,13 @@
         </section>
 
         <nav class="pager palco" aria-label="Outros projetos">
-            <a class="pager__anterior" href="canal-denuncias.html"><small>Anterior:</small> <strong>Canal de denúncias</strong></a>
+            <a class="pager__anterior" href="batidas-atrasadas.html"><small>Anterior:</small> <strong>Batidas atrasadas</strong></a>
             <a class="pager__tema" href="projects.html#cat=saude"><small>Mais em</small> <strong>Saúde e segurança</strong></a>
-            <a class="next" href="modelos-documentos.html">
-                <picture><source media="(max-width: 699px)" srcset="assets/capas/modelos-documentos-celular.webp" width="720" height="450"><img src="assets/capas/modelos-documentos.webp" width="1120" height="700" loading="lazy" decoding="async" alt="" style="view-transition-name: capa-modelos-documentos"></picture>
-                <span><small>Próximo projeto</small> <strong><span>Modelos de&nbsp;documentos</span></strong></span>
+            <a class="next" href="integracao-erp.html">
+                <picture><source media="(max-width: 699px)" srcset="assets/capas/integracao-erp-celular.webp" width="720" height="450"><img src="assets/capas/integracao-erp.webp" width="837" height="523" loading="lazy" decoding="async" alt="" style="view-transition-name: capa-integracao-erp"></picture>
+                <span><small>Próximo projeto</small> <strong><span>Integração com&nbsp;ERP Senior</span></strong></span>
             </a>
-            <p class="pager__frase">O RH escreve condições no contrato, e um parser próprio as lê sem executar código. 608&nbsp;casos de teste automatizado.</p>
+            <p class="pager__frase">Leitura e escrita por SOAP. Se a gravação falha no meio, o sistema confere no ERP o que chegou, em vez de reenviar às cegas.</p>
         </nav>
     </main>
 

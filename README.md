@@ -4,7 +4,7 @@ Portfólio e currículo de Daniel Torres, desenvolvedor full-stack, publicado no
 
 HTML estático, sem build: edite os arquivos e faça push na `main`. Para ver, basta abrir `index.html` no navegador.
 
-A ideia do visual, chamada "Ficha": o visitante escreve o nome e ele percorre as telas do sistema de RH, no lugar das tarjas que cobrem os dados reais. O porquê de cada escolha está em [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
+A ideia do visual, chamada "Ficha": o visitante escreve o nome e ele entra em três simulações, no lugar das tarjas que cobrem os dados reais. O porquê de cada escolha está em [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
 
 Feito com apoio do Claude Code. Reviso e valido cada entrega antes da publicação.
 
@@ -14,7 +14,7 @@ Feito com apoio do Claude Code. Reviso e valido cada entrega antes da publicaç�
 index.html                 home
 projects.html              lista de projetos com filtros e busca
 curriculo.html             currículo; também é a origem do PDF
-<slug>.html                um case por projeto (ex.: psicosocial.html)
+<slug>.html                um case por projeto (ex.: psicossocial.html)
 404.html                   página de erro (caminhos absolutos, mantida à mão)
 favicon.ico                ícone para navegador que não lê o SVG; sai de scripts\gerar-og.ps1
 assets/css/main.css        tokens, componentes, temas claro/escuro, impressão

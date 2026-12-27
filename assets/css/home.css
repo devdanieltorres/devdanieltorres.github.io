@@ -3,10 +3,10 @@
    Carregado só em index.html. Tokens e peças comuns estão em main.css; a tarja e o
    que também aparece em seis cases, em simulacoes.css.
 
-   A luz da abertura e as cenas são desenhadas a partir de variáveis de 0 a 1 que
-   ficha.js atualiza com a rolagem (--anda, --bate, --fecha...). Os valores
-   padrão descrevem a cena pronta: é o que se vê no celular, com movimento
-   reduzido e sem JavaScript.
+   A luz da abertura e a disputa do estoque são desenhadas a partir de variáveis de 0 a 1
+   que ficha.js atualiza com a rolagem (--bate, --trava...); o currículo e o modelo andam
+   por passos (data-passo), que o CSS acende no tempo. Os valores padrão descrevem a cena
+   pronta: é o que se vê no papel, com movimento reduzido e sem JavaScript.
    ========================================================================== */
 
 @layer reset, tokens, base, layout, components, utilities;
@@ -121,6 +121,13 @@
     .js:not([data-espacado]) .abertura h1 { white-space: nowrap; }
   }
   @media (max-width: 34.99875em) and (max-height: 41.25em) { .abertura__quadro { --ret: min(108cqi, 62svh); } }
+  /* o percurso ocupa quatro linhas no celular: o retrato e os vãos cedem o que falta para os botões ficarem na primeira tela */
+  @media (max-width: 34.99875em) and (min-height: 41.26em) and (max-height: 46em) { .abertura__quadro { --ret: max(78cqi, min(112cqi, 55svh - 3.4rem)); } }
+  @media (max-width: 34.99875em) and (max-height: 36em) { .abertura__quadro { --ret: min(90cqi, 56svh); } }
+  @media (max-width: 34.99875em) and (max-height: 36em), (max-width: 34.99875em) and (min-height: 41.26em) and (max-height: 46em) {
+    .campos { margin-top: 0.9rem; }
+    .abertura__frase, .abertura .acoes { margin-top: 0.75rem; }
+  }
   @media (min-width: 80em) and (min-height: 31.25em) {
     .abertura__linha { grid-template-columns: minmax(0, 1fr) auto; gap: 0; }
     .abertura__linha .acoes { flex-wrap: nowrap; align-items: end; padding: 0.95rem 0 0 1.5rem; border-left: 1px solid var(--border); }
@@ -235,6 +242,7 @@
   .marca:first-child { grid-column: 1 / -1; }
   .marca--acesa dd { margin: 0 0 0.14em; font-size: clamp(4.25rem, 2.2rem + 5vw, 8rem); }
   .job + .job .marcas { margin: 1rem 0 0; }
+  @media (max-width: 26.25em) { .job:first-child .marca dd small { display: block; margin: 0 0 0.45em; line-height: 1; } } /* "mais de 10 mil" não cabe em meia coluna */
   .job + .job .marca dd { font-size: clamp(2.5rem, 1.9rem + 1.4vw, 3.25rem); }
   .marca--acesa dd span { display: inline-block; padding: 0.1em 0.07em 0.08em 0.05em; border-radius: var(--raio); background: var(--luz); color: var(--tinta); }
 
@@ -273,11 +281,11 @@
   @media (hover: hover) { .convite button:hover svg { translate: 0 3px; } }
   .convite__ajuda { max-width: 34rem; margin-top: 0.65rem; font-size: var(--t-apoio); line-height: 1.4; color: var(--text-muted); }
   /* quem aperta Enter cai na primeira cena, com o cabeçalho por cima do espaço vazio dela */
-  .cena--epi { scroll-margin-top: calc(-1 * var(--header-h) - 1.25rem); }
-  @media (min-width: 50em) and (max-width: 63.99875em) and (min-height: 31.25em) { .cena--epi { scroll-margin-top: -1.25rem; } }
+  .cena--curriculo { scroll-margin-top: calc(-1 * var(--header-h) - 1.25rem); }
+  @media (min-width: 50em) and (max-width: 63.99875em) and (min-height: 31.25em) { .cena--curriculo { scroll-margin-top: -1.25rem; } }
   .cena h3:focus { outline: 0; box-shadow: none; } /* recebe o foco só para ser lido, depois do Enter no campo */
 
-  .cena { --anda: 1; --bate: 1; --trava: 1; --fecha: 1; }
+  .cena { --bate: 1; --trava: 1; --lidas: 4; }
   .cena__quadro { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem var(--vao); padding: clamp(2.5rem, 9vw, 5rem) var(--gutter); overflow: clip; container-type: inline-size; }
   .cena__texto, .cena__mais { position: relative; z-index: 3; display: grid; gap: 1.1rem; align-content: start; justify-items: start; }
   .cena h3 { font-size: var(--t-cena); line-height: 1; letter-spacing: -0.025em; word-spacing: 0.06em; }
@@ -285,12 +293,6 @@
   .cena__tema { display: block; margin-bottom: 0.7rem; font-size: var(--t-corpo); font-weight: 600; line-height: 1.3; letter-spacing: 0; word-spacing: 0; color: var(--text); }
   /* uma frase por linha: a quebra nunca junta o fim de uma com o começo da outra */
   .frase { display: block; text-wrap: balance; }
-  .frase--sim { display: none; }
-  .cena--denuncia:has([value="sim"]:checked) :is(.frase:not(.frase--sim), .frase--nao) { display: none; }
-  .cena--denuncia:has([value="sim"]:checked) .frase--sim { display: block; }
-  /* com "Sim" sai uma frase; a altura fica, para nada andar embaixo do dedo */
-  .cena--denuncia .cena__texto p { min-height: 2lh; }
-  @media (max-width: 23em) { .cena--denuncia .cena__texto p { min-height: 3lh; } }
   :is(.cena__texto, .cena__mais) p { max-width: 34rem; }
   /* a primeira frase é para qualquer pessoa; esta, depois da simulação, para quem programa */
   .cena__mais .cena__tecnica { font-size: 1.0625rem; line-height: 1.5; color: var(--text-muted); }
@@ -299,13 +301,88 @@
   @media (pointer: coarse) { .cena__mais .link { padding-block: 0.25rem; } }
   @media (pointer: coarse) and (max-width: 63.99875em) { .cena__mais .link { padding-block: 0.55rem; } }
   .cena__nota { z-index: 3; max-width: 34rem; text-wrap: pretty; }
-  .cena .tarja[data-parada] { position: absolute; }
+
+  /* ---------- currículo ----------
+     A luz lê a folha linha por linha (--lidas, de 0 a 4) e cada campo se preenche. A quarta é a ordem
+     escondida: só aparece quando a luz passa, e troca o valor da experiência. */
+  .leitura, .leitura__folha, .leitura__campos { display: grid; }
+  .leitura { gap: 1.1rem; }
+  .leitura__folha { justify-items: start; align-content: start; gap: 0.8rem; padding: 1.25rem 1.25rem 1.5rem; border-radius: var(--raio); background: #f8fafc; color: var(--tinta); }
+  .leitura__nome { width: 60%; height: 1.75rem; border-radius: var(--raio); background: #0b0b0c; }
+  :is(.leitura__folha p, .leitura__campo) { --i: 0; --lida: clamp(0, var(--lidas) - var(--i), 1); }
+  :is(.leitura__folha p, .leitura__campo):nth-of-type(2) { --i: 1; }
+  :is(.leitura__folha p, .leitura__campo):nth-of-type(3) { --i: 2; }
+  .leitura__folha .leitura__ordem { --i: 3; margin-top: 0.5rem; font-size: 1.75rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
+  .leitura__folha p { font-size: 1.25rem; font-weight: 500; font-stretch: 100%; line-height: 1.3; }
+  .leitura__folha p:not(.leitura__ordem) { background: linear-gradient(90deg, transparent, var(--luz) 35%, var(--luz) 65%, transparent) calc(var(--lida) * 300% - 100%) 0 / 50% 100% no-repeat; transition: background-position 0.5s var(--viaja); }
+  .leitura__folha mark { background: linear-gradient(var(--luz), var(--luz)) 0 0 / calc(var(--lida) * 100%) 100% no-repeat; color: inherit; transition: background-size 0.8s var(--viaja); }
+  .leitura__campos { gap: 0.5rem; }
+  .leitura__quem { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 2.75rem; }
+  .leitura__quem .tarja { min-width: 0; height: 100%; max-width: 13rem; font-size: 1.25rem; }
+  .leitura__pergunta { display: grid; font-size: 1.25rem; font-weight: 600; font-stretch: 100%; line-height: 1.2; }
+  .leitura__campo { display: flex; align-items: center; justify-content: space-between; gap: 0.2rem 1rem; min-height: 2.75rem; padding: 0.35rem 0.9rem; border: 1px solid var(--field); border-radius: var(--raio); background: linear-gradient(var(--luz), var(--luz)) 0 0 / 0 100% no-repeat; line-height: 1.2; transition: background-size 0.24s var(--entra), color 0.12s, border-color 0.24s; }
+  .leitura__campo:active { background-size: 100% 100%; border-color: var(--luz); color: var(--tinta); }
+  @media (hover: hover) { .leitura__campo:hover { background-size: 100% 100%; border-color: var(--luz); color: var(--tinta); } }
+  .leitura__campo small { color: var(--text-muted); }
+  .leitura__campo:active small { color: inherit; }
+  @media (hover: hover) { .leitura__campo:hover small { color: inherit; } }
+  .leitura__campo b { display: grid; justify-items: end; font-size: 1.125rem; font-weight: 600; font-stretch: 100%; clip-path: inset(0 calc((1 - var(--lida)) * 100%) 0 0); transition: clip-path 0.4s 0.2s var(--entra); }
+  /* no mesmo lugar, o valor lido e o que a ordem pôs; a pergunta e a resposta. Só um dos dois aparece */
+  :is(.leitura__campo b, .leitura__pergunta) span { grid-area: 1 / 1; }
+  .leitura__campo span:first-child, .leitura__pergunta span + span { visibility: hidden; }
+  /* o que muda com a leitura e com a pessoa; no papel, a cena completa */
+  @media screen {
+    [data-passo="0"] { --lidas: 0; }
+    [data-passo="1"] { --lidas: 1; }
+    [data-passo="2"] { --lidas: 2; }
+    [data-passo="3"] { --lidas: 3; }
+    /* a letra da ordem é tinta que a luz descobre, linha por linha */
+    .leitura__folha mark span { color: transparent; background: linear-gradient(var(--tinta), var(--tinta)) 0 0 / calc(var(--lida) * 100%) 100% no-repeat; -webkit-background-clip: text; background-clip: text; transition: background-size 0.8s var(--viaja); }
+    .cena--curriculo[data-passo="4"] .leitura__campo span + span { animation: escreve 0.4s 0.5s var(--entra) backwards; }
+    .cena--curriculo:is([data-passo="0"], [data-passo="1"], [data-passo="2"], [data-passo="3"], [data-gravado]) .leitura__campo span { visibility: hidden; }
+    .cena--curriculo:is([data-passo="0"], [data-passo="1"], [data-passo="2"], [data-passo="3"], [data-gravado]) .leitura__campo span:first-child { visibility: visible; }
+    /* durante a leitura não há o que conferir; depois de gravado, também não */
+    .cena--curriculo:not([data-passo="4"]) .leitura__pergunta { visibility: hidden; }
+    .cena--curriculo:is(:not([data-passo="4"]), [data-gravado]) .leitura__campo { border-color: transparent; pointer-events: none; }
+    /* o campo tocado mostra de que linha veio */
+    [data-olha="0"] .leitura__folha p:nth-of-type(1), [data-olha="1"] .leitura__folha p:nth-of-type(2), [data-olha="2"] .leitura__folha p:nth-of-type(3) { background: linear-gradient(var(--luz), var(--luz)) 0 0 / 100% 100% no-repeat; animation: marca 0.3s var(--entra); }
+    /* corrigido: a ordem vira tarja fechada */
+    [data-gravado] .leitura__folha mark { background: linear-gradient(#0b0b0c, #0b0b0c) 0 0 / 100% 100% no-repeat, linear-gradient(var(--luz), var(--luz)) 0 0 / 100% 100% no-repeat; animation: cobre 0.6s var(--viaja); }
+    [data-gravado] .leitura__campo span:first-child { animation: escreve 0.4s var(--entra); }
+    [data-gravado] .leitura__pergunta span { visibility: hidden; }
+    [data-gravado] .leitura__pergunta span + span { visibility: visible; animation: escreve 0.4s 0.3s var(--entra) backwards; }
+  }
+
+  /* ---------- modelo de documento ----------
+     Papel de borda a borda, com o que se escreveu e, embaixo, no que deu. Com script, uma linha por vez:
+     a que a rolagem ou a pessoa escolheu (data-passo). */
+  .modelo { margin-inline: calc(-1 * var(--gutter)); padding: 1.1rem var(--gutter) 1.5rem; background: #fff; color: var(--tinta); }
+  .modelo__opcoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.4rem; margin-bottom: 1.25rem; }
+  .modelo__opcoes p { flex: 1 0 100%; font-size: var(--t-apoio); line-height: 1.3; color: #55555b; }
+  .modelo__opcoes label { position: relative; }
+  .modelo__opcoes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .modelo__opcoes span { display: grid; align-items: center; min-height: 2.75rem; padding-inline: 0.8rem; border: 1px solid #8a8a90; border-radius: var(--raio); font-weight: 600; line-height: 1.2; }
+  .modelo__opcoes :checked + span { border-color: var(--tinta); background: var(--tinta); color: #f5f5f3; }
+  .modelo__opcoes :focus-visible + span { outline: 3px solid var(--tinta); outline-offset: 3px; }
+  @media (hover: hover) { .modelo__opcoes input:not(:checked):hover + span { border-color: var(--tinta); background: #ebebe9; } }
+  .modelo dl { display: grid; gap: 1.5rem; }
+  .modelo code { padding: 0; background: none; font-size: clamp(1rem, 2.4vw, 1.5rem); line-height: 1.4; white-space: normal; overflow-wrap: anywhere; }
+  .modelo dl > :last-child code { text-decoration: line-through; text-decoration-thickness: 0.06em; text-decoration-color: rgb(11 11 12 / 0.5); } /* mais claro que a letra: ele passa em cima do hífen */
+  .modelo dd { margin-top: 0.6rem; font-size: clamp(2.75rem, 14.5vw, 5.5rem); font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
+  .modelo .tarja { width: fit-content; max-width: 100%; height: 1.5em; letter-spacing: 0; }
+  @media screen {
+    .cena--modelo[data-passo] dl > * { grid-area: 1 / 1; visibility: hidden; }
+    :is([data-passo="0"] dl > :nth-child(1), [data-passo="1"] dl > :nth-child(2), [data-passo="2"] dl > :nth-child(3)) { visibility: visible; }
+    .cena--modelo[data-passo] code { background: linear-gradient(90deg, transparent, var(--luz) 35%, var(--luz) 65%, transparent) 200% 0 / 50% 100% no-repeat; }
+    :is([data-passo="0"] dl > :nth-child(1), [data-passo="1"] dl > :nth-child(2), [data-passo="2"] dl > :nth-child(3)) code { animation: passa 0.5s var(--viaja); }
+    :is([data-passo="0"] dl > :nth-child(1), [data-passo="1"] dl > :nth-child(2), [data-passo="2"] dl > :nth-child(3)) dd { animation: escreve 0.45s 0.3s var(--entra) backwards; }
+  }
 
   /* ---------- EPI ---------- */
   /* quem chegou fica dentro do cartão do item; a trava segura a outra pessoa */
-  .corrida { position: relative; isolation: isolate; display: grid; max-width: 34rem; }
-  .corrida__raia { position: relative; }
-  .corrida__raia:first-child { grid-area: 1 / 1; z-index: 1; align-self: end; height: 9.7rem; }
+  .corrida { position: relative; isolation: isolate; display: grid; max-width: 34rem; overflow-anchor: none; } /* a tarja troca de lugar, e a página não vai atrás dela */
+  .corrida__raia { position: relative; z-index: 1; }
+  .corrida__raia:first-child { grid-area: 1 / 1; align-self: end; height: 9.7rem; }
   .corrida__raia--outra { grid-area: 2 / 1; height: 5rem; }
   .corrida__raia--outra::after { content: ""; position: absolute; inset: 0.6rem 0 auto; height: 6px; border-radius: 3px; background: var(--text); }
   .corrida .tarja { position: absolute; height: 2.9rem; max-width: 9.5rem; padding-inline: 0.35em; font-size: 1.25rem; }
@@ -317,23 +394,14 @@
   .corrida__nome small { display: block; margin-bottom: 0.15rem; font-weight: 400; letter-spacing: 0; color: #55555b; }
   .corrida .camisa { width: 8.5rem; }
   .corrida__conta { grid-column: 1 / -1; display: flex; align-items: end; justify-content: space-between; gap: 1rem; font-size: 1.25rem; font-weight: 600; line-height: 1; }
-  .corrida__saldo { font-size: 12rem; font-weight: 500; line-height: 0.74; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .corrida__saldo { font-size: min(12rem, 47vw); font-weight: 500; line-height: 0.74; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
   .corrida__saldo b:first-child { display: none; }
-
-  /* ---------- férias: as etapas estão em simulacoes.css ---------- */
-  .cena .etapas .tarja { position: static; padding-inline: 0.45em; }
-  /* a queda é o clímax da cena: o estado do ERP é a maior palavra dela */
-  @media (max-width: 63.99875em), (max-aspect-ratio: 1999/3000) {
-    .cena .etapas li:last-child { grid-template-columns: 1fr auto; padding-block: 1.25rem; }
-    .cena .etapas li:nth-child(3) { grid-template-rows: minmax(2.75rem, auto) auto; } /* a linha não encolhe quando o nome sai dela */
-    .cena .etapas .etapas__estado { margin-top: 0.3rem; font-size: clamp(2.1rem, 10.5vw, 4.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
-    .cena .etapas li:last-child .btn { align-self: end; margin-top: 0.4rem; }
-  }
-
-  /* ---------- denúncia: a pergunta está em simulacoes.css; aqui, papel de borda a borda e a maior tarja do site ---------- */
-  .cena .identidade .identidade__nome { position: relative; inset: auto; }
+  .corrida__botao { justify-self: start; }
 
   @media (min-width: 43.75em) and ((max-width: 63.99875em) or (max-aspect-ratio: 1999/3000)) {
+    /* a folha e a ficha lado a lado: a luz passa de uma para a outra */
+    .leitura { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    .leitura__campos { align-content: space-between; }
     /* o cartão ocupa a linha toda, com a camisa entre o nome do item e o saldo */
     .corrida { max-width: none; }
     .corrida__item { position: relative; grid-template-rows: auto 1fr; min-height: 21rem; }
@@ -344,7 +412,7 @@
   /* no celular a nota fica junto da simulação, e as duas, separadas dos textos */
   @media screen and (max-width: 43.74875em) {
     .cena__quadro { row-gap: 1.1rem; }
-    .cena__quadro > :is(.corrida, .etapas, .identidade, .cena__mais) { margin-top: 0.65rem; }
+    .cena__quadro > :is(.leitura, .modelo, .corrida, .cena__mais) { margin-top: 0.65rem; }
   }
 
   /* ------------------------------------------ cenas no computador ---
@@ -364,112 +432,92 @@
     .cena__mais { margin-top: 1.1rem; }
     .cena__nota { grid-column: corpo; position: absolute; left: 0; bottom: 1.6rem; }
 
-    /* o cartão do item ocupa a direita inteira; as duas raias correm até ele */
-    .cena--epi .cena__quadro { --raia: clamp(4.5rem, 13svh, 9rem); --cartao: 38cqi; align-content: start; padding-top: calc(var(--header-h) + clamp(1.5rem, 7svh, 5rem)); }
-    .cena--epi :is(.cena__texto, .cena__mais) { grid-column: corpo-start / span 7; }
-    .corrida { position: absolute; inset: auto 0 5rem; max-width: none; grid-template-rows: repeat(2, var(--raia)); }
+    /* o papel da cena, a folha do currículo ou o cartão do item, ocupa a direita inteira */
+    :is(.cena--curriculo, .cena--epi) .cena__quadro { --cartao: 38cqi; align-content: start; padding-top: calc(var(--header-h) + clamp(1.5rem, 7svh, 5rem)); }
+    :is(.cena--curriculo, .cena--epi) :is(.cena__texto, .cena__mais) { grid-column: corpo-start / span 7; }
+
+    .leitura__folha { position: absolute; right: 0; bottom: 0; grid-template-rows: repeat(4, auto) 1fr; gap: clamp(0.7rem, 2.6svh, 1.75rem); width: var(--cartao); height: calc(100svh - var(--header-h)); max-height: calc(62rem - var(--header-h)); padding: clamp(1.25rem, 4.5svh, 2.5rem) 1.75rem 1.75rem; border-radius: var(--raio) 0 0 0; }
+    .leitura__nome { height: clamp(1.75rem, 4.5svh, 2.75rem); }
+    .leitura__folha p { font-size: min(clamp(1.5rem, 4.4svh, 2.75rem), 3cqi); line-height: 1.15; }
+    /* a ordem no pé da folha, com um vazio antes: é nele que ninguém olharia */
+    .leitura__folha .leitura__ordem { align-self: end; margin: 0; font-size: min(6.4svh, 3.5cqi, 4rem); line-height: 1.22; letter-spacing: -0.02em; }
+    .leitura__campos { position: absolute; left: var(--margem); bottom: 4rem; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(0.5rem, 1.4svh, 0.9rem) 0.6rem; width: calc(100cqi - var(--cartao) - var(--margem) - 2rem); }
+    .leitura__pergunta { grid-area: 1 / 1 / auto / span 3; align-self: center; font-size: min(clamp(1.25rem, 3svh, 1.625rem), 1.95cqi); }
+    .leitura__quem { grid-area: 1 / 4 / auto / -1; justify-content: end; height: clamp(2.4rem, 6svh, 3.5rem); white-space: nowrap; }
+    .leitura__quem .tarja { max-width: 16cqi; font-size: min(clamp(1.25rem, 3svh, 1.75rem), 2.1cqi); }
+    .leitura__campo { grid-column: span 2; display: grid; align-content: center; justify-items: start; min-height: clamp(3.1rem, 9svh, 5.5rem); padding: 0.3rem 0.8rem; }
+    .leitura__campo b { justify-items: start; font-size: min(clamp(1.125rem, 2.9svh, 1.75rem), 1.75cqi); }
+
+    /* a faixa de papel no alto; embaixo, o título à esquerda e o resto à direita, com o pé na mesma linha */
+    .cena--modelo .cena__quadro { --vao: 1rem; align-content: start; grid-template-rows: auto 1fr auto; padding: var(--header-h) 0 clamp(3.75rem, 8.4svh, 4.75rem); }
+    .cena--modelo .cena__texto { display: contents; }
+    .cena--modelo h3 { grid-area: 2 / corpo-start / 4 / span 7; align-self: end; }
+    .cena--modelo .cena__texto p { grid-area: 2 / 9 / auto / corpo-end; align-self: end; }
+    .cena--modelo .cena__mais { grid-area: 3 / 9 / auto / corpo-end; }
+    .modelo { --tarja: clamp(4rem, min(48svh - 11.5rem, 15cqi), 17rem); grid-area: 1 / tela; margin: 0 0 clamp(1rem, 4svh, 3rem); padding: clamp(0.8rem, 3svh, 2rem) var(--margem) clamp(1rem, 4svh, 2.75rem); }
+    .modelo__opcoes { gap: 0.5rem; margin-bottom: clamp(0.6rem, 3svh, 2rem); }
+    .modelo__opcoes p { flex: none; margin-right: 0.75rem; font-size: var(--t-corpo); }
+    .modelo code { font-size: clamp(1.125rem, min(2.2cqi, 3.6svh), 2rem); }
+    /* a letra acompanha a tarja, que fica com o que sobra da altura */
+    .modelo dd { display: grid; align-items: center; height: var(--tarja); margin-top: clamp(0.4rem, 1.6svh, 1rem); font-size: calc(var(--tarja) * 0.67); white-space: nowrap; }
+    .modelo .tarja { height: 100%; }
+
+    /* as duas raias correm até o cartão do item */
+    .cena--epi .cena__quadro { --raia: clamp(4.5rem, 13svh, 9rem); --pe: 5rem; }
+    .corrida { position: absolute; inset: auto 0 var(--pe); max-width: none; grid-template-rows: repeat(2, var(--raia)); }
     .corrida :is(.corrida__raia, .corrida__raia--outra) { z-index: auto; height: auto; align-self: stretch; border-block: 1px solid var(--border); }
     .corrida .corrida__raia--outra { border-top: 0; }
     .corrida .tarja { z-index: 2; height: 56%; width: max-content; max-width: 17cqi; font-size: min(clamp(1.3rem, 3.4svh, 2.1rem), 2.1cqi); }
     .corrida .tarja.tarja { top: 50%; bottom: auto; translate: 0 -50%; }
-    .corrida__item { --numero: min(3.3 * var(--raia), 24cqi); position: absolute; grid-area: auto; inset: auto 0 -5rem auto; width: var(--cartao); height: calc(100svh - var(--header-h)); max-height: calc(62rem - var(--header-h)); z-index: 0; padding: 0; border-radius: var(--raio) 0 0 0; }
+    .corrida__item { --numero: min(3.3 * var(--raia), 24cqi); position: absolute; grid-area: auto; inset: auto 0 calc(-1 * var(--pe)) auto; width: var(--cartao); height: calc(100svh - var(--header-h)); max-height: calc(62rem - var(--header-h)); z-index: 0; padding: 0; border-radius: var(--raio) 0 0 0; }
     .corrida__nome { position: absolute; left: 1.75rem; top: 1.5rem; font-size: clamp(1.5rem, 3.4svh, 2rem); }
-    .corrida .camisa { position: absolute; left: 50%; bottom: calc(5rem + var(--numero) * 0.71 + 1.75rem); width: auto; height: calc(100% - 5rem - var(--numero) * 0.71 - 9.25rem); translate: -50% 0; } /* acima do algarismo, que passa das duas raias */
+    .corrida .camisa { position: absolute; left: 50%; bottom: calc(var(--pe) + var(--numero) * 0.71 + 1.75rem); width: auto; height: calc(100% - var(--pe) - var(--numero) * 0.71 - 9.25rem); translate: -50% 0; } /* acima do algarismo, que passa das duas raias */
     .camisa__cheia { transition: clip-path 0.36s var(--viaja); }
-    .corrida__conta { position: absolute; inset: auto 2.5rem 5rem 1.75rem; height: calc(2 * var(--raia)); font-size: clamp(1.5rem, 3.4svh, 2rem); }
+    .corrida__conta { position: absolute; inset: auto 2.5rem var(--pe) 1.75rem; height: calc(2 * var(--raia)); font-size: clamp(1.5rem, 3.4svh, 2rem); }
     .corrida__saldo { font-size: var(--numero); }
     .corrida .corrida__chegada { left: calc(100cqi - var(--cartao) + 1.75rem); }
     .corrida__raia--outra .tarja { left: auto; right: calc(var(--cartao) + 1.6rem); }
     .corrida__raia--outra::after { inset: 0 calc(var(--cartao) + 0.5rem) 0 auto; width: 6px; height: auto; }
-
-    /* a faixa das etapas ocupa até 47% da altura e cede quando falta espaço */
-    .cena--ferias .cena__quadro { --faixa: 47svh; --dobra: calc(50cqi + 1.75rem - var(--margem)); align-content: stretch; grid-template-rows: auto auto minmax(auto, 1fr) auto minmax(min-content, var(--faixa)); padding: calc(var(--header-h) + clamp(1rem, 14svh - 4.5rem, 5rem)) 0 0; }
-    /* a frase e o link à esquerda, a explicação técnica sobre a terceira etapa */
-    .cena--ferias :is(.cena__texto, .cena__mais) { display: contents; }
-    .cena--ferias :is(h3, .cena__texto p, .cena__mais p) { z-index: 3; place-self: start; }
-    .cena--ferias h3 { grid-area: 1 / corpo; }
-    .cena--ferias .cena__texto p { grid-area: 2 / corpo; width: calc(var(--dobra) - 2.5rem); margin-top: 1.1rem; }
-    .cena--ferias .cena__mais p { grid-area: 3 / corpo; margin-top: 1.1rem; }
-    .cena--ferias .cena__mais .cena__tecnica { grid-area: 2 / corpo / span 2; width: calc(25cqi - 4.25rem); margin-left: var(--dobra); }
-    .cena--ferias .cena__nota { grid-row: 4; position: static; align-self: end; padding-block: 1rem 0.9rem; }
-    .etapas { grid-column: tela; grid-row: 5; margin: 0; grid-template-columns: repeat(4, 1fr); }
-    .etapas li { grid-template: auto auto 1fr auto / minmax(0, 1fr); row-gap: clamp(0.5rem, 2.1svh, 1.4rem); align-items: start; padding: clamp(0.9rem, 2.5svh, 1.4rem) 1.5rem; }
-    .etapas li + li { border: 0; border-left: 4px solid var(--bg); }
-    .etapas li:first-child { padding-left: var(--margem); }
-    .etapas__nome { font-size: clamp(1.75rem, min(2.6cqi, 4.9svh), 2.5rem); line-height: 1.2; }
-    /* embaixo de cada coluna, quem faz o quê; a frase acende quando o nome chega */
-    .etapas__frase { grid-area: 3 / 1; align-self: end; margin: 0; font-size: clamp(1.0625rem, min(1.4cqi, 2.6svh), 1.375rem); line-height: 1.3; color: var(--tinta); text-wrap: balance; }
-    .cena .etapas .tarja { grid-row: 2; height: clamp(3rem, 10svh - 1.25rem, 4.5rem); font-size: clamp(1.25rem, 3svh, 1.75rem); }
-    .cena .etapas li .btn { grid-area: 4 / 1; justify-self: start; margin: 0; }
-    /* o ERP é uma torre até o alto, ao lado do título: quando ele cai, ela apaga */
-    .cena .etapas li:last-child::before { content: ""; position: absolute; z-index: -1; background: #ffffff; }
-    .cena .etapas li:last-child::before, .cena .etapas li:last-child::after { inset: auto 0 0; height: calc(var(--alto) - var(--header-h)); }
-    /* a queda tem o tamanho da torre: uma palavra por linha */
-    .cena .etapas .etapas__estado { position: absolute; left: 1.5rem; top: calc(100% - var(--alto) + var(--header-h) + clamp(1.75rem, 6svh, 4.5rem)); width: min-content; font-size: min(9cqi, 14.5svh); font-weight: 600; line-height: 0.88; letter-spacing: -0.045em; }
-
-    .cena--denuncia .cena__quadro { --vao: 1rem; grid-template-rows: auto 1fr auto; padding: var(--header-h) 0 clamp(3.75rem, 8.4svh, 4.75rem); }
-    /* a tarja fica com o que sobra da altura, e a letra dela acompanha */
-    .identidade { --l: clamp(500px, 84svh, 760px); --alto: clamp(0.25rem, 3svh, 2rem); --tarja: clamp(4rem, min(36svh - 6.75rem, 57.6svh - 18.5rem), 15rem); --recuo: calc(var(--margem) - var(--l) * 0.039); grid-area: 1 / tela; margin: 0 0 clamp(1rem, 4svh, 3.5rem); padding: var(--alto) 0 clamp(1rem, 4svh, 2.75rem); }
-    .identidade img { width: var(--l); }
-    .identidade::before { top: calc(var(--alto) + var(--l) * 0.1803); }
-    .identidade__opcoes { padding-left: var(--margem); }
-    .cena .identidade .identidade__nome { height: var(--tarja); margin-inline: var(--margem); font-size: calc(var(--tarja) * 0.67); }
-    /* o título à esquerda e o resto à direita, com o pé na mesma linha */
-    .cena--denuncia .cena__texto { display: contents; }
-    .cena--denuncia h3 { grid-area: 2 / corpo-start / 4 / span 7; align-self: end; }
-    .cena--denuncia .cena__texto p { grid-area: 2 / 10 / auto / corpo-end; align-self: end; }
-    .cena--denuncia .cena__mais { grid-area: 3 / 10 / auto / corpo-end; }
-  }
-  /* tablet deitado: texto em metade da largura, para sobrar altura para a nota */
-  @media screen and (min-width: 64em) and (max-width: 74.9375em) and (min-aspect-ratio: 2/3) {
-    .cena--denuncia h3 { grid-column: corpo-start / span 6; }
-    .cena--denuncia :is(.cena__texto p, .cena__mais) { grid-column: 8 / corpo-end; }
+    /* no pé, a nota à esquerda e o botão junto da trava */
+    .cena--epi .cena__nota { bottom: 0; display: grid; align-content: center; height: var(--pe); max-width: calc(100cqi - var(--cartao) - var(--margem) - 12.5rem); line-height: 1.3; }
+    .corrida__botao { position: absolute; z-index: 3; right: calc(var(--cartao) + 1.6rem); bottom: calc((var(--pe) - 2.5rem) / 2); }
   }
   @media screen and (min-width: 64em) and (max-height: 50em) {
     .cena { --t-cena: 3.5rem; }
     .cena__texto, .cena__mais { gap: 0.8rem; }
     .cena__mais { margin-top: 0.8rem; }
-    .cena--ferias .cena__nota { padding-block: 0.6rem; }
-    .cena--ferias :is(.cena__texto p, .cena__tecnica.cena__tecnica) { margin-top: 0.8rem; }
   }
   /* janela muito baixa, tablet deitado e monitor largo com janela baixa: sem altura para o tema, ele fica só para o leitor de tela */
   @media screen and (min-width: 64em) and (max-height: 37.6em), screen and (min-width: 64em) and (max-width: 69em) and (max-height: 52em), screen and (min-width: 110em) and (max-height: 47.5em) {
     .cena__tema { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   }
-  /* notebook de 768 px com a barra do navegador: sobram uns 640 */
-  @media screen and (min-width: 64em) and (max-height: 43.75em) {
+  /* tablet deitado: um corpo em que cada frase do título cabe em uma linha, e o saldo não encosta na tarja de quem levou */
+  @media screen and (min-width: 64em) and (max-width: 69em) and (max-height: 52em) {
+    :is(.cena--curriculo, .cena--epi) h3 { font-size: 3rem; }
+    .corrida__item { --numero: min(3.3 * var(--raia), 22cqi); }
+  }
+  /* notebook de 768 px com a barra do navegador: sobram uns 640. No monitor largo o rem é maior, e falta altura antes */
+  @media screen and (min-width: 64em) and (max-height: 43.75em), screen and (min-width: 110em) and (max-height: 47.5em) {
     .cena__quadro { padding-bottom: 2.75rem; }
     .cena__nota { bottom: 0.8rem; }
-    .corrida { bottom: 3.4rem; }
-    .corrida__item { --numero: min(2.7 * var(--raia), 24cqi); bottom: -3.4rem; }
-    .corrida__conta { bottom: 3.4rem; }
-    .corrida .camisa { bottom: calc(3.4rem + 2 * var(--raia) + 0.5rem); height: calc(100% - 3.4rem - 2 * var(--raia) - 6.5rem); }
-    .cena--epi h3 { font-size: 7.4svh; }
-    .cena--denuncia .cena__quadro { padding-bottom: 3.6rem; }
-    .identidade { --tarja: clamp(4rem, 57.6svh - 17.5rem, 9rem); margin-bottom: 0.75rem; padding-bottom: 1rem; }
-    .cena--ferias .cena__quadro { --faixa: 38svh; padding-top: calc(var(--header-h) + 1rem); }
-    .cena .etapas .etapas__estado { top: calc(100% - var(--alto) + var(--header-h) + 1rem); }
-    .etapas__frase { font-size: 1rem; }
-    .etapas li:last-child .etapas__frase { display: none; }
-  }
-
-  /* notebook com menos de 600 px de altura, em que as cenas também ficam presas: a nota longe da frase */
-  @media screen and (min-width: 75em) and (max-width: 96em) and (min-height: 34em) and (max-height: 37.49875em) {
-    .cena--denuncia .cena__quadro { padding-bottom: 4.2rem; }
-    .identidade { --tarja: clamp(3.4rem, 57.6svh - 17.5rem, 9rem); }
+    :is(.cena--curriculo, .cena--epi) h3 { font-size: min(7.4svh, 3rem); }
+    .leitura__campos { bottom: 2.6rem; }
+    .cena--modelo .cena__quadro { padding-bottom: 3.2rem; }
+    .cena--modelo h3 { font-size: 8svh; }
+    .cena--epi .cena__quadro { --raia: clamp(3.6rem, 21svh - 3.6rem, 13svh); --pe: 3.4rem; }
+    .corrida__item { --numero: min(2.7 * var(--raia), 24cqi); }
+    .corrida .camisa { bottom: calc(var(--pe) + 2 * var(--raia) + 0.5rem); height: calc(100% - var(--pe) - 2 * var(--raia) - 6.5rem); }
   }
 
   /* -------------------------------- percurso ligado à rolagem ---
      Só com espaço, JavaScript e movimento. O quadro fica parado enquanto a cena
-     passa; ficha.js move a tarja entre as paradas e as variáveis de cada cena.
+     passa; ficha.js move a tarja entre as paradas e troca o passo ou as variáveis de cada cena.
      A segunda condição é a dos notebooks: em 1366 × 768, ou Full HD com a escala em 150%, sobram
      de 545 a 600 px de altura. Mais estreitas ou mais largas que isso, as cenas não cabem ali. */
   @media screen and (min-width: 64em) and (min-height: 37.5em) and (min-aspect-ratio: 2/3) and (prefers-reduced-motion: no-preference), screen and (min-width: 75em) and (max-width: 96em) and (min-height: 34em) and (min-aspect-ratio: 2/3) and (prefers-reduced-motion: no-preference) {
-    .js:not([data-espacado]) .cena { height: 170vh; }
-    .js:not([data-espacado]) .cena--denuncia { height: 150vh; }
+    .js:not([data-espacado]) .cena { height: 180vh; }
+    .js:not([data-espacado]) .cena--epi { height: 170vh; }
     .js:not([data-espacado]) .cena__quadro { --alto: 100vh; position: sticky; top: 0; height: 100vh; min-height: 0; }
-    /* quem chega pelo endereço para com a cena pronta, antes de ela começar a sair */
-    .js:not([data-espacado]) #efetivacao { scroll-margin-top: 50vh; }
 
     .js:not([data-espacado]) .corrida .corrida__largada { display: grid; left: var(--margem); }
     .js:not([data-espacado]) .corrida .corrida__raia--outra .tarja { right: auto; left: calc(var(--margem) + var(--bate) * (100cqi - var(--cartao) - 1.6rem - var(--margem))); translate: calc(var(--bate) * -100%) -50%; }
@@ -477,61 +525,68 @@
     .js:not([data-espacado]) .cena--epi:not([data-passou]) .corrida__saldo b { display: none; }
     .js:not([data-espacado]) .cena--epi:not([data-passou]) .corrida__saldo b:first-child { display: inline; }
     .js:not([data-espacado]) .cena--epi:not([data-passou]) .camisa__cheia { clip-path: inset(-2px); }
-
-    .js:not([data-espacado]) .etapas li:nth-child(-n+2) .tarja { display: grid; }
-    .js:not([data-espacado]) .cena--ferias:not([data-passou]) .etapas[data-erp="fora"] li:last-child { color: var(--tinta); }
-    .js:not([data-espacado]) .cena--ferias:not([data-passou]) .etapas[data-erp="fora"] li:last-child::after { transform: scaleY(0); }
-    .js:not([data-espacado]) .etapas li:nth-child(2) { --chega: 0.52; }
-    .js:not([data-espacado]) .etapas li:nth-child(3) { --chega: 0.95; }
-    .js:not([data-espacado]) .etapas li:is(:nth-child(2), :nth-child(3)) .etapas__frase { opacity: calc(0.6 + 0.4 * clamp(0, (var(--anda) - var(--chega)) * 20, 1)); }
-    .js:not([data-espacado]) .cena--ferias:not([data-passou]) .etapas li:last-child .etapas__frase { opacity: 0.6; } /* 5 para 1: quem para antes da vez dela também lê */
-    .js:not([data-espacado]) .cena--ferias:not([data-passou]) .etapas__estado span:first-child { visibility: visible; }
-    .js:not([data-espacado]) .cena--ferias:not([data-passou]) .etapas__estado span + span { visibility: hidden; }
-    .js:not([data-espacado]) .cena--ferias:not([data-passou]) .etapas .btn { opacity: 0; pointer-events: none; }
-    .js:not([data-espacado]) .cena--ferias[data-passou] .etapas .btn { animation: acende 0.15s 0.25s backwards; } /* depois do corte */
+    .js:not([data-espacado]) .cena--epi:not([data-passou]) .corrida__botao { opacity: 0; pointer-events: none; }
+    .js:not([data-espacado]) .cena--epi[data-passou] .corrida__botao { animation: acende 0.15s 0.4s backwards; } /* depois de a camisa sair */
 
     /* só aparece a tarja da parada atual; no caminho, quem aparece é a viajante */
-    .js:not([data-espacado]) [data-parada]:not([data-parada="0"], [data-aqui], .cena--epi[data-passou] .corrida__chegada, [data-escolhida] *) { visibility: hidden; } /* o nome fica com a camisa que levou e na denúncia respondida */
-    .js:not([data-espacado]) .cena .etapas li:last-child .tarja[data-saiu] { visibility: hidden; animation-delay: -1s; } /* a que viaja sai do lugar final dela, e não do meio da entrada */
+    .js:not([data-espacado]) [data-parada]:not([data-parada="0"], [data-aqui], .cena--epi[data-passou] .corrida__chegada) { visibility: hidden; } /* o nome fica com a camisa que levou */
   }
 
   /* texto espaçado pela pessoa (WCAG 1.4.12): ficha.js solta as cenas, e aqui nada fica por cima do texto */
   [data-espacado] .cena .cena__nota { position: static; margin-top: 1.5rem; }
-  [data-espacado] .cena--ferias h3 { grid-column: corpo-start / span 9; }
-  [data-espacado] .cena .etapas .etapas__estado { font-size: min(6cqi, 9svh); }
+  @media screen and (min-width: 64em) and (min-aspect-ratio: 2/3) {
+    [data-espacado] .cena--curriculo .cena__quadro { padding-bottom: 19rem; }
+    [data-espacado] .cena--epi .cena__quadro { padding-bottom: calc(2 * var(--raia) + var(--pe) + 1.5rem); }
+  }
 
   @keyframes escreve { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-  /* sem espaço para a viagem, o ERP também cai: no tempo, quando a nota embaixo dele chega à tela */
+  /* sem espaço para a viagem, a disputa corre no tempo, quando a nota embaixo dela chega à tela: presa à
+     rolagem, o saldo ia de 1 a 0 em um palmo de tela, antes de ser visto */
   @media screen and ((max-width: 63.99875em) or (max-height: 37.49875em)) and ((max-width: 74.99875em) or (min-width: 96.00125em) or (max-height: 33.99875em)) and (prefers-reduced-motion: no-preference), screen and (max-aspect-ratio: 1999/3000) and (prefers-reduced-motion: no-preference) {
-    .js .etapas:has(+ [data-coberto]) li:last-child { color: var(--tinta); }
-    .js .etapas:has(+ [data-coberto]) li:last-child::after { transform: scaleY(0); }
-    .js .etapas:has(+ [data-coberto]) .etapas__estado span:first-child { visibility: visible; }
-    .js .etapas:has(+ [data-coberto]) .etapas__estado span + span { visibility: hidden; }
-    .js .etapas:has(+ [data-coberto]) .btn { opacity: 0; pointer-events: none; }
-    .js .etapas:has(+ .cena__nota:not([data-coberto])) .btn { animation: acende 0.15s 0.25s backwards; } /* depois do corte */
-    /* a disputa também: presa à rolagem, o saldo ia de 1 a 0 em um palmo de tela, antes de ser visto */
     .js .corrida__chegada { animation: escreve 0.4s 0.25s var(--entra) both; }
     .js .corrida__saldo { display: grid; justify-items: end; }
     .js .corrida__saldo b { display: block; grid-area: 1 / 1; animation: acende 0.01s 0.7s both; }
     .js .corrida__saldo b:first-child { animation-name: apaga; }
     .js .corrida__item .camisa__cheia { animation: esvazia 0.45s 0.6s var(--viaja) both; }
     .js .corrida__raia--outra .tarja { animation: barrada 0.6s 0.9s var(--entra) both; }
-    .js .corrida:has(+ [data-coberto]) :is(.tarja, b, .camisa__cheia) { animation-play-state: paused; }
+    .js .corrida:has(~ [data-coberto]) :is(.tarja, b, .camisa__cheia) { animation-play-state: paused; }
   }
 
-  /* sem espaço para a viagem (celular e tablet), cada tarja se escreve ao entrar na tela */
+  /* sem espaço para a viagem (celular e tablet), a tarja se escreve ao entrar na tela */
   @supports (animation-timeline: view()) {
     @media screen and ((max-width: 63.99875em) or (max-height: 37.49875em)) and ((max-width: 74.99875em) or (min-width: 96.00125em) or (max-height: 33.99875em)) and (prefers-reduced-motion: no-preference), screen and (max-aspect-ratio: 1999/3000) and (prefers-reduced-motion: no-preference) {
-      .js .cena .tarja[data-parada]:not(:where(.corrida__chegada, .identidade__nome)) { animation: escreve linear both; animation-timeline: view(); animation-range: cover 18% cover 42%; }
-      .js .identidade:not([data-escolhida]) .identidade__nome::after { animation: fecha linear both; animation-timeline: --identidade; animation-range: cover 46% cover 62%; }
-      .js .identidade { view-timeline: --identidade; }
+      .js .leitura__quem .tarja { animation: escreve linear both; animation-timeline: view(); animation-range: cover 18% cover 42%; }
     }
   }
   @keyframes barrada { from { translate: -130% 0; } }
   @keyframes apaga { to { opacity: 0; } }
   @keyframes acende { from { opacity: 0; } }
   @keyframes esvazia { from { clip-path: inset(-2px); } }
-  @keyframes fecha { from { clip-path: inset(-1px 100% -1px 0); } }
+  @keyframes passa { from { background-position: -100% 0; } }
+  @keyframes marca { from { background-size: 0 100%; } }
+  @keyframes cobre { from { background-size: 0 100%, 100% 100%; } }
+
+  /* disputar de novo (data-levou): a unidade volta e as duas correm outra vez, no tempo. Quem leva corre em
+     cima e entra no cartão; quem perde, embaixo, para na trava. --parte é a largada, vista do lugar final */
+  .cena--epi[data-levou] .corrida .tarja { --parte: -130% 0; }
+  .cena--epi[data-levou="outra"] .corrida .corrida__chegada { translate: 0 11.8rem; --parte: -130% 11.8rem; }
+  .cena--epi[data-levou="outra"] .corrida .corrida__raia--outra .tarja { translate: 0 -11.8rem; --parte: -130% -11.8rem; }
+  @media screen and (min-width: 64em) and (min-aspect-ratio: 2/3) {
+    .cena--epi[data-levou] .corrida .corrida__raia .tarja { --y: -50%; right: auto; left: calc(100cqi - var(--cartao) + 1.75rem); translate: 0 var(--y); --parte: calc(var(--margem) - 100cqi + var(--cartao) - 1.75rem) var(--y); }
+    .cena--epi[data-levou="voce"] .corrida .corrida__raia--outra .tarja, .cena--epi[data-levou="outra"] .corrida .corrida__raia .corrida__chegada { left: calc(100cqi - var(--cartao) - 1.6rem); translate: -100% var(--y); --parte: calc(var(--margem) - 100cqi + var(--cartao) + 1.6rem) var(--y); }
+    .cena--epi[data-levou="outra"] .corrida .corrida__raia .corrida__chegada { --y: calc(var(--raia) - 50%); }
+    .cena--epi[data-levou="outra"] .corrida .corrida__raia--outra .tarja { --y: calc(-50% - var(--raia)); }
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .cena--epi[data-levou] .corrida :is(.corrida__chegada, .corrida__raia--outra .tarja) { animation: larga 0.8s var(--viaja) backwards; }
+    .cena--epi[data-levou] .corrida__saldo { display: grid; justify-items: end; }
+    .cena--epi[data-levou] .corrida__saldo b { display: block; grid-area: 1 / 1; animation: acende 0.01s 0.75s both; }
+    .cena--epi[data-levou] .corrida__saldo b:first-child { animation-name: apaga; }
+    .cena--epi[data-levou] .corrida__item .camisa__cheia { animation: esvazia 0.4s 0.7s var(--viaja) both; }
+    .cena--epi[data-levou] .cena__nota { animation: acende 0.01s 1.1s both; } /* quem levou só se lê no fim */
+    .cena--epi[data-levou=""] :is(.corrida *, .cena__nota) { animation: none !important; } /* o intervalo em que tudo volta ao começo */
+  }
+  @keyframes larga { from { translate: var(--parte); } }
 
   /* depois do Enter a tarja sai do campo; onde as cenas não são presas ela não viaja, e cada tela escreve a sua */
   [data-parada="0"][data-saiu] { opacity: 0; pointer-events: none; } /* o campo ainda recebe o foco */
@@ -548,6 +603,7 @@
   .virada__noite { display: none; }
   .virada__dia { position: relative; display: grid; background: var(--luz); color: var(--tinta); }
   .virada__dia h2 { max-width: 5.6em; padding: 2.25rem var(--gutter) 1rem; font-size: min(16cqi, 5.5rem); line-height: 0.94; letter-spacing: -0.03em; }
+  .virada__dia ::selection { background: rgb(11 11 12 / 0.2); } /* a cor comum é a deste fundo: não aparecia, e cobria o pé das letras */
   .virada img { max-width: none; }
   .virada__dia img { order: 1; width: 118cqi; margin-left: -20cqi; }
   @media (max-width: 56.24875em) and (max-height: 31.24875em) {
@@ -710,6 +766,7 @@
     .contatos li a:first-of-type { padding-block: 0.3rem; }
   }
   @media (max-width: 22em) { .marca--acesa dd { font-size: 19vw; } }
+  @media (max-width: 18em) { .sobre h2 { font-size: min(var(--t-cena), 13vw); } } /* "desenvolvedor" é uma palavra só */
   @media (max-width: 18em) { :is(.registro, .marcas) { grid-template-columns: minmax(0, 1fr); } } /* e aqui nem assim caberiam duas */
 }
 
@@ -736,7 +793,10 @@
 @media (forced-colors: active) {
   .parede { display: none; } /* a sombra que a separa do texto também some */
   .convite__campo { border: 2px solid; }
-  .aceso { forced-color-adjust: none; }
+  .aceso, .leitura__nome, .modelo__opcoes :checked + span { forced-color-adjust: none; }
+  .leitura__nome { background: CanvasText; }
+  .modelo__opcoes :checked + span { border-color: Highlight; background: Highlight; color: HighlightText; }
+  .leitura__folha :is(p, mark, mark span), .modelo code { background: none; color: CanvasText; }
   .corrida__saldo { forced-color-adjust: none; color: CanvasText; } /* sem o fundo que o navegador põe atrás do texto: ele cobria a camisa */
 }
 
@@ -749,16 +809,18 @@
   .abertura { margin-top: 0; }
   .abertura .abertura__pe { min-height: 0; padding-top: 0; }
   .abertura .abertura__linha .abertura__frase { position: static; }
-  .aceso { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .aceso, .leitura__nome { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .retrato, .camisa__cheia { display: none; } /* a camisa já saiu: só o contorno */
   .virada, .marcas, .marca, .job__cargo { break-inside: avoid; }
-  /* uma cena por folha, com a legenda dela; as etapas em blocos, porque na grade a virada da folha cortava uma frase */
-  .cena, .contato, .etapas li, .job + .job, .competencias li, .pilha__areas > div { break-inside: avoid; }
+  /* uma cena por folha, com a legenda dela */
+  .cena, .contato, .job + .job, .competencias li, .pilha__areas > div { break-inside: avoid; }
   .experiencia, .percurso { break-before: page; }
   .cena__quadro { padding-block: 2.5rem 1rem; }
   /* o título das simulações e a primeira delas, na mesma folha; as competências em duas colunas */
   .percurso__topo { padding-top: 0; gap: 1rem; }
   .percurso__topo h2 { font-size: 3rem; }
+  .modelo dl { gap: 1rem; }
+  .modelo dd { font-size: 4rem; }
   .corrida .corrida__item { min-height: 15rem; }
   .corrida .camisa { top: 1.75rem; height: 11.5rem; }
   .corrida .corrida__saldo { font-size: 11rem; }
@@ -766,7 +828,6 @@
   .competencias li { align-content: start; }
   .competencias li p { font-size: 1rem; }
   .job { padding-block: 1rem 1.25rem; } /* o emprego atual cabe inteiro embaixo do título */
-  .etapas, .etapas li { display: block; }
   /* título e retrato na mesma folha */
   .virada .virada__dia img { width: 70cqi; margin-left: 0; }
 }

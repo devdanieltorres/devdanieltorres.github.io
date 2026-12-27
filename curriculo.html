@@ -148,16 +148,15 @@
 
             <section aria-labelledby="cv-perfil">
                 <h2 id="cv-perfil">Perfil</h2>
-                <p>Desenvolvedor full-stack, na área de tecnologia desde 2021. Desenvolvo software do banco de dados à interface, com PHP, JavaScript e <span class="inteiro">SQL Server</span>, e cuido do que acontece quando algo falha.</p>
-                <p>Principal desenvolvedor de um SaaS <span class="inteiro">multi-tenant</span> em produção, do levantamento de requisitos à publicação, com foco em back-end: integrações por SOAP e APIs REST, regras de negócio em SQL, segurança de aplicação e modernização, com Docker e CI/CD no Azure DevOps.</p>
-                <p>Como desenvolvedor, trabalhei com gestão de pessoas e tecnologia pública. Antes, com suporte em automação comercial e produção de equipamentos médicos.</p>
+                <p>Desenvolvedor de software <span class="inteiro">full stack</span>, com mais de 3&nbsp;anos de experiência em um SaaS <span class="inteiro">multi-tenant</span> usado por mais de 100&nbsp;empresas, do qual sou o principal desenvolvedor. Antes, 1&nbsp;ano e 6&nbsp;meses de estágio em desenvolvimento na Dataprev.</p>
+                <p>Trabalho do levantamento de requisitos à publicação, com foco em back-end: PHP, <span class="inteiro">SQL Server</span>, integrações por SOAP e APIs REST, segurança de aplicação, Docker e CI/CD no Azure DevOps. Também desenvolvo as telas, em JavaScript.</p>
             </section>
             </div>
 
             <section aria-labelledby="cv-competencias">
                 <h2 id="cv-competencias">Competências</h2>
                 <dl class="cv-pares">
-                    <div><dt>Back-end</dt><dd>PHP (na HCM Soluções e na Dataprev), CodeIgniter, MVC, APIs REST, SOAP, OpenAPI, webhooks, arquitetura SaaS multi-tenant</dd></div>
+                    <div><dt>Back-end</dt><dd>PHP 8, CodeIgniter, MVC, arquitetura em camadas (Service e Repository), APIs REST, SOAP, OpenAPI, webhooks, filas e processamento assíncrono, SaaS multi-tenant</dd></div>
                     <div><dt>Banco de dados</dt><dd>SQL Server, T-SQL, stored procedures, modelagem de dados, MySQL</dd></div>
                     <div><dt>Front-end</dt><dd>JavaScript, jQuery, HTML, CSS, Bootstrap, PWA, Chart.js, Google Charts, DataTables</dd></div>
                     <div><dt>Integrações e IA</dt><dd>ERP Senior, WhatsApp Business API, Google Gemini, Power BI</dd></div>
@@ -173,32 +172,31 @@
                     <div class="cv-item__topo"><h3>Desenvolvedor full-stack</h3><p class="cv-item__data">nov 2023 – atual</p></div>
                     <p class="cv-item__empresa">HCM Soluções em Tecnologia e Inovação</p>
                     <ul class="cv-lista" role="list">
-                        <li><strong>Principal desenvolvedor e mantenedor</strong> de um SaaS multi-tenant de gestão de pessoas, com um banco de dados por cliente e regras próprias por empresa e filial.</li>
-                        <li><strong>Levantamento de requisitos</strong> direto com as áreas de negócio, para traduzir as regras em software.</li>
-                        <li><strong>Motor de documentos</strong> com parser próprio, blocos condicionais, emissão em lote e assinatura eletrônica. Módulo concluído e em uso, com <strong>608 casos de teste automatizado</strong>.</li>
-                        <li><strong>Integração SOAP com o ERP Senior</strong>, de leitura e escrita, com limite de tempo, circuit breaker e conferência do que chegou quando uma gravação falha no meio.</li>
-                        <li><strong>API REST e IA</strong>: API autenticada em <span class="inteiro">OpenAPI 3.1</span>, com idempotência e ETag, e leitura de currículos com Google Gemini, em que nada é gravado sem a confirmação de uma pessoa. A operação atendida recebe <strong>mais de 200 candidaturas por dia</strong>.</li>
-                        <li><strong>Reforço de segurança</strong> em pontos centrais: MFA, reCAPTCHA, limite de tentativas de login, CSRF, CSP e conferência de uploads. Também permissões por perfil e auditoria.</li>
-                        <li><strong>Migração do PHP 5.6 para o 8.5</strong> por etapas, sem interromper a operação dos clientes, com ambiente em Docker, CI/CD com Azure Pipelines e portal instalável (PWA) com notificações push.</li>
+                        <li><strong>Principal desenvolvedor</strong>, em uma equipe de 5&nbsp;pessoas, de um SaaS multi-tenant de gestão de pessoas com <strong>mais de 100&nbsp;empresas atendidas</strong> e <strong>mais de 30&nbsp;mil usuários ativos</strong>. Cada cliente tem o próprio banco de dados, com regras por empresa e filial.</li>
+                        <li><strong>Levanto requisitos</strong> direto com as áreas de negócio e traduzo as regras em software.</li>
+                        <li><strong>Projetei e desenvolvi o motor de documentos</strong>: o RH escreve o contrato com variáveis e condições, emite para até 500&nbsp;pessoas de uma vez e recebe assinado. São <strong>mais de 10&nbsp;mil documentos emitidos</strong> e 608&nbsp;casos de teste automatizado.</li>
+                        <li><strong>Construí a integração com o ERP Senior</strong> (SOAP, leitura e escrita), com limite de tempo e circuit breaker. Se uma gravação falha no meio, o sistema confere o que chegou.</li>
+                        <li><strong>Desenvolvi a API REST do recrutamento</strong> (<span class="inteiro">OpenAPI 3.1</span>, autenticação, idempotência e ETag) e a <strong>leitura de currículos com Google Gemini</strong>, em que nada é gravado sem a confirmação de uma pessoa. Contexto: a operação atendida recebe mais de 200&nbsp;candidaturas por dia.</li>
+                        <li><strong>Conduzi o reforço de segurança</strong>: MFA, reCAPTCHA, limite de tentativas de login, CSRF, CSP, conferência de uploads, permissões por perfil e auditoria. Nenhuma das centenas de telas precisou ser reescrita.</li>
+                        <li><strong>Conduzi a migração do PHP 5.6 para o 8.5</strong>, concluída em todos os clientes sem parar a operação, com Docker, CI/CD com Azure Pipelines e portal instalável (PWA) com notificações push.</li>
                         <li><strong>Outras integrações</strong>: WhatsApp, Power BI e envio de <span class="inteiro">e-mails</span> por Resend/SMTP.</li>
-                        <li><strong>Domínio</strong>: recrutamento, admissão, férias, folha e holerite, ponto, atestados, EPI, PLR, desligamento, <span class="inteiro">NR-01</span>, treinamento (LMS) e canal de denúncias.</li>
                     </ul>
                 </div>
                 <div class="cv-item">
                     <div class="cv-item__topo"><h3>Desenvolvedor de software (estágio)</h3><p class="cv-item__data">dez 2021 – mai 2023</p></div>
                     <p class="cv-item__empresa">Dataprev – Empresa de Tecnologia e Informações da Previdência</p>
                     <ul class="cv-lista" role="list">
-                        <li>Automação de processos internos com Python, Selenium e Pandas, <strong>com redução de até 40% no tempo de execução</strong>.</li>
-                        <li>Novas funcionalidades em sistemas internos, com foco em usabilidade e eficiência dos processos.</li>
-                        <li>Desenvolvimento e manutenção de aplicações web e sistemas legados com PHP, JavaScript, HTML e CSS, em equipe com metodologias ágeis.</li>
+                        <li>Automatizei processos internos com Python, Selenium e Pandas, <strong>com redução de até 40% no tempo de execução</strong>.</li>
+                        <li>Desenvolvi novas funcionalidades em sistemas internos, com foco em usabilidade.</li>
+                        <li>Desenvolvi e mantive aplicações web e sistemas legados em PHP, JavaScript, HTML e CSS, em equipe com metodologias ágeis.</li>
                     </ul>
                 </div>
                 <div class="cv-item">
                     <div class="cv-item__topo"><h3>Suporte técnico (estágio)</h3><p class="cv-item__data">jan 2021 – nov 2021</p></div>
                     <p class="cv-item__empresa">SAT – Sistemas de Automação Comercial</p>
                     <ul class="cv-lista" role="list">
-                        <li>Resolução de <strong>95% dos chamados técnicos em até 24 horas</strong>.</li>
-                        <li>Diagnóstico de incidentes com SQL e ServiceNow, instalação e configuração de software e treinamento de usuários.</li>
+                        <li>Resolvi <strong>95% dos chamados técnicos em até 24 horas</strong>.</li>
+                        <li>Diagnostiquei incidentes com SQL e ServiceNow, instalei e configurei software e treinei usuários.</li>
                     </ul>
                 </div>
                 <div class="cv-item">
@@ -220,12 +218,9 @@
             <section aria-labelledby="cv-projetos">
                 <h2 id="cv-projetos">Projetos em destaque</h2>
                 <dl class="cv-pares">
-                    <div><dt><a href="https://devdanieltorres.github.io/integracao-erp.html">Integração com ERP Senior</a></dt><dd>Se o ERP cai, o portal não trava junto: limite de tempo, circuit breaker, cache e conferência após falha. Leitura e escrita por SOAP, com aprovação em vários níveis.</dd></div>
                     <div><dt><a href="https://devdanieltorres.github.io/estoque-epi.html">Estoque e EPI</a></dt><dd>Duas retiradas ao mesmo tempo e uma unidade: só uma leva. Saldo por livro-razão, travas no SQL Server, retirada assinada e API interna de 58 operações.</dd></div>
-                    <div><dt><a href="https://devdanieltorres.github.io/modelos-documentos.html">Modelos de documentos</a></dt><dd>Quem entende do contrato edita o modelo, sem depender da TI. PHP em camadas, parser próprio que não executa código, emissão para até 500 pessoas e PDF com <span class="inteiro">SHA-256</span> conferido a cada download.</dd></div>
-                    <div><dt><a href="https://devdanieltorres.github.io/recrutamento-selecao.html">Recrutamento e seleção</a></dt><dd>Candidaturas de vários canais em um processo só. A IA lê o currículo em fila assíncrona, e uma pessoa confere antes de gravar.</dd></div>
                     <div><dt><a href="https://devdanieltorres.github.io/canal-denuncias.html">Canal de denúncias</a></dt><dd>Acompanhamento por protocolo e senha, sem criar conta. Auditoria sem IP e imagens sem metadados.</dd></div>
-                    <div><dt>Todos os cases</dt><dd>27 projetos documentados em <a href="https://devdanieltorres.github.io/projects.html">devdanieltorres.github.io/projects.html</a></dd></div>
+                    <div><dt>Todos os cases</dt><dd>27 cases documentados em <a href="https://devdanieltorres.github.io/projects.html">devdanieltorres.github.io/projects.html</a></dd></div>
                 </dl>
             </section>
 
@@ -234,14 +229,13 @@
                 <dl class="cv-pares">
                     <div><dt class="cv-item__data">fev 2019 – jun 2023</dt><dd><strong>Sistemas de Informação</strong> (bacharelado concluído), Grupo Projeção</dd></div>
                     <div><dt class="cv-item__data">dez 2017</dt><dd><strong>Design gráfico</strong> (280 horas), Escola SAGA</dd></div>
-                    <div><dt>Idiomas</dt><dd>Português nativo, inglês intermediário</dd></div>
+                    <div><dt>Idiomas</dt><dd>Português nativo, inglês básico</dd></div>
                 </dl>
             </section>
         </article>
         <!-- cv:fim -->
 
-        <section class="cta cta--folha" aria-labelledby="conversa">
-            <h2 id="conversa"><span>Caiu a ficha? Vamos conversar.</span></h2>
+        <section class="cta cta--folha" aria-label="Contato">
             <p class="acoes">
                 <a class="btn btn--primary btn--lg" href="https://wa.me/5561991848154" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
                 <a class="btn btn--lg" href="mailto:danieltorres2706@hotmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Enviar e-mail</a>

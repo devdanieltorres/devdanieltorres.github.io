@@ -4,7 +4,7 @@ O que foi feito em cada fase do [roadmap](EVOLUCAO.md), como foi conferido e o q
 
 > Esta pasta é pública. Não registre aqui dado pessoal, dado de cliente nem detalhe de captura com problema de privacidade. Dúvidas sobre fatos profissionais vão direto ao autor.
 
-## Situação em 26/12/2026
+## Situação em 27/12/2026
 
 | Fase | Situação |
 |---|---|
@@ -16,6 +16,8 @@ O que foi feito em cada fase do [roadmap](EVOLUCAO.md), como foi conferido e o q
 | 6. Revisão independente | concluída |
 | 7. Conteúdo do LinkedIn e projetos novos | concluída |
 | 8. Visual novo, "Ficha" | concluída |
+| 9. A home apresenta o autor | concluída |
+| 10. Três simulações novas na home | concluída |
 | Publicação | na `main` em 22/12/2026, com as fases 1 a 7; em 25/12/2026, com a fase 8; em 26/12/2026, com as correções finais |
 
 ### Antes e depois
@@ -106,6 +108,21 @@ Os quatro testes novos foram rodados também contra uma cópia com os defeitos a
 - **Medida:** em 1440 × 900, o Sobre foi de 10,8 telas para 1 tela do topo, e as simulações começam depois da quinta.
 - **Entrou na verificação:** "RH" recusado no título, nas descrições, na abertura e nos títulos da home; a primeira tela com nome, função, frase e botões em 15 tamanhos de janela; a ordem das seções.
 - **Arquivos:** `index.html`, `curriculo.html`, `projects.html`, os 28 cases (frase final), `partials/header.html`, `home.css`, `ficha.js`, `scripts/`, `testes/`, `assets/docs/`, `assets/img/og/`.
+
+## Fase 10: três simulações novas na home (27/12/2026)
+
+- **Feito:** a pedido do autor, "Três problemas que resolvi" passou a mostrar Recrutamento e seleção, Modelos de documentos e Estoque e EPI, cada um com um gesto próprio: conferir o que a IA leu em um currículo, escolher o que escrever em um modelo e disputar de novo a última unidade. A integração com o ERP e o canal de denúncias saíram da home e continuam com a simulação no próprio case. O porquê está em [ARQUITETURA.md](ARQUITETURA.md), em "As cenas da home".
+- **Mantido:** visual, URLs e fatos. Os textos novos só usam o que os cases já afirmam.
+- **Entrou na verificação:** os controles das três cenas no computador e no celular, com ponteiro, toque e teclado; a distância entre textos e controles em 20 tamanhos de janela; a volta ao começo; o tablet girado no meio de uma simulação. Saíram os testes do ERP e da denúncia na home; os dos cases ficaram.
+- **Corrigido no caminho:** textos que encostavam nas raias do estoque em janelas baixas, e o nome comprido que encostava no saldo em 320 e em 1024 px de largura. Os dois defeitos já estavam no ar.
+- **Arquivos:** `index.html`, `integracao-erp.html`, `canal-denuncias.html`, `home.css`, `simulacoes.css`, `ficha.js`, `testes/`, documentação.
+
+## Fase 11: tempo, escala e papel (27/12/2026)
+
+- **Feito:** a pedido do autor, com textos escritos por ele: a abertura, o Sobre e a Trajetória dizem tempo de casa, tamanho do sistema e da equipe; o currículo diz o que ele fez em cada item; a lista tem dois grupos, "Em destaque" e "Outros módulos", em nova ordem; o "Meu papel" de 16 cases ficou específico; Resultados que afirmavam melhoria sem medida passaram a descrever o que mudou. Saíram da home a competência Automação, a linha Setores e as contagens da stack.
+- **Endereço:** `psicosocial.html` virou `psicossocial.html`; o antigo redireciona.
+- **Fatos confirmados pelo autor em 27/12/2026:** equipe de 5 pessoas com ele, mais de 100 empresas, mais de 30 mil usuários ativos e mais de 10 mil documentos emitidos só pelo motor.
+- **Entrou na verificação:** os dois grupos da lista, o redirecionamento e os links da stack sem número.
 
 ## Pendências
 

@@ -1,9 +1,10 @@
 /* Toda página, nos dois temas: acessibilidade, console, rede e largura. */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 
-const paginas = readdirSync('.').filter((f) => f.endsWith('.html'));
+// o endereço antigo só leva ao novo, que já está na lista
+const paginas = readdirSync('.').filter((f) => f.endsWith('.html') && !readFileSync(f, 'utf8').includes('http-equiv="refresh"'));
 const REGRAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 for (const pag of paginas) {

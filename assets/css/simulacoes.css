@@ -1,10 +1,11 @@
 /* =============================================================================
-   Simulações com o nome do visitante: a tarja acesa, as etapas do pedido no ERP, a
-   pergunta do canal de denúncias, a disputa pela última unidade do estoque, a assinatura e o
-   caminho do modelo ao documento.
+   O que é comum às simulações com o nome do visitante (a tarja acesa e a camisa) e as que só
+   existem nos cases: as etapas do pedido no ERP, a pergunta do canal de denúncias, a disputa pela
+   última unidade, a assinatura e o caminho do modelo ao documento.
    Carregado na home e em seis cases: integracao-erp.html, canal-denuncias.html,
-   estoque-epi.html e cadastro-assinatura.html, que repetem uma cena, modelos-documentos.html e
-   recrutamento-selecao.html, que recebe o nome na capa. Quem mexe é ficha.js.
+   estoque-epi.html, cadastro-assinatura.html, modelos-documentos.html e
+   recrutamento-selecao.html, que recebe o nome na capa. As três cenas da home estão em home.css.
+   Quem mexe é ficha.js.
    Sem JavaScript, cada simulação aparece no estado final.
    ========================================================================== */
 
@@ -43,7 +44,7 @@
   }
 
   /* ---------- etapas do pedido ----------
-     data-erp: fora (o pedido espera em Efetivação), no-ar, falhou (só no case), gravado */
+     data-erp: fora (o pedido espera em Efetivação), no-ar, falhou, gravado */
   .etapas { display: grid; margin-inline: calc(-1 * var(--gutter)); }
   .etapas li { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 5.5rem; padding: 0.9rem var(--gutter); background: #ffffff; color: var(--tinta); }
   .etapas li + li { border-top: 3px solid var(--bg); }
@@ -55,7 +56,7 @@
   .etapas__estado span + span { color: var(--text); mix-blend-mode: lighten; } /* clara, e não acesa: a luz é a do pedido */
   .etapas:not([data-erp="fora"]) .etapas__estado span + span, .etapas[data-erp="fora"] .etapas__estado span:first-child { visibility: hidden; }
   .etapas .tarja { height: 2.75rem; font-size: 1.125rem; }
-  .etapas li:nth-child(-n+2) .tarja, .etapas li:last-child .tarja { display: none; }
+  .etapas li:last-child .tarja { display: none; }
   /* o ERP cai como a energia: um corte preto, de cima para baixo, sem meio-tom */
   .etapas li:last-child { isolation: isolate; transition: color 0s 0.12s; }
   .etapas li:last-child::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #121214; transform: scaleY(0); transform-origin: 0 0; transition: transform 0.35s var(--viaja); }
@@ -66,13 +67,11 @@
   .etapas[data-erp="falhou"] li:last-child .tarja { background-size: 0 100%; }
   .etapas[data-erp="falhou"] li:last-child .tarja b { visibility: hidden; }
   .etapas[data-erp="gravado"] li:nth-child(3) .tarja { display: none; }
-  .etapas__frase { grid-column: 1 / -1; margin-top: 0.5rem; font-size: var(--t-apoio); line-height: 1.4; color: #55555b; }
-  .etapas[data-erp="fora"] li:last-child .etapas__frase { color: inherit; }
   .etapas .btn { justify-self: end; }
   .etapas:is([data-erp="falhou"], [data-erp="gravado"]) .btn { grid-column: 1 / -1; margin-top: 0.75rem; }
   @keyframes chega { from { translate: -60% 0; opacity: 0.4; } }
   /* o que aconteceu com o pedido é a conclusão da simulação, e não uma nota de rodapé */
-  .etapas:is([data-erp="falhou"], [data-erp="gravado"]) + *, .cena .etapas[data-erp="no-ar"] + * { font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); line-height: 1.2; color: var(--text); }
+  .etapas:is([data-erp="falhou"], [data-erp="gravado"]) + * { font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); line-height: 1.2; color: var(--text); }
 
   /* sem peso, para a cor do botão aceso (main.css) valer sobre esta */
   :where(.etapas[data-erp="fora"], .simulacao__pe, .assinar) :is(.btn, .assinar__campo) { color: var(--text); }
@@ -106,8 +105,7 @@
   .identidade label { display: flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding-right: 0.9rem; cursor: pointer; }
   .identidade input { width: 1.25rem; height: 1.25rem; accent-color: #0b63e5; }
   .identidade .identidade__nome { position: relative; height: 6.5rem; margin-inline: var(--gutter); font-size: 3rem; }
-  .identidade__nome::after { content: ""; position: absolute; inset: 0; background: var(--tinta); clip-path: inset(-1px calc((1 - var(--fecha)) * (100% + 1px) - 1px) -1px calc(var(--fecha) * -1px)); } /* 1px além da tarja: senão o amarelo de baixo aparece como um fio na borda */
-  .identidade[data-escolhida] { --fecha: 1; }
+  .identidade__nome::after { content: ""; position: absolute; inset: 0; background: var(--tinta); clip-path: inset(-1px); } /* 1px além da tarja: senão o amarelo de baixo aparece como um fio na borda */
   .identidade:has([value="sim"]:checked) .identidade__nome::after { clip-path: inset(-1px 100% -1px 0); transition: clip-path 0.36s var(--viaja); }
   .identidade:has([value="nao"]:checked) .identidade__nome::after { transition: clip-path 0.36s var(--viaja); }
   .simulacao .identidade { --recuo: calc(1.25rem - 1.7rem); margin: 0; padding-bottom: 1.25rem; border-radius: var(--raio); }
@@ -222,15 +220,13 @@
   }
 }
 
-/* sem o corte preto, a palavra do estado vem na cor do texto */
-@media print, (forced-colors: active) { .etapas .etapas__estado span { color: inherit; mix-blend-mode: normal; } }
 /* no alto contraste do sistema os fundos somem; a tarja é desenho, e fica */
 @media (forced-colors: active) {
+  .etapas .etapas__estado span { color: inherit; mix-blend-mode: normal; } /* sem o corte preto, a palavra do estado vem na cor do texto */
   .tarja, .capa-conta, .assinar__folha, [data-assinatura], .bytes__lista span { forced-color-adjust: none; }
   .camisa { stroke: CanvasText; }
 }
 /* papel não anima nem responde a clique */
 @media print {
-  .simulacao, .etapas .btn, .etapas li:last-child::after { display: none; }
-  .etapas[data-erp="fora"] li:last-child { color: inherit; }
+  .simulacao { display: none; }
 }

@@ -1,6 +1,6 @@
 /* Fotografa páginas para revisão visual, em fatias legíveis.
 
-     node testes/capturas.mjs index.html psicosocial.html
+     node testes/capturas.mjs index.html psicossocial.html
      node testes/capturas.mjs --larguras=390 --temas=light projects.html
      node testes/capturas.mjs --porta=4176 curriculo.html   (para rodar partes ao mesmo tempo)
      node testes/capturas.mjs --movimento=16 index.html     (16 paradas de rolagem, com as animações)

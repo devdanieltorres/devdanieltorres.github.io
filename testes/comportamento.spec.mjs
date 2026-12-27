@@ -48,7 +48,7 @@ test.describe('robustez', () => {
     const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 800 } });
     const page = await ctx.newPage();
     for (const [url, seletor] of [
-      ['/index.html', '[data-theme-toggle], [data-menu-open], [data-copy], [data-convite], [data-erp-botao]'],
+      ['/index.html', '[data-theme-toggle], [data-menu-open], [data-copy], [data-convite], .cena .so-js'],
       ['/projects.html', '.filters, [data-search]'],
       ['/estoque-epi.html', '[data-disputa-botao]'],
       ['/integracao-erp.html', '[data-erp-botao]'],
@@ -335,7 +335,7 @@ test.describe('interações', () => {
   });
 
   test('a ampliação de imagens funciona pelo teclado', async ({ page }) => {
-    await page.goto('/psicosocial.html');
+    await page.goto('/psicossocial.html');
     const telas = page.locator('#telas [data-lightbox]'), caixa = page.locator('.lightbox'), total = await telas.count();
     for (const tela of await telas.all()) await expect(tela).toHaveAccessibleName(/Ampliar/); // o que está escrito nela faz parte do nome
     await telas.first().press('Enter');
@@ -605,7 +605,7 @@ test.describe('interações', () => {
     await expect(contador).toHaveText('3 / 4');
 
     // tela de computador: abre maior que a janela, e o dedo a percorre
-    await page.goto('/psicosocial.html');
+    await page.goto('/psicossocial.html');
     expect(await escala()).toBe(1);
     await abrir(page.locator('#telas [data-lightbox]').first());
     const correu = () => folha.evaluate((f) => f.scrollLeft);
@@ -793,7 +793,7 @@ test.describe('interações', () => {
     for (const chips of await visiveis.locator('.chips').allTextContents()) expect(chips).toBe('Chart.js');
     await achados('');
     expect(await page.locator('.project-card .chips').evaluateAll((l) => l.map((e) => e.innerHTML))).toEqual(original);
-    await expect(tecnologias).toContainText('Google Gemini');
+    await expect(tecnologias).toContainText('NR-06');
 
     // a base da plataforma vale para todos, e o plural acha o mesmo que o singular
     for (const termo of ['php', 'PHP 8', 'codeigniter', 'sql server', 'php 8.5']) expect((await achados(termo)).length, termo).toBe(TOTAL);
@@ -850,7 +850,7 @@ test.describe('interações', () => {
   test('as tecnologias copiadas da página saem separadas por vírgula', async ({ page }) => {
     const copiado = (seletor) => page.locator(seletor).first().evaluate((e) => { const s = getSelection(); s.selectAllChildren(e); return String(s).trim(); });
     await page.goto('/projects.html');
-    expect(await copiado('.chips')).toBe('Google Gemini, API REST');
+    expect(await copiado('.chips')).toBe('SQL Server, NR-06');
     await page.goto('/recrutamento-selecao.html');
     expect(await copiado('.facts .chips')).toBe('PHP 8, CodeIgniter, SQL Server, Google Gemini, WhatsApp, OpenAPI');
   });
@@ -935,8 +935,8 @@ test.describe('interações', () => {
   test('sem filtro, o primeiro projeto abre a lista em destaque; com filtro, ninguém ocupa a linha toda', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/projects.html');
-    const lista = page.locator('[data-projects]'), frase = page.locator('.project-card__frase');
-    const naLinha = () => lista.evaluate((l) => [...l.children].filter((a) => a.offsetWidth === l.clientWidth).length);
+    const lista = page.locator('[data-projects]'), frase = page.locator('.project-card__frase').first();
+    const naLinha = () => lista.evaluate((l) => [...l.querySelectorAll('article')].filter((a) => a.offsetWidth === l.clientWidth).length);
     await expect(frase).toBeVisible();
     expect(await naLinha()).toBe(1);
     // em nenhuma largura a última fileira termina com um buraco
@@ -944,10 +944,45 @@ test.describe('interações', () => {
       await page.setViewportSize({ width, height: 900 });
       expect(await lista.evaluate((l) => Math.abs(l.getBoundingClientRect().right - l.lastElementChild.getBoundingClientRect().right) < 2), `${width} px`).toBe(true);
     }
-    await page.getByRole('button', { name: /^Gestão de pessoas/ }).click(); // a categoria do projeto em destaque
+    await page.getByRole('button', { name: /^Saúde e segurança/ }).click(); // a categoria do primeiro projeto
     await expect(lista).toHaveAttribute('data-filtrada', '');
     await expect(frase).toBeHidden();
     expect(await naLinha()).toBe(0);
+  });
+
+  test('com filtro ou busca, some o subtítulo do grupo que ficou sem cartões, e o do nome procurado vem primeiro', async ({ page }) => {
+    await page.goto('/projects.html');
+    const visiveis = page.locator('.projects-grid > :not([hidden])'), titulos = page.locator('.projects-grid__grupo:visible');
+    const ordem = () => visiveis.evaluateAll((l) => l.map((e) => e.querySelector('h3')?.textContent ?? `# ${e.textContent}`));
+    const inicial = await ordem();
+    expect([inicial[0], inicial[8]]).toEqual(['# Em destaque', '# Outros módulos']);
+    await page.getByRole('button', { name: /^Jornada/ }).click();
+    await expect(titulos).toHaveText(['Outros módulos']);
+    await page.getByRole('button', { name: /^Plataforma/ }).click();
+    await expect(titulos).toHaveText(['Em destaque', 'Outros módulos']);
+    // "ponto" está nas palavras de um projeto em destaque e no nome de um módulo
+    await page.getByRole('searchbox').fill('ponto');
+    expect((await ordem()).slice(0, 2)).toEqual(['# Outros módulos', expect.stringMatching(/^Batidas\sde\sponto$/)]);
+    await page.getByRole('searchbox').fill('nada disso existe');
+    await expect(titulos).toHaveCount(0);
+    await page.getByRole('searchbox').fill('');
+    expect(await ordem()).toEqual(inicial);
+  });
+
+  test('o endereço antigo do Psicossocial leva ao novo', async ({ page }) => {
+    await page.goto('/psicosocial.html');
+    await expect(page).toHaveURL(/\/psicossocial\.html$/);
+    await expect(page.locator('h1')).toHaveText('Psicossocial');
+  });
+
+  test('na denúncia, quem não escreveu o nome ouve "seu nome", e quem escreveu ouve o dele', async ({ page }) => {
+    const legenda = page.locator('legend', { hasText: 'Deseja se identificar?' });
+    await page.goto('/canal-denuncias.html');
+    await expect(page.locator('html')).toHaveAttribute('data-pronto', '');
+    await expect(legenda).toHaveText('Deseja se identificar? Com “Não”, seu nome não entra no relato; com “Sim”, entra.');
+    await page.evaluate(() => sessionStorage.setItem('nome-na-ficha', 'Ana'));
+    await page.reload();
+    await expect(legenda).toHaveText('Deseja se identificar? Com “Não”, o nome Ana não entra no relato; com “Sim”, entra.');
   });
 
   test('com filtro, o nome dos projetos se lê na primeira tela, antes da capa', async ({ page }) => {
@@ -967,7 +1002,7 @@ test.describe('interações', () => {
       await page.setViewportSize({ width, height });
       await page.goto('/projects.html');
       await expect(page.locator('.project-card h3').first(), `${width} × ${height}`).toBeInViewport({ ratio: 1 });
-      const depois = await page.locator('.project-card:nth-child(-n + 5)').evaluateAll((l) => l.filter((c) => c.querySelector('h3').getBoundingClientRect().bottom > c.querySelector('img').getBoundingClientRect().top).length);
+      const depois = await page.locator('.project-card:nth-child(-n + 5 of .project-card)').evaluateAll((l) => l.filter((c) => c.querySelector('h3').getBoundingClientRect().bottom > c.querySelector('img').getBoundingClientRect().top).length);
       expect(depois, `${width} × ${height}`).toBe(0);
     }
   });
@@ -1070,7 +1105,7 @@ test.describe('interações', () => {
     expect(await some('.filter[aria-pressed="false"]')).toBe(true);
     expect(await some('.filter[aria-pressed="true"]')).toBe(false);
     await page.goto('/index.html');
-    for (const alvo of ['.aceso', '.corrida__chegada']) expect(await some(alvo), alvo).toBe(false);
+    for (const alvo of ['.aceso', '.corrida__chegada', '.leitura__nome', '.modelo__opcoes :checked + span']) expect(await some(alvo), alvo).toBe(false);
     await expect(page.locator('.convite__campo')).not.toHaveCSS('border-top-width', '0px'); // sem o amarelo, é a borda que diz que ali se escreve
     await expect(page.locator('.parede')).toBeHidden(); // sem a sombra que a separa, ela passaria por trás do texto
   });
@@ -1146,7 +1181,7 @@ test.describe('interações', () => {
     for (const [width, letra] of [[360, 21], [360, 24], [320, 24]]) {
       const ctx = await browser.newContext({ baseURL, viewport: { width, height: 640 }, isMobile: true, hasTouch: true }), page = await ctx.newPage();
       await (await ctx.newCDPSession(page)).send('Page.setFontSizes', { fontSizes: { standard: letra } });
-      for (const pagina of ['index', 'projects', 'curriculo', '404', 'modelos-documentos', 'psicosocial', 'integracao-erp', 'estoque-epi', 'documentos-assinados']) {
+      for (const pagina of ['index', 'projects', 'curriculo', '404', 'modelos-documentos', 'psicossocial', 'integracao-erp', 'estoque-epi', 'documentos-assinados']) {
         await page.goto(`/${pagina}.html`);
         expect(await page.evaluate(() => document.documentElement.scrollWidth), `${pagina}, ${width} px, letra de ${letra} px`).toBeLessThanOrEqual(width);
       }
@@ -1212,15 +1247,16 @@ test.describe('interações', () => {
     // com um case só, o link vai direto para ele e diz o nome no lugar do número
     const diretos = await page.locator('#stack a.chip:not([href^="projects.html"])').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), a.querySelector('small').textContent.replace(/^em /, '')]));
     expect(diretos.length).toBeGreaterThan(5);
-    const links = await page.locator('#stack a[href^="projects.html"]').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), Number(a.querySelector('small')?.textContent.match(/\d+/)) || a.textContent]));
+    const links = await page.locator('#stack a[href^="projects.html"]').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), a.textContent]));
     expect(links.length).toBeGreaterThan(12);
-    // a base da plataforma não traz número: vale para todos
     await page.goto('/projects.html');
     const cartoes = Object.fromEntries(await page.locator('.project-card h3 a').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), a.textContent])));
     for (const [href, nome] of diretos) expect(cartoes[href], href).toContain(nome);
     const base = (await page.locator('[data-projects]').getAttribute('data-base')).split(', ').map((t) => t.replace(/ \d.*/, '')), total = await page.locator('[data-tec]').count();
-    expect(links.filter(([, n]) => typeof n === 'string').map(([, n]) => n)).toEqual(base);
-    for (const link of links) if (typeof link[1] === 'string') link[1] = total;
+    expect(links.slice(0, base.length).map(([, nome]) => nome)).toEqual(base);
+    // a base da plataforma vale para todos; as outras, para os cards que as citam
+    const tecs = await page.locator('[data-tec]').evaluateAll((l) => l.map((c) => c.dataset.tec.split(', ')));
+    for (const link of links) link[1] = base.includes(link[1]) ? total : tecs.filter((t) => t.includes(link[1])).length;
     expect(links.every(([, n]) => n > 1)).toBe(true);
     // quatro abas dividem a lista: em uma só, o teste chega perto do tempo limite
     await Promise.all(Array.from({ length: 4 }, async () => {

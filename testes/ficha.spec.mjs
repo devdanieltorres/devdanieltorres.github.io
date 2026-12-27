@@ -46,10 +46,10 @@ test.describe('o nome do visitante', () => {
     await page.goto('/index.html');
     const campo = campoDoNome(page);
     const nomes = () => page.locator('[data-nome]').evaluateAll((els) => [...new Set(els.map((e) => e.textContent))].sort());
-    expect(await nomes()).toEqual(['Você']);
+    expect(await nomes()).toEqual(['VOCÊ', 'Você']); // em maiúsculas onde o modelo de documento pede
 
     await campo.fill(`  ${NOME}   Lima `);
-    expect(await nomes()).toEqual(['Zoraide Lima']);
+    expect(await nomes()).toEqual(['ZORAIDE LIMA', 'Zoraide Lima']);
 
     const rastros = await page.evaluate(() => [location.href, document.cookie, JSON.stringify(localStorage), JSON.stringify(history.state), ...[...document.links].map((a) => a.href)].join(' '));
     expect(rastros).not.toMatch(/zoraide/i);
@@ -64,7 +64,7 @@ test.describe('o nome do visitante', () => {
     await outra.close();
 
     await campo.fill('');
-    expect(await nomes()).toEqual(['Você']);
+    expect(await nomes()).toEqual(['VOCÊ', 'Você']);
     expect(await page.evaluate(() => sessionStorage.getItem('nome-na-ficha'))).toBeNull();
     expect(pedidos.join(' ')).not.toMatch(/zoraide/i);
   });
@@ -124,31 +124,31 @@ test.describe('o nome do visitante', () => {
   test('com Enter, a página desce até a primeira simulação, já com o nome, sem recarregar', async ({ page }) => {
     const erros = ouvirErros(page);
     await page.goto('/index.html');
-    const campo = campoDoNome(page), titulo = page.locator('#cena-epi'), raia = page.locator('.corrida__largada');
+    const campo = campoDoNome(page), titulo = page.locator('#cena-curriculo'), quem = page.locator('.leitura__quem .tarja');
     await campo.fill(`${NOME} Lima`);
     await campo.press('Enter');
     await expect(titulo).toBeFocused(); // é o que o leitor de tela diz, e o próximo Tab segue daqui
-    await expect(raia).toHaveCSS('visibility', 'visible'); // a tarja pousou na raia
-    await expect(raia).toHaveText(`${NOME} Lima`);
+    await expect(quem).toHaveCSS('visibility', 'visible'); // a tarja pousou em "Quem confere"
+    await expect(quem).toHaveText(`${NOME} Lima`);
     await expect(titulo).toBeInViewport({ ratio: 1 });
     // o campo viajou com a tarja e volta a existir no lugar dele
     await page.waitForTimeout(400);
     await irPara(page, 'siga', 0);
     await campo.fill('');
-    await expect(raia).toHaveText('Você');
+    await expect(quem).toHaveText('Você');
     await campo.fill(NOME);
     await expect(campo).toHaveValue(NOME);
     expect(new URL(page.url()).search).toBe('');
     expect(erros).toEqual([]); // a política de segurança recusaria o envio do formulário
   });
 
-  test('no computador, o Enter leva a tarja do campo à raia, e só uma aparece de cada vez; no celular, só a página anda', async ({ browser, baseURL }) => {
+  test('no computador, o Enter leva a tarja do campo a "Quem confere", e só uma aparece de cada vez; no celular, só a página anda', async ({ browser, baseURL }) => {
     const mesa = await browser.newContext({ baseURL, viewport: COMPUTADOR }), page = await mesa.newPage();
     for (const nome of ['', `${NOME} Lima`]) {
       await page.goto('/index.html');
       await campoDoNome(page).fill(nome);
       const filme = page.evaluate(() => new Promise((ok) => {
-        const quadros = [], olhar = () => ({ campo: getComputedStyle(document.querySelector('[data-parada="0"]')).opacity, raia: getComputedStyle(document.querySelector('.corrida__largada')).visibility });
+        const quadros = [], olhar = () => ({ campo: getComputedStyle(document.querySelector('[data-parada="0"]')).opacity, quem: getComputedStyle(document.querySelector('.leitura__quem .tarja')).visibility });
         requestAnimationFrame(function olha() {
           if (document.querySelector('.viajante[data-visivel]')) quadros.push(olhar());
           else if (quadros.length) return ok({ quadros, fim: olhar() });
@@ -157,8 +157,8 @@ test.describe('o nome do visitante', () => {
       }));
       await campoDoNome(page).press('Enter');
       const { quadros, fim } = await filme;
-      expect(quadros.filter((q) => q.campo !== '0' || q.raia !== 'hidden'), nome).toEqual([]); // no caminho, o campo e o lugar dela esperam vazios
-      expect(fim, nome).toEqual({ campo: '0', raia: 'visible' });
+      expect(quadros.filter((q) => q.campo !== '0' || q.quem !== 'hidden'), nome).toEqual([]); // no caminho, o campo e o lugar dela esperam vazios
+      expect(fim, nome).toEqual({ campo: '0', quem: 'visible' });
     }
     await mesa.close();
     const bolso = await browser.newContext({ baseURL, viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true }), aba = await bolso.newPage();
@@ -166,7 +166,7 @@ test.describe('o nome do visitante', () => {
     await campoDoNome(aba).fill(NOME);
     await campoDoNome(aba).press('Enter');
     await aba.waitForTimeout(1300);
-    await expect(aba.locator('#cena-epi')).toBeInViewport({ ratio: 1 });
+    await expect(aba.locator('#cena-curriculo')).toBeInViewport({ ratio: 1 });
     await expect(aba.locator('.viajante')).toHaveCSS('visibility', 'hidden');
     await expect(aba.locator('[data-parada="0"]')).toHaveCSS('opacity', '1');
     await bolso.close();
@@ -176,7 +176,7 @@ test.describe('o nome do visitante', () => {
     await page.setViewportSize(COMPUTADOR);
     for (const [tipo, evento, opcoes, para] of [['WheelEvent', 'wheel', {}, true], ['PointerEvent', 'pointercancel', {}, true], ['KeyboardEvent', 'keydown', { key: 'Escape' }, true], ['KeyboardEvent', 'keydown', { key: 'Enter', repeat: true }, false]]) {
       await page.goto('/index.html');
-      const alvo = await page.evaluate(() => document.querySelector('.cena--epi').getBoundingClientRect().top + scrollY);
+      const alvo = await page.evaluate(() => document.querySelector('.cena--curriculo').getBoundingClientRect().top + scrollY);
       await campoDoNome(page).fill(NOME);
       const de = await page.evaluate(() => scrollY);
       await campoDoNome(page).press('Enter');
@@ -207,8 +207,8 @@ test.describe('o nome do visitante', () => {
         await page.keyboard.press('Enter');
       } else await clicarDuasVezes(page, seta.x + seta.width / 2, seta.y + seta.height / 2, 200);
       await page.waitForTimeout(1300); // a descida leva um segundo
-      await expect(page.locator('#cena-epi'), como).toBeInViewport({ ratio: 1 });
-      expect(await page.evaluate(() => Math.round(document.querySelector('.cena--epi').getBoundingClientRect().top)), como).toBeLessThanOrEqual(1);
+      await expect(page.locator('#cena-curriculo'), como).toBeInViewport({ ratio: 1 });
+      expect(await page.evaluate(() => Math.round(document.querySelector('.cena--curriculo').getBoundingClientRect().top)), como).toBeLessThanOrEqual(1);
       await ctx.close();
     }
   });
@@ -257,9 +257,9 @@ test.describe('o nome do visitante', () => {
     await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
     await aVista();
     // o campo fica sem tinta enquanto a tarja viaja, mas continua no caminho do Tab
-    await irPara(page, 'epi', 0);
+    await irPara(page, 'curriculo', 0);
     await expect(caixa).toHaveCSS('opacity', '0');
-    await page.locator('.cena--epi a.link').evaluate((a) => a.focus({ preventScroll: true }));
+    await page.locator('.leitura__campo').first().evaluate((b) => b.focus({ preventScroll: true }));
     await page.keyboard.press('Shift+Tab');
     await expect(caixa.getByRole('button')).toBeFocused();
     await expect(caixa).toHaveCSS('opacity', '1');
@@ -294,7 +294,7 @@ test.describe('o nome do visitante', () => {
       await page.setViewportSize(tamanho);
       await page.goto('/index.html');
       await campoDoNome(page).fill(NOME);
-      for (const cena of ['epi', 'ferias', 'denuncia']) expect(await page.locator(`[data-cena="${cena}"]`).ariaSnapshot(), `${cena}, ${tamanho.width} px`).toContain(NOME);
+      for (const cena of ['curriculo', 'modelo', 'epi']) expect(await page.locator(`[data-cena="${cena}"]`).ariaSnapshot(), `${cena}, ${tamanho.width} px`).toContain(NOME);
     }
   });
 
@@ -319,12 +319,12 @@ test.describe('o nome do visitante', () => {
     const erradas = await page.evaluate(async () => {
       const quadro = () => new Promise(requestAnimationFrame);
       const alto = (nome) => document.querySelector(`[data-cena="${nome}"]`).getBoundingClientRect();
-      const comeco = alto('siga').top + scrollY - 200, fim = alto('denuncia').bottom + scrollY - innerHeight;
+      const comeco = alto('siga').top + scrollY - 200, fim = alto('epi').bottom + scrollY - innerHeight;
       const fora = [];
       for (let i = 0; i <= 80; i++) {
         scrollTo({ top: comeco + ((fim - comeco) * i) / 80, behavior: 'instant' });
         await quadro(); await quadro(); await quadro();
-        // com a camisa, o nome fica onde entrou: quem segue é o pedido seguinte
+        // com a camisa, o nome fica onde entrou
         const vistas = [...document.querySelectorAll('[data-parada], .viajante')].filter((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }));
         const soltas = vistas.filter((e) => !e.closest('[data-cena="epi"][data-passou]'));
         if (!vistas.length || soltas.length > 1) fora.push(`${Math.round(scrollY)} px: ${soltas.map((e) => e.getAttribute('data-parada') ?? 'viajante').join(' e ') || 'nenhuma'}`);
@@ -371,69 +371,111 @@ test.describe('as cenas', () => {
       await expect(campoDoNome(page)).toHaveValue(NOME); // e vale também nas simulações da home
     });
 
-    test(`${onde}, o pedido só chega ao ERP quando ele volta e alguém efetiva`, async ({ page }) => {
+    test(`${onde}, quem confere acha o campo que a IA errou, e só a correção grava`, async ({ page }) => {
       await page.setViewportSize(tamanho);
       await page.goto('/index.html');
-      await irPara(page, 'ferias', 0.9);
-      const noErp = page.locator('[data-erp] li').last().locator('.tarja'), aviso = page.locator('[data-erp-aviso][aria-live]');
-      await expect(noErp).toBeHidden();
-      await page.getByRole('button', { name: 'Religar o ERP' }).click();
-      await expect(aviso).toContainText('ERP no ar');
-      await expect(noErp).toBeHidden();
-      await passoDoErp(page, 'Efetivar o pedido');
-      await expect(noErp).toBeVisible();
-      await expect(aviso).toContainText('gravado no ERP Senior');
-      await passoDoErp(page, 'Derrubar o ERP');
-      await expect(noErp).toBeHidden();
-      await expect(aviso).toContainText('ERP fora do ar');
+      const cena = page.locator('.cena--curriculo'), nota = cena.locator('.cena__nota[aria-live]'), linhas = cena.locator('.leitura__folha p');
+      const campo = (nome) => cena.getByRole('button', { name: new RegExp('^' + nome) }), pergunta = cena.getByText('Qual campo a IA errou?');
+      await irPara(page, 'curriculo', 0.9);
+      await expect(campo('Experiência')).toHaveAccessibleName('Experiência 10 anos'); // o que a ordem mandou anotar
+      await expect(pergunta).toBeVisible();
+      // campo certo: a folha mostra de que linha ele veio
+      await campo('Escolaridade').click();
+      await expect(nota).toHaveText('Simulação. Escolaridade confere com a folha. O erro está em outro campo.');
+      await expect(linhas.nth(1)).toHaveCSS('background-size', '100% 100%');
+      await expect(linhas.nth(0)).not.toHaveCSS('background-size', '100% 100%');
+      await expect(pergunta).toBeVisible();
+      await campo('Experiência').click();
+      await expect(nota).toHaveText('Simulação. Corrigido para 2 anos e gravado. A ordem não aprovou ninguém.');
+      await expect(campo('Experiência')).toHaveAccessibleName('Experiência 2 anos');
+      await expect(cena.getByText('Conferido e gravado.')).toBeVisible();
+      await expect(pergunta).toBeHidden();
+      await expect(cena.locator('mark')).toHaveCSS('background-image', /^linear-gradient\(rgb\(11, 11, 12\)/); // a ordem, coberta
+      await campo('Escolaridade').press('Enter'); // gravado, não muda mais
+      await expect(nota).toContainText('Corrigido para 2 anos');
     });
 
-    test(`${onde}, a denúncia só mostra o nome de quem escolhe se identificar`, async ({ page }) => {
+    test(`${onde}, no modelo, a pessoa escolhe o que escrever, e a cena para de trocar sozinha`, async ({ page }) => {
       await page.setViewportSize(tamanho);
       await page.goto('/index.html');
-      await irPara(page, 'denuncia', 0.95);
-      const nao = page.getByRole('radio', { name: 'Não' }), sim = page.getByRole('radio', { name: 'Sim' });
-      await nao.scrollIntoViewIfNeeded();
-      // quanto da tarja preta está recolhido, da direita para a esquerda
-      const aberta = () => page.locator('.identidade__nome').evaluate((e) => {
-        const corte = getComputedStyle(e, '::after').clipPath.match(/^inset\(-?\dpx (?:calc\()?([\d.]+)%/);
-        return corte ? Math.round(+corte[1]) : 0;
-      });
-      await expect(nao).toBeChecked();
+      await campoDoNome(page).fill(NOME);
+      const cena = page.locator('.cena--modelo'), nota = cena.locator('.cena__nota[aria-live]'), opcao = (name) => cena.getByRole('radio', { name });
+      const saida = () => cena.locator('dl > div').evaluateAll((l) => l.filter((e) => getComputedStyle(e).visibility === 'visible').map((e) => e.querySelector('dd').textContent.replace(/\s/g, ' ')).join(' e '));
+      await irPara(page, 'modelo', 0.9);
       if (tamanho === COMPUTADOR) {
-        await expect.poll(aberta).toBe(0);
-        // o "Não" já vem marcado; tocar nele enquanto o nome ainda chega também é responder
-        await irPara(page, 'denuncia', 0.06);
-        await expect(page.locator('.viajante')).toHaveAttribute('data-visivel', '');
-        await nao.click();
-        await expect(page.locator('.viajante')).not.toHaveAttribute('data-visivel');
-        await expect.poll(aberta).toBe(0);
+        await expect.poll(saida).toBe('Nada foi executado.');
+        await expect(opcao('Comando')).toBeChecked();
+      } else await expect(nota).not.toHaveAttribute('data-coberto'); // no celular, as três linhas começam a passar
+      await opcao('Nome').click();
+      expect(await saida()).toBe('ZORAIDE');
+      await expect(nota).toHaveText('Simulação. A variável virou o nome, em maiúsculas.');
+      await page.keyboard.press('ArrowRight');
+      await expect(opcao('Dado que falta')).toBeFocused();
+      expect(await saida()).toBe('CNH: não possui');
+      await expect(nota).toHaveText('Simulação. Falta a CNH, e o documento diz “não possui”.');
+      if (tamanho === COMPUTADOR) for (const p of [0.7, 0.1]) await irPara(page, 'modelo', p);
+      else await page.waitForTimeout(3500); // mais do que as três linhas levam
+      expect(await saida()).toBe('CNH: não possui');
+      await opcao('Comando').click();
+      expect(await saida()).toBe('Nada foi executado.');
+      await expect(nota).toHaveText('Simulação. O comando não é uma variável, e nada foi executado.');
+    });
+
+    test(`${onde}, a última unidade é disputada de novo, e cada vez um leva`, async ({ page }) => {
+      await page.setViewportSize(tamanho);
+      await page.goto('/index.html');
+      await campoDoNome(page).fill(NOME);
+      const cena = page.locator('.cena--epi'), nota = cena.locator('.cena__nota[aria-live]'), botao = cena.getByRole('button', { name: 'Disputar de novo' });
+      const noCartao = () => cena.evaluate((c) => {
+        const q = c.querySelector('.corrida__item').getBoundingClientRect();
+        return [...c.querySelectorAll('.corrida .tarja')].filter((e) => e.checkVisibility({ visibilityProperty: true })).filter((e) => { const r = e.getBoundingClientRect(); return r.left >= q.left && r.top >= q.top && r.bottom <= q.bottom; }).map((e) => e.textContent).join(' e ');
+      });
+      const saldo = () => cena.locator('.corrida__saldo b').evaluateAll((els) => els.filter((e) => e.offsetWidth && getComputedStyle(e).opacity > 0.5).map((e) => e.textContent).join());
+      await irPara(page, 'epi', 0.9);
+      await expect.poll(noCartao).toBe(NOME);
+      await botao.dblclick(); // dois cliques valem um
+      for (const [quem, aviso] of [
+        ['Outra pessoa', 'A outra pessoa levou. A sua retirada esperou na trava e achou saldo 0.'],
+        [NOME, `${NOME} levou. A retirada da outra pessoa esperou na trava e achou saldo 0.`],
+        ['Outra pessoa', 'A outra pessoa levou. A sua retirada esperou na trava e achou saldo 0.'],
+      ]) {
+        await expect(nota).toHaveText('Simulação. ' + aviso);
+        await expect.poll(noCartao).toBe(quem);
+        await expect.poll(saldo).toBe('0');
+        await page.waitForTimeout(PAUSA);
+        await botao.click();
       }
-      await sim.check();
-      await expect.poll(aberta).toBe(100);
-      await nao.check();
-      await expect.poll(aberta).toBeLessThan(100);
     });
   }
 
-  test('sem espaço para a viagem, o ERP cai quando a nota chega à tela; com movimento reduzido, já chega caído', async ({ page }) => {
-    const estados = page.locator('.cena .etapas__estado span'), botao = page.getByRole('button', { name: 'Religar o ERP' });
-    const conferir = async (caiu, onde) => {
-      await expect(estados.first(), onde).toHaveCSS('visibility', caiu ? 'hidden' : 'visible');
-      await expect(estados.last(), onde).toHaveCSS('visibility', caiu ? 'visible' : 'hidden');
-      await expect(botao, onde).toHaveCSS('opacity', caiu ? '1' : '0');
-    };
+  test('sem espaço para a viagem, os passos correm quando a nota chega à tela; com movimento reduzido, a cena já chega pronta', async ({ page }) => {
+    const passos = [['curriculo', '4'], ['modelo', '2']], cena = (nome) => page.locator('.cena--' + nome);
     for (const tamanho of [CELULAR, { width: 820, height: 1180 }, EM_PE]) {
       await page.setViewportSize(tamanho);
       await page.goto('/index.html');
       await expect(page.locator('.cena__quadro').first(), 'a cena não prende a tela').not.toHaveCSS('position', 'sticky');
-      await conferir(false, `${tamanho.width} px, antes`);
-      await page.locator('.cena [data-erp-aviso]').scrollIntoViewIfNeeded();
-      await conferir(true, `${tamanho.width} px, depois`);
+      for (const [nome] of passos) await expect(cena(nome), `${nome}, ${tamanho.width} px, antes`).toHaveAttribute('data-passo', '0');
+      for (const [nome, ultimo] of passos) {
+        await cena(nome).locator('.cena__nota').scrollIntoViewIfNeeded();
+        await expect(cena(nome), `${nome}, ${tamanho.width} px, depois`).toHaveAttribute('data-passo', ultimo);
+      }
     }
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/index.html');
-    await conferir(true, 'movimento reduzido');
+    for (const [nome, ultimo] of passos) await expect(cena(nome), `${nome}, movimento reduzido`).toHaveAttribute('data-passo', ultimo);
+  });
+
+  test('no computador, a luz lê o currículo linha por linha, e a ordem só aparece no fim', async ({ page }) => {
+    await page.setViewportSize(COMPUTADOR);
+    await page.goto('/index.html');
+    // o valor de cada campo, só o que já está descoberto, e quanto da ordem se vê
+    const lido = () => page.evaluate(() => [...document.querySelectorAll('.leitura__campo b')].filter((e) => !/[1-9]/.test(getComputedStyle(e).clipPath)).map((e) => e.innerText.replace(/\s/g, ' ').trim())
+      .concat('ordem ' + getComputedStyle(document.querySelector('.leitura__ordem mark')).backgroundSize));
+    const certos = ['2 anos', 'Médio completo', 'Tarde e noite'], fechada = 'ordem 0% 100%';
+    for (const [p, esperado] of [[0.1, [certos[0], fechada]], [0.22, [certos[0], certos[1], fechada]], [0.38, [...certos, fechada]], [0.6, ['10 anos', certos[1], certos[2], 'ordem 100% 100%']], [0.1, [certos[0], fechada]]]) {
+      await irPara(page, 'curriculo', p);
+      await expect.poll(lido, `em ${p}`).toEqual(esperado);
+    }
   });
 
   test('no celular, a camisa sai e o saldo muda na frente de quem lê, e não antes', async ({ page }) => {
@@ -457,21 +499,20 @@ test.describe('as cenas', () => {
     await page.setViewportSize(CELULAR);
     await page.goto('/index.html');
     const foraDeOrdem = await page.locator('.cena').evaluateAll((cenas) => cenas.flatMap((cena) => {
-      const partes = ['h3', 'h3 + p', '.corrida, .etapas, .identidade', '.cena__nota', '.cena__tecnica', '.cena__mais a.link'].map((s) => cena.querySelector(s)).filter(Boolean);
+      const partes = ['h3', 'h3 + p', '.leitura, .modelo, .corrida', '.corrida__botao', '.cena__nota', '.cena__tecnica', '.cena__mais a.link'].map((s) => cena.querySelector(s)).filter(Boolean);
       const topos = partes.map((e) => e.getBoundingClientRect().top);
       return topos.every((t, i) => !i || t > topos[i - 1]) ? [] : [cena.dataset.cena + ': ' + topos.map(Math.round)];
     }));
     expect(foraDeOrdem).toEqual([]);
-    const erp = page.getByRole('button', { name: 'Religar o ERP' }), nao = page.getByRole('radio', { name: 'Não' });
-    const seguir = async (ultimo, ...links) => {
+    for (const [ultimo, link] of [
+      [page.getByRole('button', { name: /^Disponibilidade/ }), 'Ver o case: Recrutamento e seleção'],
+      [page.locator('.modelo').getByRole('radio', { checked: true }), 'Ver o case: Modelos de documentos'],
+      [page.getByRole('button', { name: 'Disputar de novo' }), 'Ver o case: Estoque e EPI'],
+    ]) {
       await ultimo.focus();
-      for (const link of links) {
-        await page.keyboard.press('Tab');
-        await expect(page.locator('.cena').getByRole('link', { name: link })).toBeFocused();
-      }
-    };
-    await seguir(erp, 'Ver o case: Integração com ERP Senior');
-    await seguir(nao, 'Ver o case: Canal de denúncias');
+      await page.keyboard.press('Tab');
+      await expect(page.locator('.cena').getByRole('link', { name: link })).toBeFocused();
+    }
   });
 
   test('no case da integração, a gravação que falha no meio é conferida no ERP', async ({ page }) => {
@@ -502,7 +543,7 @@ test.describe('as cenas', () => {
       await campoDoNome(page).fill(NOME);
       await page.goto('/canal-denuncias.html');
       const caixa = page.locator('.simulacao .identidade'), coberto = () => caixa.locator('.identidade__nome').evaluate((e) => !getComputedStyle(e, '::after').clipPath.includes('100%'));
-      await expect(caixa.locator('[data-nome]')).toHaveText([NOME, NOME]); // na legenda, para quem ouve, e na tarja
+      await expect(caixa.locator('[data-nome]')).toHaveText([`o nome ${NOME}`, NOME]); // na legenda, para quem ouve, e na tarja
       await expect(page.getByRole('radio', { name: 'Não' })).toBeChecked();
       expect(await coberto()).toBe(true);
       await page.getByRole('radio', { name: 'Sim' }).check();
@@ -512,105 +553,129 @@ test.describe('as cenas', () => {
     }
   });
 
-  test('na denúncia, o título responde à escolha, e a tarja preta cobre o nome até a borda', async ({ page, context }) => {
+  test('no case do canal de denúncias, a tarja preta cobre o nome até a borda', async ({ page, context }) => {
     const lupa = await context.newPage(); // em branco, sem a política de segurança do site
     await page.bringToFront();
-    const titulo = page.locator('#cena-denuncia'), nao = titulo.getByText('Aqui, seu nome não entra.'), sim = titulo.getByText('Você quis, seu nome entra.');
+    await page.goto('/index.html');
+    await campoDoNome(page).fill(NOME);
+    await page.goto('/canal-denuncias.html');
+    const tarja = page.locator('.simulacao .identidade__nome');
     for (const tamanho of [COMPUTADOR, NOTEBOOK, CELULAR]) {
-      const onde = `${tamanho.width} px`, tarja = page.locator('.cena .identidade__nome');
       await page.setViewportSize(tamanho);
-      await page.goto('/index.html');
-      await campoDoNome(page).fill(NOME);
-      if (tamanho === CELULAR) await tarja.evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY - innerHeight * 0.25, behavior: 'instant' }));
-      else await irPara(page, 'denuncia', 0.9);
-      await expect(nao, onde).toBeVisible();
-      await expect(sim, onde).toBeHidden();
-      // a altura da janela põe a borda no meio de um pixel: ali o amarelo de baixo vazava como um fio
+      await tarja.evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY - innerHeight * 0.4, behavior: 'instant' }));
+      await page.waitForTimeout(250);
+      // a borda pode cair no meio de um pixel: ali o amarelo de baixo vazava como um fio
       const r = await tarja.boundingBox();
-      const amarelos = async () => lupa.evaluate(async (b64) => {
+      const amarelos = await lupa.evaluate(async (b64) => {
         const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode();
         const c = new OffscreenCanvas(im.width, im.height).getContext('2d'); c.drawImage(im, 0, 0);
         const d = c.getImageData(0, 0, im.width, im.height).data; let n = 0;
         for (let i = 0; i < d.length; i += 4) if (Math.min(d[i], d[i + 1]) - d[i + 2] > 25) n++;
         return n;
-      }, (await page.screenshot({ clip: { x: r.x + 10, y: Math.floor(r.y) - 2, width: 200, height: 6 } })).toString('base64'));
-      await expect.poll(amarelos, onde).toBe(0);
-      await page.getByRole('radio', { name: 'Sim' }).check();
-      await expect(sim, onde).toBeVisible();
-      await expect(nao, onde).toBeHidden();
-      await expect(page.getByText('Só se você quiser.'), onde).toBeHidden(); // ela já quis
-      await page.getByRole('radio', { name: 'Não' }).check();
-      await expect(nao, onde).toBeVisible();
-      await expect(sim, onde).toBeHidden();
+      }, (await page.screenshot({ clip: { x: r.x + 10, y: Math.floor(r.y) - 2, width: 100, height: 6 } })).toString('base64'));
+      expect(amarelos, `${tamanho.width} px`).toBe(0);
     }
   });
 
-  test('nas etapas do ERP nada se sobrepõe, e a faixa cabe na janela', async ({ page }) => {
+  test('em cada janela de computador, os controles das cenas cabem e não encostam no texto, com o aviso mais comprido', async ({ page }) => {
     await page.goto('/index.html');
-    await campoDoNome(page).fill(NOME);
-    for (const [width, height] of [[1024, 705], [1024, 768], [1254, 545], [1280, 570], [1280, 600], [1280, 720], [1366, 593], [1366, 641], [1366, 768], [1440, 900], [1536, 545], [1536, 730], [1920, 720], [1920, 950], [2560, 720]]) {
+    await campoDoNome(page).fill('Maria Aparecida');
+    for (const [width, height] of [[1024, 600], [1024, 705], [1024, 768], [1112, 834], [1200, 600], [1254, 545], [1280, 570], [1280, 600], [1280, 720], [1366, 593], [1366, 641], [1366, 768], [1440, 900], [1536, 545], [1536, 730], [1920, 600], [1920, 720], [1920, 950], [2560, 720], [2560, 1300]]) {
       await page.setViewportSize({ width, height });
       await page.waitForTimeout(250); // a página volta ao ponto em que estava antes de o teste rolar
-      await irPara(page, 'ferias', 0.9);
-      for (const estado of ['fora', 'gravado']) {
+      for (const cena of ['curriculo', 'modelo', 'epi']) {
+        await irPara(page, cena, 0.9);
+        const defeitos = await page.locator('.cena--' + cena).evaluate((el) => {
+          const nota = el.querySelector('.cena__nota'), saida = [], texto = nota.textContent;
+          nota.textContent = 'Simulação. ' + [...el.querySelectorAll('[data-aviso]')].map((e) => e.dataset.aviso).sort((a, b) => b.length - a.length)[0];
+          const letras = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
+          const textos = [...el.querySelectorAll('h3, .cena__texto p, .cena__tecnica, .cena__mais a'), nota].map((e) => [e, letras(e)]);
+          const pecas = [...el.querySelectorAll('.leitura__folha, .leitura__quem, .leitura__pergunta, .leitura__campo, .modelo, .corrida, .corrida__botao')].map((e) => [e, e.getBoundingClientRect()]);
+          const nome = (e) => (e.className || e.tagName) + ' ' + e.textContent.trim().slice(0, 16);
+          [...textos, ...pecas].forEach(([a, p], i, todos) => {
+            if (p.bottom > innerHeight + 1 || p.right > innerWidth + 1 || p.top < document.querySelector('.site-header').getBoundingClientRect().bottom - 1) saida.push(nome(a) + ' sai da janela');
+            todos.slice(i + 1).forEach(([b, q]) => { if (Math.min(p.right, q.right) - Math.max(p.left, q.left) > 1 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 1) saida.push(nome(a) + ' × ' + nome(b)); });
+          });
+          nota.textContent = texto;
+          return saida;
+        });
+        expect(defeitos, `${cena}, ${width} × ${height}`).toEqual([]);
+      }
+    }
+  });
+
+  test('no case do ERP, nada se sobrepõe em nenhum dos estados', async ({ page }) => {
+    await page.goto('/index.html');
+    await campoDoNome(page).fill(NOME);
+    await page.goto('/integracao-erp.html');
+    for (const [width, height] of [[1440, 900], [1024, 768], [820, 1180], [390, 664], [320, 568]]) {
+      await page.setViewportSize({ width, height });
+      for (const estado of ['no-ar', 'falhou', 'gravado', 'fora']) {
         const defeitos = await page.evaluate((estado) => {
-          const etapas = document.querySelector('.cena [data-erp]'), botao = document.querySelector('.cena [data-erp-botao]'), saida = [];
-          for (let i = 0; i < 4 && etapas.getAttribute('data-erp') !== estado; i++) botao.click();
+          const etapas = document.querySelector('[data-erp]'), saida = [];
+          etapas.dataset.erp = estado;
           document.getAnimations().forEach((a) => { if (a.effect?.target?.closest('.etapas')) a.finish(); });
-          const caixa = (e) => { const r = document.createRange(); r.selectNodeContents(e.matches('.etapas__nome') ? e.firstChild : e); return e.matches('.etapas__nome, .etapas__frase') ? r.getBoundingClientRect() : e.getBoundingClientRect(); };
           for (const coluna of etapas.children) {
-            const partes = [...coluna.querySelectorAll('.etapas__nome, .etapas__estado span, .tarja, .etapas__frase, .btn')].filter((e) => e.offsetWidth && getComputedStyle(e).visibility === 'visible');
+            const partes = [...coluna.querySelectorAll('.etapas__nome, .etapas__estado span, .tarja, .btn')].filter((e) => e.offsetWidth && getComputedStyle(e).visibility === 'visible');
+            const caixa = (e) => { const r = document.createRange(); r.selectNodeContents(e.matches('.etapas__nome') ? e.firstChild : e); return e.matches('.etapas__nome') ? r.getBoundingClientRect() : e.getBoundingClientRect(); };
             partes.forEach((a, i) => partes.slice(i + 1).forEach((b) => {
               const p = caixa(a), q = caixa(b);
               if (Math.min(p.right, q.right) - Math.max(p.left, q.left) > 1 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 1) saida.push(`${a.textContent.slice(0, 20)} × ${b.textContent.slice(0, 20)}`);
             }));
           }
-          const passa = etapas.getBoundingClientRect().bottom - innerHeight;
-          return passa > 1 ? [...saida, `a faixa passa ${Math.round(passa)} px da janela`] : saida;
+          return saida;
         }, estado);
         expect(defeitos, `${width} × ${height}, ${estado}`).toEqual([]);
       }
     }
   });
 
-  test('o case do ERP leva à cena da página inicial em que ele cai', async ({ page }) => {
-    for (const tamanho of [COMPUTADOR, NOTEBOOK, CELULAR]) {
-      await page.setViewportSize(tamanho);
-      await page.goto('/integracao-erp.html');
-      await page.getByRole('link', { name: 'simulação do ERP caindo' }).click();
-      await expect(page).toHaveURL(/\/index\.html#cena-ferias$/);
-      await expect(page.locator('#cena-ferias'), `${tamanho.width} px`).toBeInViewport({ ratio: 1 });
-      await expect(page.locator('.cena [data-erp]'), `${tamanho.width} px`).toBeInViewport();
-    }
-  });
-
-  test('quem rola de volta encontra o ERP como no começo', async ({ page }) => {
+  test('quem rola de volta encontra cada cena como no começo', async ({ page }) => {
     await page.setViewportSize(COMPUTADOR);
     await page.goto('/index.html');
-    await irPara(page, 'ferias', 0.9);
-    const etapas = page.locator('[data-erp]');
-    await page.getByRole('button', { name: 'Religar o ERP' }).click();
-    await expect(etapas).toHaveAttribute('data-erp', 'no-ar');
-    await irPara(page, 'ferias', 0.2);
-    await expect(etapas).toHaveAttribute('data-erp', 'fora');
+    const nota = (cena) => page.locator(`.cena--${cena} .cena__nota`), experiencia = page.getByRole('button', { name: /^Experiência/ });
+    await irPara(page, 'curriculo', 0.9);
+    await experiencia.click();
+    await expect(nota('curriculo')).toContainText('Corrigido');
+    await irPara(page, 'curriculo', 0.2);
+    await irPara(page, 'curriculo', 0.9);
+    await expect(experiencia).toHaveAccessibleName('Experiência 10 anos');
+    await expect(nota('curriculo')).toContainText('Simulação com um currículo de exemplo');
+    await irPara(page, 'modelo', 0.9);
+    await page.getByRole('radio', { name: 'Nome' }).click();
+    await irPara(page, 'curriculo', 0.9);
+    await irPara(page, 'modelo', 0.9);
+    await expect(page.getByRole('radio', { name: 'Comando' })).toBeChecked();
+    await expect(nota('modelo')).toHaveText('Simulação com um modelo de exemplo');
+    await irPara(page, 'epi', 0.9);
+    await page.waitForTimeout(PAUSA);
+    await page.getByRole('button', { name: 'Disputar de novo' }).click();
+    await expect(nota('epi')).toContainText('A outra pessoa levou');
+    await irPara(page, 'epi', 0.2);
+    await expect(page.locator('.cena--epi')).not.toHaveAttribute('data-levou');
+    await expect(nota('epi')).toHaveText('Simulação com um item de exemplo');
   });
 
-  test('girar o tablet não derruba de novo o ERP que a pessoa religou', async ({ page }) => {
-    const deitado = { width: 1180, height: 820 }, empe = { width: 820, height: 1180 };
-    for (const [comeco, ...depois] of [[deitado, empe, deitado, { width: 1366, height: 700 }], [empe, deitado, empe]]) {
-      await page.setViewportSize(comeco);
-      await page.goto('/index.html');
-      if (comeco === deitado) await irPara(page, 'ferias', 0.8);
-      else await page.locator('.cena--ferias h3').evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY - 420, behavior: 'instant' })); // a cena mal passou do meio da janela
-      for (const nome of ['Religar o ERP', 'Efetivar o pedido']) await passoDoErp(page, nome);
-      await page.waitForTimeout(250); // o lugar é anotado 150 ms depois da rolagem
-      for (const janela of depois) {
-        await page.setViewportSize(janela);
-        await page.waitForTimeout(300);
-        await expect(page.locator('[data-erp]'), `de ${comeco.width} para ${janela.width} × ${janela.height}`).toHaveAttribute('data-erp', 'gravado');
+  for (const [cena, papel, name] of [['curriculo', 'button', /^Experiência/], ['modelo', 'radio', 'Nome'], ['epi', 'button', 'Disputar de novo']]) {
+    test(`girar o tablet não desfaz o que a pessoa fez na cena ${cena}`, async ({ page }) => {
+      const deitado = { width: 1180, height: 820 }, empe = { width: 820, height: 1180 }, el = page.locator('.cena--' + cena), nota = el.locator('.cena__nota');
+      for (const [comeco, ...depois] of [[deitado, empe, deitado, { width: 1366, height: 700 }], [empe, deitado, empe]]) {
+        await page.setViewportSize(comeco);
+        await page.goto('/index.html');
+        if (comeco === deitado) await irPara(page, cena, 0.8);
+        else await el.locator('h3').evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY - 420, behavior: 'instant' })); // a cena mal passou do meio da janela
+        await el.getByRole(papel, { name }).click();
+        await expect(nota).toContainText('Simulação. ');
+        const aviso = await nota.textContent();
+        await page.waitForTimeout(250); // o lugar é anotado 150 ms depois da rolagem
+        for (const janela of depois) {
+          await page.setViewportSize(janela);
+          await page.waitForTimeout(300);
+          await expect(nota, `de ${comeco.width} para ${janela.width} × ${janela.height}`).toHaveText(aviso);
+        }
       }
-    }
-  });
+    });
+  }
 
   test('quem gira o tablet ou muda a janela de tamanho continua na mesma cena', async ({ page }) => {
     const deitado = { width: 1180, height: 820 }, empe = { width: 820, height: 1180 };
@@ -626,7 +691,7 @@ test.describe('as cenas', () => {
       await page.setViewportSize(tamanho);
       await page.evaluate(({ width, height }) => new Promise((ok) => { let faltam = 5; const quadro = () => { if (innerWidth === width && innerHeight === height) faltam--; if (faltam) requestAnimationFrame(quadro); else ok(); }; quadro(); }), tamanho);
     };
-    for (const [cena, depois] of [['epi', empe], ['denuncia', deitado], ['virada', empe]]) {
+    for (const [cena, depois] of [['curriculo', empe], ['epi', deitado], ['virada', empe]]) {
       await irPara(page, cena, 0.5);
       await esperar();
       const antes = await lendo();
@@ -635,10 +700,10 @@ test.describe('as cenas', () => {
       expect(await lendo()).toBe(antes);
     }
     await mudarJanela(COMPUTADOR);
-    await irPara(page, 'denuncia', 0.5);
+    await irPara(page, 'modelo', 0.5);
     await esperar();
     await mudarJanela({ width: COMPUTADOR.width, height: 640 }); // só a altura muda
-    expect(await lendo()).toContain('denuncia');
+    expect(await lendo()).toContain('modelo');
   });
 
   test('no case da assinatura, o desenho vira PNG e os oito bytes do cabeçalho acendem', async ({ page }) => {
@@ -799,70 +864,40 @@ test.describe('as cenas', () => {
     expect(falta).toMatch(/^none$|^inset\(0(px|%)?( 0(px|%)?){0,3}\)$/);
   });
 
-  test('com o pedido efetivado, o nome segue viagem uma vez só', async ({ page }) => {
-    await page.goto('/index.html');
-    await irPara(page, 'ferias', 0.8);
-    for (const nome of ['Religar o ERP', 'Efetivar o pedido']) await passoDoErp(page, nome);
-    await irPara(page, 'ferias', 1.7);
-    await expect(page.locator('.viajante')).toHaveAttribute('data-visivel', '');
-    await expect(page.locator('.cena .etapas li:last-child .tarja')).toHaveCSS('visibility', 'hidden');
-  });
-
-  test('efetivar com a cena já saindo da janela também leva o nome ao ERP', async ({ page }) => {
-    for (const tamanho of [COMPUTADOR, { width: 1366, height: 640 }]) {
-      await page.setViewportSize(tamanho);
-      await page.goto('/index.html');
-      await campoDoNome(page).fill(NOME);
-      await irPara(page, 'ferias', 1);
-      await page.evaluate(() => scrollBy({ top: 150, behavior: 'instant' }));
-      for (const nome of ['Religar o ERP', 'Efetivar o pedido']) await passoDoErp(page, nome); // sem rolar mais
-      const onde = () => page.evaluate(() => {
-        const coluna = document.querySelector('.cena .etapas li:last-child').getBoundingClientRect();
-        return [...document.querySelectorAll('.viajante, .cena--ferias .tarja')].filter((e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }))
-          .map((e) => { const r = e.getBoundingClientRect(); return r.left >= coluna.left && r.right <= coluna.right ? 'no ERP' : 'fora dele'; });
-      });
-      await expect.poll(onde, `${tamanho.width} × ${tamanho.height}`).toEqual(['no ERP']);
-    }
-  });
-
-  test('o nome fica com a camisa que levou, e o pedido de férias já chega com ele', async ({ page }) => {
+  test('o nome fica com a camisa que levou, e quem sobe ainda o encontra em "Quem confere"', async ({ page }) => {
     await page.setViewportSize(COMPUTADOR);
     await page.goto('/index.html');
     await campoDoNome(page).fill(NOME);
-    const camisa = page.locator('.corrida__chegada'), solicitacao = page.locator('.etapas [data-parada="3"]'), viajante = page.locator('.viajante');
-    for (const p of [1.2, 1.6, 2, 2.4]) {
+    const camisa = page.locator('.corrida__chegada'), viajante = page.locator('.viajante');
+    for (const p of [1, 1.4, 1.8]) {
       await irPara(page, 'epi', p);
       await expect(camisa, `em ${p}`).toHaveCSS('visibility', 'visible');
       await expect(viajante, `em ${p}`).not.toHaveAttribute('data-visivel');
     }
-    await expect(solicitacao).toHaveCSS('visibility', 'visible');
-    await expect(solicitacao).toBeInViewport({ ratio: 1 });
+    await irPara(page, 'curriculo', 0.9);
+    await expect(page.locator('.leitura__quem .tarja')).toHaveCSS('visibility', 'visible');
+    await expect(camisa).toHaveCSS('visibility', 'hidden');
   });
 
-  test('quem responde à denúncia e sobe ainda encontra o nome no pedido', async ({ page }) => {
-    await page.setViewportSize(COMPUTADOR);
-    await page.goto('/index.html');
-    await campoDoNome(page).fill(NOME);
-    await irPara(page, 'denuncia', 0.95);
-    await page.getByRole('radio', { name: 'Sim' }).check();
-    await irPara(page, 'ferias', 1);
-    for (const parada of ['5', '6']) await expect(page.locator(`.cena [data-parada="${parada}"]`)).toHaveCSS('visibility', 'visible');
-  });
-
-  test('no celular, responder à denúncia não anda a página nem chama o cabeçalho', async ({ page }) => {
+  test('no celular, mexer em uma cena não anda a página nem chama o cabeçalho', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 640 });
-    await page.goto('/index.html');
-    const pergunta = page.locator('.identidade'), cabecalho = page.locator('.site-header');
-    const alvo = await pergunta.evaluate((e) => e.getBoundingClientRect().top + scrollY - 200);
-    for (let falta = 240; falta >= 0; falta -= 40) { // desce como o dedo: o cabeçalho sai
-      await page.evaluate((y) => new Promise((ok) => { scrollTo({ top: y, behavior: 'instant' }); requestAnimationFrame(() => requestAnimationFrame(ok)); }), alvo - falta);
+    const cabecalho = page.locator('.site-header');
+    for (const [cena, papel, name] of [['curriculo', 'button', /^Escolaridade/], ['modelo', 'radio', 'Dado que falta'], ['epi', 'button', 'Disputar de novo']]) {
+      await page.goto('/index.html');
+      const controle = page.locator('.cena--' + cena).getByRole(papel, { name }), lugar = () => controle.evaluate((e) => [Math.round(e.getBoundingClientRect().top), Math.round(scrollY)]);
+      const alvo = await controle.evaluate((e) => e.getBoundingClientRect().top + scrollY - 200);
+      for (let falta = 240; falta >= 0; falta -= 40) { // desce como o dedo: o cabeçalho sai
+        await page.evaluate((y) => new Promise((ok) => { scrollTo({ top: y, behavior: 'instant' }); requestAnimationFrame(() => requestAnimationFrame(ok)); }), alvo - falta);
+      }
+      await expect(cabecalho, cena).toHaveAttribute('data-oculto', '');
+      await expect(controle, cena).toHaveCSS('pointer-events', 'auto'); // no currículo, só depois da leitura
+      const antes = await lugar();
+      await controle.click();
+      await expect(page.locator(`.cena--${cena} .cena__nota`)).toContainText('Simulação. ');
+      await page.waitForTimeout(200);
+      expect(await lugar(), cena).toEqual(antes);
+      await expect(cabecalho, cena).toHaveAttribute('data-oculto', '');
     }
-    await expect(cabecalho).toHaveAttribute('data-oculto', '');
-    const antes = await pergunta.evaluate((e) => [Math.round(e.getBoundingClientRect().top), Math.round(scrollY)]);
-    await page.getByRole('radio', { name: 'Sim' }).check();
-    await page.waitForTimeout(200);
-    expect(await pergunta.evaluate((e) => [Math.round(e.getBoundingClientRect().top), Math.round(scrollY)])).toEqual(antes);
-    await expect(cabecalho).toHaveAttribute('data-oculto', '');
   });
 
   test('girar o celular não estica a assinatura, e o traço seguinte sai embaixo do ponteiro', async ({ page }) => {
@@ -886,19 +921,23 @@ test.describe('as cenas', () => {
     expect(await quadro.evaluate((t) => { const d = t.getContext('2d').getImageData(t.width / 2 - 2, t.height * 0.7 - 6, 4, 12).data; return Math.max(...d.filter((_, i) => i % 4 === 3)); })).toBeGreaterThan(200);
   });
 
-  test('o teclado para no botão do ERP e leva a cena até a queda', async ({ page }) => {
+  test('o teclado leva cada cena até onde o controle dela já vale', async ({ page }) => {
+    await page.setViewportSize(COMPUTADOR);
     await page.goto('/index.html');
-    await irPara(page, 'epi', 1);
-    await page.locator('.cena--epi a.link').focus();
-    await page.keyboard.press('Tab');
-    const botao = page.getByRole('button', { name: 'Religar o ERP' });
-    await expect(botao).toBeFocused();
-    await expect(botao).toHaveCSS('opacity', '1');
-    await expect(botao).toBeInViewport();
+    for (const [antes, cena, papel, name] of [['.convite button', 'curriculo', 'button', /^Experiência/], ['.cena--curriculo a.link', 'modelo', 'radio', 'Nome'], ['.cena--modelo a.link', 'epi', 'button', 'Disputar de novo']]) {
+      await page.locator(antes).focus();
+      await page.keyboard.press('Tab');
+      const controle = page.locator('.cena--' + cena).getByRole(papel, { name });
+      await expect(controle, cena).toBeFocused();
+      await expect(controle, cena).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('.cena--' + cena), cena).toHaveAttribute('data-passou', '');
+    }
+    await expect(page.locator('.cena--curriculo')).toHaveAttribute('data-passo', '4');
+    await expect(page.locator('.corrida__botao')).toHaveCSS('opacity', '1');
   });
 
   test('cada cena diz que problema é, também a quem só ouve', async ({ page }) => {
-    const temas = { epi: 'Concorrência', ferias: 'Falha de integração', denuncia: 'Privacidade' };
+    const temas = { curriculo: 'Segurança em IA', modelo: 'Injeção de código', epi: 'Concorrência' };
     for (const [width, height] of [[1440, 900], [1024, 700]]) { // na janela baixa o tema não aparece, mas segue no título
       await page.setViewportSize({ width, height });
       await page.goto('/index.html');
@@ -1043,7 +1082,7 @@ test.describe('quem chega pelo menu', () => {
 });
 
 test('no notebook, o menu mostra logo o telefone, os três números e o começo da stack', async ({ page }) => {
-  const inteiros = { Contato: ['contato', '(61) 99184-8154', 'Enviar e-mail'], Experiência: ['experiencia', '608', /^até 500$/, /^cerca de 240$/], Stack: ['stack', /^MVC/, /^Google Gemini/] };
+  const inteiros = { Contato: ['contato', '(61) 99184-8154', 'Enviar e-mail'], Experiência: ['experiencia', '30 mil', /^mais de 100$/, /^mais de 10\smil$/], Stack: ['stack', /^MVC/, /^Google Gemini/] };
   for (const [width, height] of [[1280, 720], [1440, 900], [1920, 950]]) {
     await page.goto('about:blank');
     await page.setViewportSize({ width, height });
@@ -1181,14 +1220,14 @@ test.describe('a abertura', () => {
     await expect(foto).toBeVisible();
   });
 
-  for (const cena of ['epi', 'ferias', 'denuncia']) {
+  for (const cena of ['curriculo', 'modelo', 'epi']) {
     test(`quem para no meio da cena ${cena} lê tudo: nenhum texto fica abaixo do contraste mínimo`, async ({ page }) => {
       await page.setViewportSize(COMPUTADOR);
       await page.goto('/index.html');
       await campoDoNome(page).fill(NOME);
       for (const ponto of [0.15, 0.5, 0.85]) {
         await irPara(page, cena, ponto);
-        await page.waitForTimeout(400); // o que muda no tempo termina de mudar
+        await page.waitForTimeout(1200); // o que muda no tempo termina de mudar
         const { violations } = await new AxeBuilder({ page }).include(`[data-cena="${cena}"]`).withRules(['color-contrast']).analyze();
         expect(violations.flatMap((v) => v.nodes.map((n) => n.target + ': ' + n.any[0]?.message)), `em ${ponto} da cena`).toEqual([]);
       }
@@ -1261,11 +1300,26 @@ test.describe('sem enfeite, a home continua inteira', () => {
       for (const cena of await page.locator('.cena').all()) {
         await expect(cena.locator('.cena__quadro')).toHaveCSS('position', 'relative'); // nada fica preso na rolagem
         await expect(cena.locator('h3')).toBeVisible();
-        await expect(cena.locator('.tarja:visible').first()).toHaveText(/^Você$/i);
         await expect(cena.getByRole('link').first()).toBeVisible();
       }
+      for (const quem of ['.leitura__quem .tarja', '.corrida__chegada']) await expect(page.locator(quem)).toHaveText('Você');
       await expect(page.locator('.corrida__saldo')).toHaveText(/0/);
-      await expect(page.getByRole('heading', { name: 'A única pessoa sem tarja aqui sou eu.' })).toBeVisible();
+      // a ordem descoberta e o que ela fez; no modelo, as três linhas ou, com script, a última
+      await expect(page.locator('.leitura__ordem mark')).toHaveCSS('background-size', '100% 100%');
+      await expect(page.locator('.leitura__campo').first()).toContainText('10 anos');
+      const semScript = opcoes.javaScriptEnabled === false;
+      expect((await page.locator('.modelo dl > div').evaluateAll((l) => l.filter((e) => getComputedStyle(e).visibility === 'visible').length))).toBe(semScript ? 3 : 1);
+      await expect(page.getByText('Nada foi executado.')).toBeVisible();
+      // sem script não há o que tocar; sem movimento, tudo responde
+      await expect(page.getByText('Qual campo a IA errou?')).toBeVisible({ visible: !semScript });
+      if (!semScript) {
+        await page.getByRole('button', { name: /^Experiência/ }).click();
+        await expect(page.getByText('Conferido e gravado.')).toBeVisible();
+        await page.waitForTimeout(PAUSA);
+        await page.getByRole('button', { name: 'Disputar de novo' }).click();
+        await expect(page.locator('.cena--epi .cena__nota')).toContainText('A outra pessoa levou');
+      }
+      await expect(page.getByRole('heading', { name: 'Você viu o trabalho. Agora, quem fez.' })).toBeVisible();
       await ctx.close();
     });
   }
@@ -1278,13 +1332,13 @@ test.describe('sem enfeite, a home continua inteira', () => {
       return els.filter((e) => e.checkVisibility()).filter((e) => { const s = getComputedStyle(e); return soma(s.backgroundColor) < 230 || soma(s.color) > 90; }).map((e) => e.className);
     });
     expect(escuras).toEqual([]);
-    // um número só no saldo, a camisa vazia, e o ERP caído em tinta, sem o painel preto nem o botão
+    // um número só no saldo, a camisa vazia, a ordem do currículo em tinta e as três linhas do modelo, sem os controles
     await expect(page.locator('.corrida__saldo b:visible')).toHaveText(['0']);
     await expect(page.locator('.corrida .camisa__cheia')).toBeHidden();
-    const estado = page.locator('.etapas__estado span:visible');
-    await expect(estado).toHaveText(['fora do ar']);
-    expect(await estado.evaluate((e) => [getComputedStyle(e).color, getComputedStyle(e.closest('li'), '::after').display])).toEqual(['rgb(11, 11, 12)', 'none']);
-    await expect(page.locator('[data-erp-botao]')).toBeHidden();
+    await expect(page.locator('.leitura__ordem span')).toHaveCSS('color', 'rgb(11, 11, 12)');
+    await expect(page.locator('.leitura__campo').first()).toContainText('10 anos');
+    await expect(page.locator('.modelo dd:visible')).toHaveCount(3);
+    await expect(page.locator('.so-js:visible')).toHaveCount(0);
     // na largura de uma A4 com margem de 1 cm, cada cena, cada emprego e o contato cabem em uma folha
     await page.setViewportSize({ width: 718, height: 1047 });
     const altas = await page.locator('.cena, .job, .contato').evaluateAll((l) => l.filter((e) => e.offsetHeight > 1047).map((e) => e.dataset.cena || e.className));
@@ -1356,10 +1410,16 @@ test('quem aumenta o espaço do texto não perde nada: o nome quebra e as cenas 
       }
       return passa;
     }), { message: `${width} × ${height}` }).toEqual([]);
-    // com a cena solta, o foco no botão do ERP não leva a página para outro lugar
-    const religar = page.getByRole('button', { name: 'Religar o ERP' });
-    await religar.focus();
-    await expect(religar, `${width} × ${height}`).toBeInViewport();
+    // com a cena solta, o foco em um controle não leva a página para outro lugar, e nenhum fica por cima do texto
+    for (const controle of [page.getByRole('button', { name: /^Experiência/ }), page.getByRole('button', { name: 'Disputar de novo' })]) {
+      await controle.focus();
+      await expect(controle, `${width} × ${height}`).toBeInViewport();
+    }
+    expect(await page.locator('.cena').evaluateAll((cenas) => cenas.flatMap((cena) => {
+      const caixas = (s) => [...cena.querySelectorAll(s)].map((e) => [e.textContent.trim().slice(0, 20), e.getBoundingClientRect()]);
+      return caixas('.cena__texto p, .cena__mais p, .cena__nota').flatMap(([a, p]) => caixas('.leitura__campos > *, .modelo__opcoes, .corrida__raia, .corrida__botao')
+        .filter(([, q]) => Math.min(p.right, q.right) - Math.max(p.left, q.left) > 1 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 1).map(([b]) => a + ' × ' + b));
+    })), `${width} × ${height}`).toEqual([]);
     await folha.evaluate((e) => e.remove());
     await expect(page.locator('html')).not.toHaveAttribute('data-espacado', '');
   }

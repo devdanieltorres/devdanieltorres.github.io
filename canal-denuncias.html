@@ -131,7 +131,7 @@
                 <p class="case-hero__lead">Portal público em que a pessoa relata com ou sem identificação e acompanha o caso com protocolo e senha. Ela conversa com a equipe mesmo sem dizer quem é. Nem o tempo de resposta do portal revela se um protocolo existe.</p>
                 <p class="case-hero__atalhos"><a class="case-hero__atalho" href="#desafios">Testar com e sem nome<svg aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="case-hero__atalho" href="#telas">Telas<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
                 <dl class="facts">
-                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH <span class="inteiro">multi-tenant</span> em CodeIgniter; trabalho iniciado em 2026</dd></div>
+                    <div><dt>Contexto</dt><dd>Módulo de um SaaS de RH <span class="inteiro">multi-tenant</span> em CodeIgniter, em uso; trabalho iniciado em 2026</dd></div>
                     <div><dt>Perfis</dt><dd>Denunciante&nbsp;· SSMA (saúde, segurança e meio ambiente)</dd></div>
                     <div><dt>Meu papel</dt><dd>Desenvolvimento do portal público e da gestão interna</dd></div>
                     <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span>, <span class="chip">SQL Server</span>, <span class="chip">GD</span></dd></div>
@@ -198,8 +198,8 @@
                 <section class="case-section" id="desafios">
                     <h2>Desafios técnicos</h2>
                     <div class="simulacao palco">
-                        <fieldset class="identidade" data-escolhida>
-                            <legend class="visually-hidden">Deseja se identificar? Com “Não”, o nome <b data-nome>Você</b> não entra no relato; com “Sim”, entra.</legend>
+                        <fieldset class="identidade">
+                            <legend class="visually-hidden">Deseja se identificar? Com “Não”, <b data-nome="com artigo">seu nome</b> não entra no relato; com “Sim”, entra.</legend>
                             <img src="assets/cenas/identificacao.webp" width="760" height="208" loading="lazy" decoding="async" alt="Trecho do formulário do canal de denúncias: “Identificação. Deseja se identificar?”">
                             <div class="identidade__opcoes">
                                 <label><input type="radio" name="identificar" value="nao" autocomplete="off" checked> Não</label>
@@ -288,7 +288,7 @@
 
         <section class="section container cta cta--case" aria-labelledby="conversa">
             <div class="cta__retrato"><img src="assets/img/retrato/escuro-640.webp" width="640" height="649" loading="lazy" decoding="async" alt=""><img src="assets/img/retrato/luz-640.webp" srcset="assets/img/retrato/luz-640.webp 640w, assets/img/retrato/luz.webp 1100w" sizes="(min-width: 1024px) 38vw, 94vw" width="640" height="649" loading="lazy" decoding="async" alt="Daniel Torres, com uma faixa de luz sobre os olhos"></div>
-            <h2 id="conversa"><span>Caiu a ficha? Vamos conversar.</span></h2>
+            <h2 id="conversa"><span>Vamos conversar?</span></h2>
             <p class="cta__lead">Sou Daniel Torres, desenvolvedor <span class="inteiro">full-stack</span> em Brasília, na área de tecnologia desde&nbsp;2021. Posso apresentar este projeto em uma conversa técnica: arquitetura, decisões e trade-offs.</p>
             <p class="acoes">
                 <a class="btn btn--primary btn--lg" href="https://wa.me/5561991848154" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
@@ -297,13 +297,13 @@
         </section>
 
         <nav class="pager palco" aria-label="Outros projetos">
-            <a class="pager__anterior" href="integracao-erp.html"><small>Anterior:</small> <strong>Integração com ERP Senior</strong></a>
+            <a class="pager__anterior" href="modelos-documentos.html"><small>Anterior:</small> <strong>Modelos de documentos</strong></a>
             <a class="pager__tema" href="projects.html#cat=atendimento"><small>Mais em</small> <strong>Atendimento</strong></a>
-            <a class="next" href="estoque-epi.html">
-                <picture><source media="(max-width: 699px)" srcset="assets/capas/estoque-epi-celular.webp" width="720" height="450"><img src="assets/capas/estoque-epi.webp" width="1000" height="625" loading="lazy" decoding="async" alt="" style="view-transition-name: capa-estoque-epi"></picture>
-                <span><small>Próximo projeto</small> <strong><span>Estoque e&nbsp;EPI</span></strong></span>
+            <a class="next" href="seguranca-aplicacao.html">
+                <picture><source media="(max-width: 699px)" srcset="assets/capas/seguranca-aplicacao-celular.webp" width="720" height="450"><img src="assets/capas/seguranca-aplicacao.webp" width="1120" height="700" loading="lazy" decoding="async" alt="" style="view-transition-name: capa-seguranca-aplicacao"></picture>
+                <span><small>Próximo projeto</small> <strong><span>Segurança de&nbsp;aplicação</span></strong></span>
             </a>
-            <p class="pager__frase">O saldo é a soma das movimentações, e a mesma unidade não sai duas vezes. Retirada assinada e Ficha de EPI em PDF.</p>
+            <p class="pager__frase">Proteção em poucos pontos por onde tudo passa, sem corrigir centenas de telas uma a uma. MFA e upload seguro.</p>
         </nav>
     </main>
 

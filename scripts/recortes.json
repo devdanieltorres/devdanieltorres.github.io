@@ -9,7 +9,7 @@
     "seguranca-aplicacao": ["01", 60, 50, 1000],
     "modernizacao-php": ["03", 175, 46, 1550],
     "arquitetura-multicliente": ["01", 0, 0, 880],
-    "psicosocial": ["05", 10, 722, 1190],
+    "psicossocial": ["05", 10, 722, 1190],
     "central-atendimentos": ["05", 950, 648, 930],
     "gestao-atestados": ["07", 846, 547, 760],
     "controle-quadro": ["02", 0, 530, 1250],

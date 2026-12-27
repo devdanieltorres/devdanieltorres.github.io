@@ -306,6 +306,8 @@
     var norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     // permissões, imagens, painéis, gestores e relatórios, no singular
     var um = (s) => s.replace(/[oa]es\b/g, 'ao').replace(/ns\b/g, 'm').replace(/([aeou])is\b/g, '$1l').replace(/([rz])es\b/g, '$1').replace(/(\w{3})s\b/g, '$1');
+    // Em destaque e Outros módulos: o subtítulo some quando nenhum cartão dele fica
+    var grupos = $$('h2', grid).map((h, i) => [h].concat(cards.filter((c) => c.matches('.project-card--destaque') === !i)));
     cards.forEach((c) => {
       // data-base: o que roda a plataforma vale para todos
       c._tec = (c.dataset.tec + ', ' + grid.dataset.base).split(', ');
@@ -325,11 +327,13 @@
         // quem busca uma tecnologia a lê no cartão
         $('.chips', c).innerHTML = q && c._tec.filter(casa).join(', ') || c._chips;
       });
-      // primeiro quem tem a palavra no nome; na mesma ordem nada se move, e o foco fica
-      var noNome = (c) => casa($('h3', c).textContent), ordem = [...cards].sort((a, b) => noNome(b) - noNome(a));
+      grupos.forEach((g) => { g[0].hidden = g.every((c, i) => !i || c.hidden); });
+      // primeiro quem tem a palavra no nome, e o grupo dele; na mesma ordem nada se move, e o foco fica
+      var noNome = (c) => c.matches('article') && casa($('h3', c).textContent), antes = (a, b) => noNome(b) - noNome(a);
+      var ordem = [...grupos].sort((a, b) => b.some(noNome) - a.some(noNome)).flatMap((g) => [g[0], ...g.slice(1).sort(antes)]);
       if (ordem.some((c, i) => c !== grid.children[i])) grid.append(...ordem);
       buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.filter === cat));
-      counter.textContent = `Mostrando ${shown} de ${cards.length} projetos`;
+      counter.textContent = `Mostrando ${shown} de ${cards.length} cases`;
       counter.classList.toggle('visually-hidden', livre);
       grid.toggleAttribute('data-filtrada', !livre);
       $('[data-empty]').hidden = shown > 0;

@@ -21,7 +21,7 @@ Do mais barato ao mais caro. Pare e corrija no primeiro que falhar.
    ```
    Porta ocupada por outra cópia do site? Suba o servidor em outra e defina `PORTA` (no PowerShell, `$env:PORTA = 4180`).
    - `paginas`: toda página nos dois temas (axe, console, rede externa) e em cinco larguras;
-   - `ficha`: a home. A primeira tela nas alturas reais de celular (o Safari do iPhone mostra cerca de 664 px, não 844), a ordem das seções, o nome nas simulações, o percurso, o ERP, a denúncia, a assinatura do case com ponteiro e com toque, a virada em vários formatos, o retrato em WebGL e o contraste do texto sobre a foto;
+   - `ficha`: a home. A primeira tela nas alturas reais de celular (o Safari do iPhone mostra cerca de 664 px, não 844), a ordem das seções, o nome nas simulações, o percurso, os controles das três cenas (com ponteiro, toque e teclado, e sem encostar no texto em 20 janelas), as simulações dos cases, a assinatura com ponteiro e com toque, a virada em vários formatos, o retrato em WebGL e o contraste do texto sobre a foto;
    - `comportamento`: menu, filtros, busca, lightbox, falha do JavaScript, `file://` e movimento reduzido.
 3. **Revisão visual.** Teste verde não vê texto cortado, sobreposição nem desalinhamento.
    ```

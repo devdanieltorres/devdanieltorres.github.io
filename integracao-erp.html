@@ -131,7 +131,7 @@
                 <p class="case-hero__lead">Leitura e escrita por SOAP entre um SaaS de RH e o ERP Senior HCM&nbsp;G5. Se o ERP cai, o portal não trava junto. Se a gravação falha no meio, o sistema confere o que chegou.</p>
                 <p class="case-hero__atalhos"><a class="case-hero__atalho" href="#desafios">Ver a gravação falhar<svg aria-hidden="true"><use href="#i-arrow"/></svg></a> <a class="case-hero__atalho" href="#telas">Telas<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
                 <dl class="facts">
-                    <div><dt>Contexto</dt><dd>Integração de um SaaS de RH <span class="inteiro">multi-tenant</span> em CodeIgniter; trabalho iniciado em 2024</dd></div>
+                    <div><dt>Contexto</dt><dd>Integração de um SaaS de RH <span class="inteiro">multi-tenant</span> em CodeIgniter, em uso há mais de 1&nbsp;ano; trabalho iniciado em 2024</dd></div>
                     <div><dt>Perfis</dt><dd>Colaborador&nbsp;· Gestão&nbsp;· RH</dd></div>
                     <div><dt>Meu papel</dt><dd>Desenvolvimento da integração e do portal de solicitações</dd></div>
                     <div><dt>Stack</dt><dd class="chips"><span class="chip">PHP 8</span>, <span class="chip">SOAP</span>, <span class="chip">SQL Server</span>, <span class="chip">JavaScript</span>, <span class="chip">jQuery</span></dd></div>
@@ -189,7 +189,7 @@
                 <section class="case-section" id="desafios">
                     <h2>Desafios técnicos</h2>
                     <div class="simulacao palco">
-                        <ol class="etapas" role="list" data-erp="no-ar" data-erp-confere>
+                        <ol class="etapas" role="list" data-erp="no-ar">
                             <li><span class="etapas__nome">Solicitação</span></li>
                             <li><span class="etapas__nome">Aprovação</span></li>
                             <li><span class="etapas__nome">Efetivação</span><span class="tarja" aria-hidden="true"><b data-nome>Você</b></span></li>
@@ -198,7 +198,7 @@
                         <div class="simulacao__pe"><p aria-live="polite" data-erp-aviso>Simulação: o pedido de férias espera em Efetivação.<span class="so-js"> Efetive: a gravação vai falhar no meio.</span></p></div>
                     </div>
                     <div class="challenges">
-                        <div class="challenge"><h3>ERP lento ou indisponível</h3><p>O ERP pode demorar ou sair do ar, e essa espera não pode se espalhar pelo portal. As chamadas têm limite de tempo e, depois de falhas seguidas, o <span class="inteiro">circuit breaker</span> para de chamar o ERP por um tempo, em vez de cada tela esperar. As consultas repetidas saem do cache. A <a class="link" href="index.html#cena-ferias">simulação do ERP caindo</a> também está na página inicial deste site.</p></div>
+                        <div class="challenge"><h3>ERP lento ou indisponível</h3><p>O ERP pode demorar ou sair do ar, e essa espera não pode se espalhar pelo portal. As chamadas têm limite de tempo e, depois de falhas seguidas, o <span class="inteiro">circuit breaker</span> para de chamar o ERP por um tempo, em vez de cada tela esperar. As consultas repetidas saem do cache. Na simulação acima, dá para derrubar o ERP e ver o pedido esperar.</p></div>
                         <div class="challenge"><h3>Falha no meio da gravação</h3><p>A gravação por SOAP pode falhar sem dizer se o dado chegou, e reenviar às cegas poderia gravar duas vezes. Depois de uma falha, o sistema confere no próprio ERP o que chegou a ser gravado.</p></div>
                         <div class="challenge"><h3>Regras de cada empresa</h3><p>Uma empresa pode deixar o colaborador pedir férias pelo portal, e outra não. Em vez de código específico, a regra é um parâmetro: o administrador escolhe a empresa e liga ou desliga a opção. A mudança fica salva na hora.</p></div>
                     </div>
@@ -237,7 +237,7 @@
 
                 <section class="case-section" id="resultados">
                     <h2>Resultados</h2>
-                    <p><span>A&nbsp;integração reduz lançamentos manuais entre o&nbsp;sistema de&nbsp;RH e&nbsp;o&nbsp;ERP.</span></p>
+                    <p><span>Férias, salário e&nbsp;cargo aprovados no&nbsp;portal vão direto para&nbsp;o&nbsp;ERP, sem&nbsp;digitar de&nbsp;novo.</span></p>
                     <div class="results">
                         <div class="result"><h3>ERP fora do ar</h3><p>O&nbsp;pedido espera em&nbsp;Efetivação, e&nbsp;o&nbsp;RH conclui quando o&nbsp;ERP volta.</p></div>
                     </div>
@@ -257,7 +257,7 @@
 
         <section class="section container cta cta--case" aria-labelledby="conversa">
             <div class="cta__retrato"><img src="assets/img/retrato/escuro-640.webp" width="640" height="649" loading="lazy" decoding="async" alt=""><img src="assets/img/retrato/luz-640.webp" srcset="assets/img/retrato/luz-640.webp 640w, assets/img/retrato/luz.webp 1100w" sizes="(min-width: 1024px) 38vw, 94vw" width="640" height="649" loading="lazy" decoding="async" alt="Daniel Torres, com uma faixa de luz sobre os olhos"></div>
-            <h2 id="conversa"><span>Caiu a ficha? Vamos conversar.</span></h2>
+            <h2 id="conversa"><span>Vamos conversar?</span></h2>
             <p class="cta__lead">Sou Daniel Torres, desenvolvedor <span class="inteiro">full-stack</span> em Brasília, na área de tecnologia desde&nbsp;2021. Posso apresentar este projeto em uma conversa técnica: arquitetura, decisões e trade-offs.</p>
             <p class="acoes">
                 <a class="btn btn--primary btn--lg" href="https://wa.me/5561991848154" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
@@ -266,13 +266,13 @@
         </section>
 
         <nav class="pager palco" aria-label="Outros projetos">
-            <a class="pager__anterior" href="recrutamento-selecao.html"><small>Anterior:</small> <strong>Recrutamento e seleção</strong></a>
+            <a class="pager__anterior" href="estoque-epi.html"><small>Anterior:</small> <strong>Estoque e EPI</strong></a>
             <a class="pager__tema" href="projects.html#cat=plataforma"><small>Mais em</small> <strong>Plataforma e integrações</strong></a>
-            <a class="next" href="canal-denuncias.html">
-                <picture><source media="(max-width: 699px)" srcset="assets/capas/canal-denuncias-celular.webp" width="720" height="450"><img src="assets/capas/canal-denuncias.webp" width="1120" height="700" loading="lazy" decoding="async" alt="" style="view-transition-name: capa-canal-denuncias"></picture>
-                <span><small>Próximo projeto</small> <strong><span>Canal de&nbsp;denúncias</span></strong></span>
+            <a class="next" href="recrutamento-selecao.html">
+                <picture><source media="(max-width: 699px)" srcset="assets/capas/recrutamento-selecao-celular.webp" width="720" height="450"><img src="assets/capas/recrutamento-selecao.webp" width="1120" height="700" loading="lazy" decoding="async" alt="" style="view-transition-name: capa-recrutamento-selecao"></picture>
+                <span><small>Próximo projeto</small> <strong><span>Recrutamento e&nbsp;seleção</span></strong></span>
             </a>
-            <p class="pager__frase">Relato anônimo com protocolo e senha. Nem o tempo de resposta do portal revela se um protocolo existe, e a auditoria não guarda IP.</p>
+            <p class="pager__frase">Portal, WhatsApp e API REST em um processo só. A IA lê o currículo, e uma pessoa confere antes de gravar.</p>
         </nav>
     </main>
 

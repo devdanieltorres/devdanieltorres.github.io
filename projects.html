@@ -3,18 +3,18 @@
 <head>
     <meta charset="utf-8">
     <title>Projetos — Daniel Torres</title>
-    <meta name="description" content="27 projetos reais de Daniel Torres, entre eles integrações, APIs REST, IA, segurança e modernização de sistemas, com o problema e as decisões de cada um.">
+    <meta name="description" content="27 cases de Daniel Torres em um mesmo SaaS: integrações, APIs REST, IA, segurança e modernização de sistemas, com o problema e as decisões de cada um.">
     <link rel="canonical" href="https://devdanieltorres.github.io/projects.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Daniel Torres">
     <meta property="og:title" content="Projetos — Daniel Torres">
-    <meta property="og:description" content="27 projetos reais, com o problema, as decisões técnicas, as telas e os resultados.">
+    <meta property="og:description" content="27 cases de um mesmo sistema, com o problema, as decisões técnicas, as telas e os resultados.">
     <meta property="og:url" content="https://devdanieltorres.github.io/projects.html">
     <meta property="og:image" content="https://devdanieltorres.github.io/assets/img/og/projects.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="27 projetos reais de Daniel Torres: retrato no escuro com uma faixa de luz sobre os olhos">
+    <meta property="og:image:alt" content="27 cases de um mesmo sistema, de Daniel Torres: retrato no escuro com uma faixa de luz sobre os olhos">
     <meta name="twitter:card" content="summary_large_image">
     <!-- layout:head -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -123,8 +123,8 @@
         <section class="case-hero projects-hero" aria-labelledby="titulo">
             <nav class="breadcrumb" aria-label="Você está em"><ol><li><a href="index.html">Início</a></li><li aria-current="page">Projetos</li></ol></nav>
             <div class="case-hero__copy">
-                <h1 id="titulo">27 projetos reais, com as decisões&nbsp;técnicas.</h1>
-                <p class="case-hero__lead">São partes de um mesmo SaaS de gestão de pessoas. Cada página conta o problema, as decisões e o&nbsp;resultado.</p>
+                <h1 id="titulo">27 cases de um mesmo sistema, com as decisões&nbsp;técnicas.</h1>
+                <p class="case-hero__lead">São módulos e melhorias do SaaS em que trabalho desde nov&nbsp;2023, publicados com autorização da <span class="inteiro">HCM Soluções</span>. Cada página diz qual foi o meu&nbsp;papel.</p>
             </div>
         </section>
 
@@ -147,22 +147,23 @@
                     <input type="search" placeholder="Nome, tema ou tecnologia" enterkeyhint="search" data-search>
                 </label>
             </div>
-            <p class="results-count visually-hidden" data-count aria-live="polite">Mostrando 27 de 27 projetos</p>
+            <p class="results-count visually-hidden" data-count aria-live="polite">Mostrando 27 de 27 cases</p>
 
-            <h2 class="visually-hidden">Lista de projetos</h2>
             <div class="projects-grid" data-projects data-base="PHP 8.5, CodeIgniter, SQL Server">
 
-                <article class="project-card" data-category="pessoas" data-tags="vagas curriculo candidato kanban inteligencia artificial ia bot triagem entrevista lgpd idempotencia etag concorrencia fila openapi portal publico pedido de vaga admissao" data-tec="SQL, JavaScript, jQuery, API REST, OpenAPI, Google Gemini, WhatsApp">
-                    <div class="project-card__media"><picture><source media="(max-width: 699px)" srcset="assets/capas/recrutamento-selecao-celular.webp" width="720" height="450"><img src="assets/capas/recrutamento-selecao.webp" width="1120" height="700" fetchpriority="high" alt="Kanban do processo seletivo, com os candidatos em cada etapa" style="view-transition-name: capa-recrutamento-selecao"></picture></div>
+                <h2 class="projects-grid__grupo">Em destaque</h2>
+
+                <article class="project-card project-card--destaque" data-category="saude" data-tags="api epi nr-6 nr6 ssma equipamento de protecao individual estoque kit remessa seguranca do trabalho uniforme camisa cracha livro-razao movimentacao concorrencia trava retirada simultanea" data-tec="SQL, JavaScript, jQuery, AJAX, Dompdf, Testes automatizados">
+                    <div class="project-card__media"><picture><source media="(max-width: 699px)" srcset="assets/capas/estoque-epi-celular.webp" width="720" height="450"><img src="assets/capas/estoque-epi.webp" width="1000" height="625" fetchpriority="high" alt="Pedido de reposição de item do kit no portal do colaborador" style="view-transition-name: capa-estoque-epi"></picture></div>
                     <div class="project-card__body">
-                        <h3><a href="recrutamento-selecao.html">Recrutamento e seleção</a></h3>
-                        <p>Portal, WhatsApp e API REST em um processo só. A IA lê o currículo, e uma pessoa confere antes de gravar.</p>
-                        <p class="project-card__cat">Gestão de pessoas · <span class="chips"><span class="chip">Google Gemini</span>, <span class="chip">API REST</span></span></p>
-                        <p class="project-card__frase"><span class="inteiro">Do celular</span> <span class="inteiro">à entrevista,</span> <span class="inteiro">sem cadastro</span> <span class="inteiro">nem senha.</span></p>
+                        <h3><a href="estoque-epi.html">Estoque e EPI</a></h3>
+                        <p>O saldo é a soma das movimentações, e a mesma unidade não sai duas vezes. Retirada assinada e Ficha de EPI em PDF.</p>
+                        <p class="project-card__cat">Saúde e segurança · <span class="chips"><span class="chip">SQL Server</span>, <span class="chip">NR-06</span></span></p>
+                        <p class="project-card__frase"><span class="inteiro">Duas pessoas,</span> <span class="inteiro">uma unidade.</span> <span class="inteiro">Só uma leva.</span></p>
                     </div>
                 </article>
 
-                <article class="project-card" data-category="plataforma" data-tags="aprovacao em niveis senior hcm g5 wsdl web services webservice sistema externo de terceiros folha ferias salario cargo aprovacao desligamento demissao transferencia alteracao salarial mudanca de cargo troca de horario circuit breaker cache cai cair caiu queda fora do ar" data-tec="SQL, SOAP, ERP Senior, JavaScript, jQuery, AJAX">
+                <article class="project-card project-card--destaque" data-category="plataforma" data-tags="aprovacao em niveis senior hcm g5 wsdl web services webservice sistema externo de terceiros folha ferias salario cargo aprovacao desligamento demissao transferencia alteracao salarial mudanca de cargo troca de horario circuit breaker cache cai cair caiu queda fora do ar" data-tec="SQL, SOAP, ERP Senior, JavaScript, jQuery, AJAX">
                     <div class="project-card__media"><picture><source media="(max-width: 699px)" srcset="assets/capas/integracao-erp-celular.webp" width="720" height="450"><img src="assets/capas/integracao-erp.webp" width="837" height="523" loading="lazy" decoding="async" alt="Tela de efetivação, com as solicitações aprovadas prontas para efetivar" style="view-transition-name: capa-integracao-erp"></picture></div>
                     <div class="project-card__body">
                         <h3><a href="integracao-erp.html">Integração com ERP Senior</a></h3>
@@ -171,25 +172,17 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-category="atendimento" data-tags="prazos plano de acao denuncia anonimo etica compliance protocolo hash exif gps lgpd seguranca privacidade gd ouvidoria assedio moral ssma" data-tec="SQL">
-                    <div class="project-card__media"><picture><source media="(max-width: 699px)" srcset="assets/capas/canal-denuncias-celular.webp" width="720" height="450"><img src="assets/capas/canal-denuncias.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Portal público do canal de denúncias" style="view-transition-name: capa-canal-denuncias"></picture></div>
+                <article class="project-card project-card--destaque" data-category="pessoas" data-tags="vagas curriculo candidato kanban inteligencia artificial ia bot triagem entrevista lgpd idempotencia etag concorrencia fila openapi portal publico pedido de vaga admissao" data-tec="SQL, JavaScript, jQuery, API REST, OpenAPI, Google Gemini, WhatsApp">
+                    <div class="project-card__media"><picture><source media="(max-width: 699px)" srcset="assets/capas/recrutamento-selecao-celular.webp" width="720" height="450"><img src="assets/capas/recrutamento-selecao.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Kanban do processo seletivo, com os candidatos em cada etapa" style="view-transition-name: capa-recrutamento-selecao"></picture></div>
                     <div class="project-card__body">
-                        <h3><a href="canal-denuncias.html">Canal de denúncias</a></h3>
-                        <p>Relato anônimo com protocolo e senha. Nem o tempo de resposta do portal revela se um protocolo existe, e a auditoria não guarda IP.</p>
-                        <p class="project-card__cat">Atendimento · <span class="chips"><span class="chip">PHP 8</span>, <span class="chip">SQL Server</span></span></p>
+                        <h3><a href="recrutamento-selecao.html">Recrutamento e seleção</a></h3>
+                        <p>Portal, WhatsApp e API REST em um processo só. A IA lê o currículo, e uma pessoa confere antes de gravar.</p>
+                        <p class="project-card__cat">Gestão de pessoas · <span class="chips"><span class="chip">Google Gemini</span>, <span class="chip">API REST</span></span></p>
+                        <p class="project-card__frase"><span class="inteiro">Do celular</span> <span class="inteiro">à entrevista,</span> <span class="inteiro">sem cadastro</span> <span class="inteiro">nem senha.</span></p>
                     </div>
                 </article>
 
-                <article class="project-card" data-category="saude" data-tags="api epi nr-6 nr6 ssma equipamento de protecao individual estoque kit remessa seguranca do trabalho uniforme camisa cracha livro-razao movimentacao concorrencia trava retirada simultanea" data-tec="SQL, JavaScript, jQuery, AJAX, Dompdf, Testes automatizados">
-                    <div class="project-card__media"><picture><source media="(max-width: 699px)" srcset="assets/capas/estoque-epi-celular.webp" width="720" height="450"><img src="assets/capas/estoque-epi.webp" width="1000" height="625" loading="lazy" decoding="async" alt="Pedido de reposição de item do kit no portal do colaborador" style="view-transition-name: capa-estoque-epi"></picture></div>
-                    <div class="project-card__body">
-                        <h3><a href="estoque-epi.html">Estoque e EPI</a></h3>
-                        <p>O saldo é a soma das movimentações, e a mesma unidade não sai duas vezes. Retirada assinada e Ficha de EPI em PDF.</p>
-                        <p class="project-card__cat">Saúde e segurança · <span class="chips"><span class="chip">SQL Server</span>, <span class="chip">NR-06</span></span></p>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="assinatura" data-tags="editor condicoes emissao em lote contrato termo declaracao template variaveis docx pdf lote kit sha-256 parser testes digital contrato de experiencia kit admissional" data-tec="SQL, JavaScript, Dompdf, FPDI, Testes automatizados">
+                <article class="project-card project-card--destaque" data-category="assinatura" data-tags="editor condicoes emissao em lote contrato termo declaracao template variaveis docx pdf lote kit sha-256 parser testes digital contrato de experiencia kit admissional" data-tec="SQL, JavaScript, Dompdf, FPDI, Testes automatizados">
                     <div class="project-card__media"><picture><source media="(max-width: 699px)" srcset="assets/capas/modelos-documentos-celular.webp" width="720" height="450"><img src="assets/capas/modelos-documentos.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Editor de modelos de documentos, com um contrato cheio de variáveis" style="view-transition-name: capa-modelos-documentos"></picture></div>
                     <div class="project-card__body">
                         <h3><a href="modelos-documentos.html">Modelos de documentos</a></h3>
@@ -198,12 +191,41 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-category="plataforma" data-tags="limite de tentativas formularios mfa csrf csp login upload autenticacao captcha recaptcha" data-tec="SQL, JavaScript, MFA">
+                <article class="project-card project-card--destaque" data-category="atendimento" data-tags="prazos plano de acao denuncia anonimo etica compliance protocolo hash exif gps lgpd seguranca privacidade gd ouvidoria assedio moral ssma" data-tec="SQL">
+                    <div class="project-card__media"><picture><source media="(max-width: 699px)" srcset="assets/capas/canal-denuncias-celular.webp" width="720" height="450"><img src="assets/capas/canal-denuncias.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Portal público do canal de denúncias" style="view-transition-name: capa-canal-denuncias"></picture></div>
+                    <div class="project-card__body">
+                        <h3><a href="canal-denuncias.html">Canal de denúncias</a></h3>
+                        <p>Relato anônimo com protocolo e senha. Nem o tempo de resposta do portal revela se um protocolo existe, e a auditoria não guarda IP.</p>
+                        <p class="project-card__cat">Atendimento · <span class="chips"><span class="chip">PHP 8</span>, <span class="chip">SQL Server</span></span></p>
+                    </div>
+                </article>
+
+                <article class="project-card project-card--destaque" data-category="plataforma" data-tags="limite de tentativas formularios mfa csrf csp login upload autenticacao captcha recaptcha" data-tec="SQL, JavaScript, MFA">
                     <div class="project-card__media"><picture><source media="(max-width: 699px)" srcset="assets/capas/seguranca-aplicacao-celular.webp" width="720" height="450"><img src="assets/capas/seguranca-aplicacao.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Tela de login do portal (dados ocultados)" style="view-transition-name: capa-seguranca-aplicacao"></picture></div>
                     <div class="project-card__body">
                         <h3><a href="seguranca-aplicacao.html">Segurança de aplicação</a></h3>
                         <p>Proteção em poucos pontos por onde tudo passa, sem corrigir centenas de telas uma a uma. MFA e upload seguro.</p>
                         <p class="project-card__cat">Plataforma e integrações · <span class="chips"><span class="chip">PHP 8</span>, <span class="chip">CSP</span></span></p>
+                    </div>
+                </article>
+
+                <article class="project-card project-card--destaque" data-category="assinatura" data-tags="holerite contracheque espelho de ponto ferias vale-transporte pdf zip assinatura qr code sha-256 consolidado evidencias exportacao digital folha de pagamento" data-tec="SQL, FPDI, Ghostscript">
+                    <div class="project-card__media"><picture><source media="(max-width: 699px)" srcset="assets/capas/documentos-folha-celular.webp" width="720" height="450"><img src="assets/capas/documentos-folha.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Exportação de documentos assinados por período e tipo" style="view-transition-name: capa-documentos-folha"></picture></div>
+                    <div class="project-card__body">
+                        <h3><a href="documentos-folha.html">Documentos da folha</a></h3>
+                        <p>Um leitor de PDF próprio acha o CPF em cada página e separa a folha por pessoa. A exportação em ZIP retoma de onde parou.</p>
+                        <p class="project-card__cat">Assinatura eletrônica · <span class="chips"><span class="chip">FPDI</span>, <span class="chip">Ghostscript</span></span></p>
+                    </div>
+                </article>
+
+                <h2 class="projects-grid__grupo">Outros módulos</h2>
+
+                <article class="project-card" data-category="plataforma" data-tags="multi-tenant multitenant saas permissoes perfil escopo acesso empresa filial plr pdo jstree" data-tec="SQL, SOAP, API REST, JavaScript, jQuery">
+                    <div class="project-card__media"><picture><source media="(max-width: 699px)" srcset="assets/capas/arquitetura-multicliente-celular.webp" width="720" height="450"><img src="assets/capas/arquitetura-multicliente.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Perfis de acesso por empresa" style="view-transition-name: capa-arquitetura-multicliente"></picture></div>
+                    <div class="project-card__body">
+                        <h3><a href="arquitetura-multicliente.html">Arquitetura multi-tenant</a></h3>
+                        <p>Uma aplicação, um banco por cliente e cerca de 240 permissões. Perfil sem configuração não dá acesso a nada.</p>
+                        <p class="project-card__cat">Plataforma e integrações · <span class="chips"><span class="chip">CodeIgniter</span>, <span class="chip">SQL Server</span></span></p>
                     </div>
                 </article>
 
@@ -216,28 +238,10 @@
                     </div>
                 </article>
 
-                <article class="project-card" data-category="plataforma" data-tags="multi-tenant multitenant saas permissoes perfil escopo acesso empresa filial plr pdo jstree" data-tec="SQL, SOAP, API REST, JavaScript, jQuery">
-                    <div class="project-card__media"><picture><source media="(max-width: 699px)" srcset="assets/capas/arquitetura-multicliente-celular.webp" width="720" height="450"><img src="assets/capas/arquitetura-multicliente.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Perfis de acesso por empresa" style="view-transition-name: capa-arquitetura-multicliente"></picture></div>
-                    <div class="project-card__body">
-                        <h3><a href="arquitetura-multicliente.html">Arquitetura multi-tenant</a></h3>
-                        <p>Uma aplicação, um banco por cliente e cerca de 240 permissões. Perfil sem configuração não dá acesso a nada.</p>
-                        <p class="project-card__cat">Plataforma e integrações · <span class="chips"><span class="chip">CodeIgniter</span>, <span class="chip">SQL Server</span></span></p>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="assinatura" data-tags="holerite contracheque espelho de ponto ferias vale-transporte pdf zip assinatura qr code sha-256 consolidado evidencias exportacao digital folha de pagamento" data-tec="SQL, FPDI, Ghostscript">
-                    <div class="project-card__media"><picture><source media="(max-width: 699px)" srcset="assets/capas/documentos-folha-celular.webp" width="720" height="450"><img src="assets/capas/documentos-folha.webp" width="1120" height="700" loading="lazy" decoding="async" alt="Exportação de documentos assinados por período e tipo" style="view-transition-name: capa-documentos-folha"></picture></div>
-                    <div class="project-card__body">
-                        <h3><a href="documentos-folha.html">Documentos da folha</a></h3>
-                        <p>Um leitor de PDF próprio acha o CPF em cada página e separa a folha por pessoa. A exportação em ZIP retoma de onde parou.</p>
-                        <p class="project-card__cat">Assinatura eletrônica · <span class="chips"><span class="chip">FPDI</span>, <span class="chip">Ghostscript</span></span></p>
-                    </div>
-                </article>
-
                 <article class="project-card" data-category="saude" data-tags="nr-01 nr-1 nr1 ssma saude mental google charts irpg risco questionario campanhas coleta anonima indice de risco" data-tec="MVC, SQL, JavaScript, jQuery, HTML/CSS, Google Charts">
-                    <div class="project-card__media"><picture><source media="(max-width: 699px)" srcset="assets/capas/psicosocial-celular.webp" width="720" height="450"><img src="assets/capas/psicosocial.webp" width="985" height="616" loading="lazy" decoding="async" alt="Painel psicossocial com indicadores de risco" style="view-transition-name: capa-psicosocial"></picture></div>
+                    <div class="project-card__media"><picture><source media="(max-width: 699px)" srcset="assets/capas/psicossocial-celular.webp" width="720" height="450"><img src="assets/capas/psicossocial.webp" width="985" height="616" loading="lazy" decoding="async" alt="Painel psicossocial com indicadores de risco" style="view-transition-name: capa-psicossocial"></picture></div>
                     <div class="project-card__body">
-                        <h3><a href="psicosocial.html">Psicossocial</a></h3>
+                        <h3><a href="psicossocial.html">Psicossocial</a></h3>
                         <p>Questionário anônimo sobre estresse, sobrecarga e assédio. Um setor com poucas pessoas não aparece como ponto crítico.</p>
                         <p class="project-card__cat">Saúde e segurança · <span class="chips"><span class="chip">PHP</span>, <span class="chip">Google Charts</span></span></p>
                     </div>
@@ -355,7 +359,7 @@
                     <div class="project-card__media"><picture><source media="(max-width: 699px)" srcset="assets/capas/cadastro-assinatura-celular.webp" width="720" height="450"><img src="assets/capas/cadastro-assinatura.webp" width="830" height="519" loading="lazy" decoding="async" alt="Área de desenho da assinatura" style="view-transition-name: capa-cadastro-assinatura"></picture></div>
                     <div class="project-card__body">
                         <h3><a href="cadastro-assinatura.html">Cadastro de assinatura</a></h3>
-                        <p>A pessoa desenha a assinatura na tela, e o servidor confere se o arquivo é mesmo PNG antes de gravar.</p>
+                        <p>A pessoa desenha a assinatura na tela, e o servidor confere a codificação e o cabeçalho do arquivo antes de gravar.</p>
                         <p class="project-card__cat">Assinatura eletrônica · <span class="chips"><span class="chip">Canvas</span>, <span class="chip">PHP</span></span></p>
                     </div>
                 </article>
