@@ -262,14 +262,17 @@
       if (ev.detail && ev.target.closest('.browser')) ponto = onde(ev.clientX, ev.clientY, mini); // pelo teclado ou pelo rótulo, fica o canto
       dlg.showModal();
       ancora(); // ao fechar, a página rolaria até ela
-      history.pushState('luz', ''); // Voltar fecha a tela, e não o case
+      if (!saindo) history.pushState('luz', ''); // Voltar fecha a tela, e não o case
     });
+    var saindo; // o Voltar dado ao fechar chega depois: a tela reaberta antes dele fica, e só então ganha a entrada
     var volta = () => { // quem avança de novo ou recarrega cai na entrada da tela, sem a tela
-      if (history.state !== 'luz') dlg.close(); else if (!dlg.open) history.replaceState(null, '');
+      if (saindo && dlg.open) history.pushState('luz', '');
+      else if (history.state !== 'luz') dlg.close(); else if (!dlg.open) history.replaceState(null, '');
+      saindo = false;
     };
     volta();
     ao('popstate', window, volta);
-    ao('close', dlg, () => { if (!dlg.open && history.state === 'luz') history.back(); }); // o evento chega depois, com a tela talvez já reaberta
+    ao('close', dlg, () => { if (!dlg.open && !saindo && history.state === 'luz') { saindo = true; history.back(); } }); // o evento chega depois, com a tela talvez já reaberta
 
     ao('click', parte('close'), () => dlg.close());
     ao('click', voltar, () => show(index - 1));

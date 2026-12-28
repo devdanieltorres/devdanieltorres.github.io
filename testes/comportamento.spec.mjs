@@ -519,6 +519,29 @@ test.describe('interações', () => {
     }
   });
 
+  test('reabrir uma tela logo depois de fechar não a fecha sozinha, e o Voltar continua fechando só a tela', async ({ page }) => {
+    await page.goto('/projects.html');
+    await page.goto('/documentos-folha.html');
+    const caixa = page.locator('.lightbox');
+    // o Voltar que o fechamento dá só chega depois: aqui a tela reabre (e, na segunda vez, fecha de novo) antes dele
+    const reabrir = (fecha) => page.evaluate((fecha) => new Promise((ok) => {
+      const d = document.querySelector('.lightbox'), links = document.querySelectorAll('#telas [data-lightbox]');
+      links[0].click();
+      d.addEventListener('close', () => { links[1].click(); if (fecha) d.close(); setTimeout(ok, 400); }, { once: true });
+      d.close();
+    }), fecha);
+    await reabrir(false);
+    await expect(caixa).toBeVisible();
+    await expect(caixa.locator('.lightbox__count')).toHaveText(/^2 \//);
+    await page.goBack();
+    await expect(caixa).toBeHidden();
+    await reabrir(true);
+    await expect(caixa).toBeHidden();
+    await expect(page).toHaveURL(/documentos-folha\.html$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/projects\.html$/);
+  });
+
   test('na ampliação, a barra de rolagem não troca de imagem; com Ctrl, a imagem abre em outra aba', async ({ page, context }) => {
     await page.goto('/integracao-erp.html');
     const caixa = page.locator('.lightbox'), folha = caixa.locator('.lightbox__folha');
